@@ -30,7 +30,7 @@ body{
   margin:0;background:var(--bg);color:var(--ink);
   font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;
   -webkit-font-smoothing:antialiased;
-  padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 36px);
+  padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 104px);
   overscroll-behavior-y:none;
 }
 body.locked{overflow:hidden}
@@ -160,76 +160,95 @@ footer button{color:var(--muted);text-decoration:underline;font-size:12.5px}
 .collect.done{background:var(--green)}
 .when{text-align:center;font-size:13px;color:var(--muted);margin-top:10px;min-height:18px}
 
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+/* ---------- app shell ---------- */
+.view{display:none}
+.view.on{display:block}
+input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
+.me{width:58px;height:58px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 6px 16px -6px rgba(16,16,40,.3);flex-shrink:0}
+.me img{width:100%;height:100%;object-fit:cover;display:block}
+.list.swap{animation:swap .22s ease-out}
+@keyframes swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;justify-content:center;padding:8px 18px calc(env(safe-area-inset-bottom) + 10px);pointer-events:none}
+.tabbar nav{pointer-events:auto;display:flex;gap:4px;padding:6px;border-radius:99px;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);box-shadow:0 10px 34px rgba(16,16,40,.18),0 0 0 1px rgba(16,16,40,.05)}
+.tab{display:flex;align-items:center;gap:8px;height:48px;padding:0 18px;border-radius:99px;font-size:14.5px;font-weight:600;color:var(--muted);transition:background .2s,color .2s}
+.tab svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab span{display:none}
+.tab.on{background:var(--ink);color:#fff}
+.tab.on span{display:inline}
+
+/* confirm dialog */
+.ask{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:28px;background:rgba(10,10,20,.45);opacity:0;pointer-events:none;transition:opacity .18s;touch-action:none}
+.ask.show{opacity:1;pointer-events:auto}
+.askbox{width:100%;max-width:330px;background:var(--card);border-radius:26px;padding:24px 20px 16px;text-align:center;box-shadow:0 20px 60px rgba(10,10,30,.3);transform:scale(.94);transition:transform .2s cubic-bezier(.2,.9,.25,1)}
+.ask.show .askbox{transform:none}
+.askbox h4{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em}
+.askbox p{margin:8px 0 0;font-size:14.5px;line-height:1.45;color:var(--muted)}
+.askbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.askbtns button{height:50px;border-radius:16px;background:var(--soft);font-size:15.5px;font-weight:700}
+.askbtns .danger{background:#FFE7E4;color:#C4291C}
+
+/* ---------- world map ---------- */
+.mapcard{position:relative;margin-top:16px;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.mapscroll{aspect-ratio:1000/540;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none;padding:8px 0}
+.mapscroll::-webkit-scrollbar{display:none}
+#map{display:block;width:100%;height:auto}
+#map path{fill:#F1F1F5;stroke:#A9A9B8;stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .2s}
+#map path.been{fill:var(--green);stroke:#0A9454}
+#map path.pick{stroke:var(--ink);stroke-width:1.6}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.94);box-shadow:0 2px 10px rgba(16,16,40,.16);font-size:20px;font-weight:600;line-height:1}
+.picked{display:flex;align-items:center;gap:10px;min-height:60px;padding:10px 14px;border-top:1px solid var(--line);font-size:16px}
+.picked .hint{color:var(--muted);font-size:14px}
+.picked b{flex:1;min-width:0;font-weight:700}
+.flag{font-size:24px;line-height:1}
+.pbtn{height:40px;padding:0 16px;border-radius:99px;background:var(--ink);color:#fff;font-size:14px;font-weight:700;white-space:nowrap}
+.pbtn.done{background:var(--green)}
+.search{display:block;width:100%;height:50px;margin-top:16px;padding:0 18px;border:0;border-radius:16px;background:var(--card);box-shadow:var(--shadow);font-size:16px;outline:none;-webkit-appearance:none;appearance:none}
+.search:focus{box-shadow:0 0 0 2px var(--ink),var(--shadow)}
+.wseg{margin-top:10px}
+.clist{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.crow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border-radius:20px;padding:10px 12px 10px 16px;box-shadow:0 1px 2px rgba(16,16,40,.05)}
+.crow .cname{flex:1;min-width:0;font-size:16.5px;font-weight:600}
+.crow.done{background:var(--green-soft);box-shadow:0 0 0 2px var(--green)}
+.crow.done .check{background:var(--green)}
+.crow.done .check svg{stroke:#fff}
+
+/* ---------- profile ---------- */
+.pcard{display:flex;flex-direction:column;align-items:center;padding:26px 20px 22px;border-radius:var(--r);box-shadow:var(--shadow);
+  background:radial-gradient(120% 140% at 100% 0%,#FFD9C2 0%,rgba(255,217,194,0) 55%),radial-gradient(120% 140% at 0% 100%,#D6DCFF 0%,rgba(214,220,255,0) 60%),linear-gradient(135deg,#FFF1E6,#F3EEFF)}
+.pavatar{position:relative;width:116px;height:116px;border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 10px 26px -8px rgba(16,16,40,.35)}
+.pavatar img{width:100%;height:100%;object-fit:cover;display:block}
+.pavatar span{position:absolute;left:0;right:0;bottom:0;padding:5px 0 8px;background:rgba(14,14,18,.55);color:#fff;font-size:11.5px;font-weight:700}
+.pname{width:100%;margin-top:14px;border:0;background:transparent;text-align:center;font-size:28px;font-weight:800;letter-spacing:-.03em;outline:none;border-radius:12px;padding:2px 8px}
+.pname:focus{background:rgba(255,255,255,.7)}
+.prank{margin-top:6px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.75)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stats div{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:16px 8px;text-align:center}
+.stats b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stats span{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
+.pick{display:flex;gap:12px;margin-top:12px}
+.pick button{width:76px;height:76px;border-radius:50%;overflow:hidden;background:var(--card);box-shadow:var(--shadow);border:3px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px}
+.pick button img{width:100%;height:100%;object-fit:cover;display:block}
+.pick button span{font-size:10px;font-weight:700;color:var(--muted);margin-top:2px}
+.pick button.on{border-color:var(--ink)}
+.prow{display:flex;align-items:center;gap:14px;margin-top:12px;background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:14px 16px;font-size:26px}
+.prow b{display:block;font-size:16.5px}
+.prow small{display:block;font-size:13px;color:var(--muted);margin-top:2px;line-height:1.35}
+
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
+<section class="view on" id="v-explore">
   <header>
     <div>
       <div class="brand"><i></i>Collectrip</div>
       <h1 id="city"></h1>
     </div>
-    <div class="avatars" aria-label="Guga and Vicky">
-      <div class="av"><svg viewBox="0 0 120 120" role="img" aria-label="Guga">
-        <defs>
-          <radialGradient id="gSkin" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#FFE0CC"/><stop offset=".7" stop-color="#F6C6A8"/><stop offset="1" stop-color="#E5A885"/></radialGradient>
-          <linearGradient id="gHair" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#5A3D30"/><stop offset=".5" stop-color="#3A261E"/><stop offset="1" stop-color="#231611"/></linearGradient>
-          <radialGradient id="gIris" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#8A5A34"/><stop offset="1" stop-color="#4A2D18"/></radialGradient>
-          <linearGradient id="gBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCE8FF"/><stop offset="1" stop-color="#C3D3F7"/></linearGradient>
-        </defs>
-        <rect width="120" height="120" fill="url(#gBg)"/>
-        <path d="M44 96h32v30H44z" fill="#E9B08E"/>
-        <ellipse cx="27" cy="70" rx="7" ry="10.5" fill="#F0BC9C"/><ellipse cx="93" cy="70" rx="7" ry="10.5" fill="#F0BC9C"/>
-        <path d="M29 60c0-21 13-31 31-31s31 10 31 31c0 27-13 47-31 47S29 87 29 60z" fill="url(#gSkin)"/>
-        <path d="M33 78c5 20 15 29 27 29s22-9 27-29c-4 12-14 19-27 19s-23-7-27-19z" fill="#3A261E" opacity=".1"/>
-        <path d="M26 64c-5-27 10-46 35-47 23-1 39 13 34 44-2-11-6-19-12-23-15 5-33 5-45 0-6 6-10 14-12 26z" fill="url(#gHair)"/>
-        <path d="M40 30c8-8 22-10 36-5M36 37c10-7 26-9 42-3M70 22c8 2 14 7 18 14" stroke="#7A5644" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/>
-        <path d="M37 60q9-6 18-1.5M65 58.5q9-4.5 18 1.5" stroke="#2B1B15" stroke-width="4.2" fill="none" stroke-linecap="round"/>
-        <ellipse cx="46" cy="72" rx="7.5" ry="8" fill="#fff"/><ellipse cx="74" cy="72" rx="7.5" ry="8" fill="#fff"/>
-        <circle cx="47" cy="72.5" r="5.2" fill="url(#gIris)"/><circle cx="73" cy="72.5" r="5.2" fill="url(#gIris)"/>
-        <circle cx="47" cy="72.5" r="2.6" fill="#0E0906"/><circle cx="73" cy="72.5" r="2.6" fill="#0E0906"/>
-        <circle cx="49" cy="70.3" r="1.5" fill="#fff"/><circle cx="75" cy="70.3" r="1.5" fill="#fff"/>
-        <path d="M38.5 68q7.5-6 15 0M66.5 68q7.5-6 15 0" stroke="#2B1B15" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>
-        <path d="M55 83q5 4.5 10 0" stroke="#D2906E" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-        <path d="M48 91q12 4 24 0q-3 9-12 9t-12-9z" fill="#8E3A32"/>
-        <path d="M49.5 91.5q10.5 3 21 0l-1 3q-9.5 2-19 0z" fill="#fff"/>
-      </svg></div>
-      <div class="av"><svg viewBox="0 0 120 120" role="img" aria-label="Vicky">
-        <defs>
-          <radialGradient id="vSkin" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#FFE6D6"/><stop offset=".7" stop-color="#F8CFB6"/><stop offset="1" stop-color="#E9B194"/></radialGradient>
-          <radialGradient id="vHair" cx=".5" cy=".25" r=".9"><stop offset="0" stop-color="#4A332B"/><stop offset=".6" stop-color="#2E1E19"/><stop offset="1" stop-color="#1D120F"/></radialGradient>
-          <radialGradient id="vIris" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#7C5230"/><stop offset="1" stop-color="#3E2614"/></radialGradient>
-          <linearGradient id="vBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE3EC"/><stop offset="1" stop-color="#FFD0C2"/></linearGradient>
-        </defs>
-        <rect width="120" height="120" fill="url(#vBg)"/>
-        <g fill="#2E1E19">
-          <circle cx="60" cy="44" r="34"/><circle cx="38" cy="28" r="15"/><circle cx="82" cy="28" r="15"/><circle cx="60" cy="20" r="14"/>
-          <circle cx="24" cy="52" r="16"/><circle cx="96" cy="52" r="16"/>
-          <circle cx="18" cy="74" r="16"/><circle cx="102" cy="74" r="16"/>
-          <circle cx="20" cy="96" r="16"/><circle cx="100" cy="96" r="16"/>
-          <circle cx="28" cy="114" r="15"/><circle cx="92" cy="114" r="15"/>
-        </g>
-        <path d="M46 96h28v30H46z" fill="#EDBBA0"/>
-        <path d="M31 62c0-20 12-30 29-30s29 10 29 30c0 26-12 45-29 45S31 88 31 62z" fill="url(#vSkin)"/>
-        <path d="M30 66c-3-22 9-37 30-37s33 15 30 37c-3-12-9-20-17-23-9 3-18 3-26 0-8 3-14 11-17 23z" fill="url(#vHair)"/>
-        <g fill="#2E1E19"><circle cx="30" cy="70" r="9"/><circle cx="90" cy="70" r="9"/><circle cx="27" cy="86" r="10"/><circle cx="93" cy="86" r="10"/><circle cx="31" cy="102" r="10"/><circle cx="89" cy="102" r="10"/></g>
-        <path d="M30 40q6-8 14-6M76 34q8-2 14 6M22 60q-4 8-2 16M98 60q4 8 2 16M24 92q0 8 4 12M96 92q0 8-4 12" stroke="#6A4A3E" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/>
-        <path d="M39 62q8-5 16-1.5M65 60.5q8-3.5 16 1.5" stroke="#2A1B18" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <ellipse cx="47" cy="73" rx="7.5" ry="8.2" fill="#fff"/><ellipse cx="73" cy="73" rx="7.5" ry="8.2" fill="#fff"/>
-        <circle cx="48" cy="73.5" r="5.4" fill="url(#vIris)"/><circle cx="72" cy="73.5" r="5.4" fill="url(#vIris)"/>
-        <circle cx="48" cy="73.5" r="2.7" fill="#0E0906"/><circle cx="72" cy="73.5" r="2.7" fill="#0E0906"/>
-        <circle cx="50" cy="71.2" r="1.6" fill="#fff"/><circle cx="74" cy="71.2" r="1.6" fill="#fff"/>
-        <path d="M38.5 70q8.5-8 17-1M64.5 69q8.5-7 17 1" stroke="#1D120F" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-        <path d="M38.5 70l-2.5-2.5M81.5 70l2.5-2.5" stroke="#1D120F" stroke-width="1.8" stroke-linecap="round"/>
-        <circle cx="40" cy="84" r="6" fill="#FF9C8F" opacity=".28"/><circle cx="80" cy="84" r="6" fill="#FF9C8F" opacity=".28"/>
-        <path d="M56 84q4 3.5 8 0" stroke="#DB9C80" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-        <path d="M50 92q10 3.5 20 0q-3 7.5-10 7.5t-10-7.5z" fill="#D9706B"/>
-        <path d="M51.5 92.5q8.5 2.5 17 0l-1 2.5q-7.5 1.5-15 0z" fill="#fff"/>
-      </svg></div>
-    </div>
+    <button class="me" id="meBtn" aria-label="Open profile"><img id="meImg" alt=""></button>
   </header>
 
   <section class="hero">
@@ -260,9 +279,122 @@ footer button{color:var(--muted);text-decoration:underline;font-size:12.5px}
 
   <footer>
     Tap a card for photos and the tip. Tap the circle when you've been there.<br>
-    Photos: Wikimedia Commons. <button id="reset">Reset collection</button>
+    Photos: Wikimedia Commons.
   </footer>
+</section>
+
+<section class="view" id="v-map">
+  <header><div><div class="brand"><i></i>Collectrip</div><h1>World</h1></div></header>
+  <section class="hero">
+    <div class="hero-top"><span class="rank" id="wPct"></span><span class="who">Countries visited</span></div>
+    <div class="big"><b id="wNum">0</b><span id="wTotal"></span></div>
+    <div class="bar"><i id="wBar"></i></div>
+    <div class="hero-foot"><span id="wLeft"></span></div>
+  </section>
+  <div class="mapcard">
+    <div class="mapscroll" id="mapScroll"><svg id="map" xmlns="http://www.w3.org/2000/svg"></svg></div>
+    <div class="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">&minus;</button></div>
+    <div class="picked" id="picked"></div>
+  </div>
+  <input class="search" id="q" type="search" placeholder="Search a country" autocomplete="off" autocorrect="off" spellcheck="false">
+  <div class="seg wseg" id="wseg"><button data-w="all">All countries</button><button data-w="been">Been there</button></div>
+  <div class="clist" id="clist"></div>
+</section>
+
+<section class="view" id="v-profile">
+  <header><div><div class="brand"><i></i>Collectrip</div><h1>Profile</h1></div></header>
+  <div class="pcard">
+    <button class="pavatar" id="pAvatar" aria-label="Change profile picture"><img id="pImg" alt=""><span>Change</span></button>
+    <input class="pname" id="pName" maxlength="20" placeholder="Your name" autocomplete="off" autocorrect="off" spellcheck="false">
+    <div class="prank" id="pRank"></div>
+  </div>
+  <div class="stats">
+    <div><b id="sPlaces">0</b><span>places collected</span></div>
+    <div><b id="sCountries">0</b><span>countries</span></div>
+    <div><b id="sWorld">0%</b><span>of the world</span></div>
+  </div>
+  <div class="group"><h2>Profile picture</h2></div>
+  <div class="pick" id="pick">
+    <button data-av="guga" aria-label="Avatar one"><img alt=""></button>
+    <button data-av="vicky" aria-label="Avatar two"><img alt=""></button>
+    <button data-av="photo" class="upload">&#128247;<span>Your photo</span></button>
+  </div>
+  <input type="file" accept="image/*" id="file" hidden>
+  <div class="group"><h2>Your trip</h2></div>
+  <div class="prow"><span>&#127464;&#127487;</span><div><b>Prague, Czechia</b><small>Guga &amp; Vicky. Sign-in and shared groups are coming next.</small></div></div>
+  <footer><button id="reset">Reset my Prague check marks</button></footer>
+</section>
 </div>
+
+<div class="tabbar"><nav id="tabs">
+  <button class="tab on" data-tab="explore"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Explore</span></button>
+  <button class="tab" data-tab="map"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>Map</span></button>
+  <button class="tab" data-tab="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-4 4.2-5.5 7.5-5.5s6.3 1.5 7.5 5.5"/></svg><span>Profile</span></button>
+</nav></div>
+
+<div class="ask" id="ask"><div class="askbox" role="alertdialog" aria-modal="true">
+  <h4 id="askT"></h4><p id="askP"></p>
+  <div class="askbtns"><button id="askNo">Keep it</button><button id="askYes" class="danger">Remove</button></div>
+</div></div>
+<div id="avStock" hidden>
+<svg xmlns="http://www.w3.org/2000/svg" data-av="guga" viewBox="0 0 120 120" role="img" aria-label="Guga">
+        <defs>
+          <radialGradient id="gSkin" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#FFE0CC"/><stop offset=".7" stop-color="#F6C6A8"/><stop offset="1" stop-color="#E5A885"/></radialGradient>
+          <linearGradient id="gHair" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#5A3D30"/><stop offset=".5" stop-color="#3A261E"/><stop offset="1" stop-color="#231611"/></linearGradient>
+          <radialGradient id="gIris" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#8A5A34"/><stop offset="1" stop-color="#4A2D18"/></radialGradient>
+          <linearGradient id="gBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCE8FF"/><stop offset="1" stop-color="#C3D3F7"/></linearGradient>
+        </defs>
+        <rect width="120" height="120" fill="url(#gBg)"/>
+        <path d="M44 96h32v30H44z" fill="#E9B08E"/>
+        <ellipse cx="27" cy="70" rx="7" ry="10.5" fill="#F0BC9C"/><ellipse cx="93" cy="70" rx="7" ry="10.5" fill="#F0BC9C"/>
+        <path d="M29 60c0-21 13-31 31-31s31 10 31 31c0 27-13 47-31 47S29 87 29 60z" fill="url(#gSkin)"/>
+        <path d="M33 78c5 20 15 29 27 29s22-9 27-29c-4 12-14 19-27 19s-23-7-27-19z" fill="#3A261E" opacity=".1"/>
+        <path d="M26 64c-5-27 10-46 35-47 23-1 39 13 34 44-2-11-6-19-12-23-15 5-33 5-45 0-6 6-10 14-12 26z" fill="url(#gHair)"/>
+        <path d="M40 30c8-8 22-10 36-5M36 37c10-7 26-9 42-3M70 22c8 2 14 7 18 14" stroke="#7A5644" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/>
+        <path d="M37 60q9-6 18-1.5M65 58.5q9-4.5 18 1.5" stroke="#2B1B15" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+        <ellipse cx="46" cy="72" rx="7.5" ry="8" fill="#fff"/><ellipse cx="74" cy="72" rx="7.5" ry="8" fill="#fff"/>
+        <circle cx="47" cy="72.5" r="5.2" fill="url(#gIris)"/><circle cx="73" cy="72.5" r="5.2" fill="url(#gIris)"/>
+        <circle cx="47" cy="72.5" r="2.6" fill="#0E0906"/><circle cx="73" cy="72.5" r="2.6" fill="#0E0906"/>
+        <circle cx="49" cy="70.3" r="1.5" fill="#fff"/><circle cx="75" cy="70.3" r="1.5" fill="#fff"/>
+        <path d="M38.5 68q7.5-6 15 0M66.5 68q7.5-6 15 0" stroke="#2B1B15" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>
+        <path d="M55 83q5 4.5 10 0" stroke="#D2906E" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <path d="M48 91q12 4 24 0q-3 9-12 9t-12-9z" fill="#8E3A32"/>
+        <path d="M49.5 91.5q10.5 3 21 0l-1 3q-9.5 2-19 0z" fill="#fff"/>
+      </svg>
+<svg xmlns="http://www.w3.org/2000/svg" data-av="vicky" viewBox="0 0 120 120" role="img" aria-label="Vicky">
+        <defs>
+          <radialGradient id="vSkin" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#FFE6D6"/><stop offset=".7" stop-color="#F8CFB6"/><stop offset="1" stop-color="#E9B194"/></radialGradient>
+          <radialGradient id="vHair" cx=".5" cy=".25" r=".9"><stop offset="0" stop-color="#4A332B"/><stop offset=".6" stop-color="#2E1E19"/><stop offset="1" stop-color="#1D120F"/></radialGradient>
+          <radialGradient id="vIris" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#7C5230"/><stop offset="1" stop-color="#3E2614"/></radialGradient>
+          <linearGradient id="vBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE3EC"/><stop offset="1" stop-color="#FFD0C2"/></linearGradient>
+        </defs>
+        <rect width="120" height="120" fill="url(#vBg)"/>
+        <g fill="#2E1E19">
+          <circle cx="60" cy="44" r="34"/><circle cx="38" cy="28" r="15"/><circle cx="82" cy="28" r="15"/><circle cx="60" cy="20" r="14"/>
+          <circle cx="24" cy="52" r="16"/><circle cx="96" cy="52" r="16"/>
+          <circle cx="18" cy="74" r="16"/><circle cx="102" cy="74" r="16"/>
+          <circle cx="20" cy="96" r="16"/><circle cx="100" cy="96" r="16"/>
+          <circle cx="28" cy="114" r="15"/><circle cx="92" cy="114" r="15"/>
+        </g>
+        <path d="M46 96h28v30H46z" fill="#EDBBA0"/>
+        <path d="M31 62c0-20 12-30 29-30s29 10 29 30c0 26-12 45-29 45S31 88 31 62z" fill="url(#vSkin)"/>
+        <path d="M30 66c-3-22 9-37 30-37s33 15 30 37c-3-12-9-20-17-23-9 3-18 3-26 0-8 3-14 11-17 23z" fill="url(#vHair)"/>
+        <g fill="#2E1E19"><circle cx="30" cy="70" r="9"/><circle cx="90" cy="70" r="9"/><circle cx="27" cy="86" r="10"/><circle cx="93" cy="86" r="10"/><circle cx="31" cy="102" r="10"/><circle cx="89" cy="102" r="10"/></g>
+        <path d="M30 40q6-8 14-6M76 34q8-2 14 6M22 60q-4 8-2 16M98 60q4 8 2 16M24 92q0 8 4 12M96 92q0 8-4 12" stroke="#6A4A3E" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/>
+        <path d="M39 62q8-5 16-1.5M65 60.5q8-3.5 16 1.5" stroke="#2A1B18" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="47" cy="73" rx="7.5" ry="8.2" fill="#fff"/><ellipse cx="73" cy="73" rx="7.5" ry="8.2" fill="#fff"/>
+        <circle cx="48" cy="73.5" r="5.4" fill="url(#vIris)"/><circle cx="72" cy="73.5" r="5.4" fill="url(#vIris)"/>
+        <circle cx="48" cy="73.5" r="2.7" fill="#0E0906"/><circle cx="72" cy="73.5" r="2.7" fill="#0E0906"/>
+        <circle cx="50" cy="71.2" r="1.6" fill="#fff"/><circle cx="74" cy="71.2" r="1.6" fill="#fff"/>
+        <path d="M38.5 70q8.5-8 17-1M64.5 69q8.5-7 17 1" stroke="#1D120F" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M38.5 70l-2.5-2.5M81.5 70l2.5-2.5" stroke="#1D120F" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="40" cy="84" r="6" fill="#FF9C8F" opacity=".28"/><circle cx="80" cy="84" r="6" fill="#FF9C8F" opacity=".28"/>
+        <path d="M56 84q4 3.5 8 0" stroke="#DB9C80" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M50 92q10 3.5 20 0q-3 7.5-10 7.5t-10-7.5z" fill="#D9706B"/>
+        <path d="M51.5 92.5q8.5 2.5 17 0l-1 2.5q-7.5 1.5-15 0z" fill="#fff"/>
+      </svg>
+</div>
+
 
 <div class="scrim" id="scrim"></div>
 <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-hidden="true">
@@ -273,12 +405,13 @@ footer button{color:var(--muted);text-decoration:underline;font-size:12.5px}
 
 <script src="data/prague.js"></script>
 <script src="data/prague-photos.js"></script>
+<script src="data/world.js"></script>
 <script>
 (function(){
   var CITY = window.CITY, PHOTOS = window.PHOTOS || {}, KEY = "collectrip:" + CITY.id + ":v1";
   var done = {};
   try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){}
-  var ui = { cat: "all", filter: "all", must: false, sheet: null, zone: "center" };
+  var ui = { cat: "all", filter: "all", must: false, sheet: null, zone: "center", tab: "explore" };
   try { ui.zone = localStorage.getItem(KEY + ":zone") || "center"; } catch(e){}
   var $ = function(id){ return document.getElementById(id); };
   var CATS = {}; CITY.categories.forEach(function(c){ CATS[c.id] = c; });
@@ -317,7 +450,9 @@ footer button{color:var(--muted);text-decoration:underline;font-size:12.5px}
       if (!ps.length) { if (ui.cat === c.id) ui.cat = "all"; return; }
       html += c.finder ? chip(c.id, c.icon, c.name) : chip(c.id, c.icon, c.name, count(ps), ps.length);
     });
+    var keepScroll = $("cats").scrollLeft;
     $("cats").innerHTML = html;
+    $("cats").scrollLeft = keepScroll;
     [].forEach.call(document.querySelectorAll("[data-gc]"), function(el){
       var ps = inCat(el.dataset.gc); el.textContent = count(ps) + "/" + ps.length;
     });
@@ -425,10 +560,24 @@ footer button{color:var(--muted);text-decoration:underline;font-size:12.5px}
     document.body.classList.remove("locked");
   }
 
+  /* ----- confirm dialog ----- */
+  var askCb = null;
+  function ask(title, text, yes, cb){
+    $("askT").textContent = title; $("askP").textContent = text; $("askYes").textContent = yes;
+    askCb = cb; $("ask").classList.add("show");
+  }
+  function closeAsk(run){ $("ask").classList.remove("show"); var cb = askCb; askCb = null; if (run && cb) cb(); }
+  $("askNo").addEventListener("click", function(){ closeAsk(false); });
+  $("askYes").addEventListener("click", function(){ closeAsk(true); });
+  $("ask").addEventListener("click", function(e){ if (e.target === $("ask")) closeAsk(false); });
+
   function toggle(id){
-    if (done[id]) delete done[id]; else done[id] = Date.now();
+    if (done[id]) ask("Remove this check mark?", BYID[id].n + " will go back to your to-go list.", "Remove", function(){ setDone(id, false); });
+    else setDone(id, true);
+  }
+  function setDone(id, nowDone){
+    if (nowDone) done[id] = Date.now(); else delete done[id];
     save(); renderStats();
-    var nowDone = !!done[id];
     var el = document.querySelector('.place[data-id="' + id + '"]');
     if (ui.filter === "all") {
       if (el) {
@@ -440,7 +589,7 @@ footer button{color:var(--muted);text-decoration:underline;font-size:12.5px}
     paintCollect();
     if (nowDone) {
       var d = count(COLLECT), t = COLLECT.length;
-      toast(d === t ? "👑 All " + t + " collected!" : "✓ Collected · " + d + " of " + t);
+      toast(d === t ? "\uD83D\uDC51 All " + t + " collected!" : "\u2713 Collected \u00B7 " + d + " of " + t);
     }
   }
 
@@ -450,17 +599,22 @@ footer button{color:var(--muted);text-decoration:underline;font-size:12.5px}
     clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 1800);
   }
 
+  function swapList(){ var l = $("list"); l.classList.remove("swap"); void l.offsetWidth; l.classList.add("swap"); }
   $("cats").addEventListener("click", function(e){
-    var b = e.target.closest("[data-cat]"); if (!b) return;
-    ui.cat = b.dataset.cat; renderStats(); renderList();
-    var on = document.querySelector(".cat.on"); if (on && on.scrollIntoView) on.scrollIntoView({inline:"center",block:"nearest"});
-    var top = $("list").getBoundingClientRect().top + window.scrollY - 130;
+    var b = e.target.closest("[data-cat]"); if (!b || b.dataset.cat === ui.cat) return;
+    ui.cat = b.dataset.cat;
+    // Only move the highlight; the row itself stays put and then slides to the chosen button.
+    [].forEach.call(document.querySelectorAll(".cat"), function(c){ c.classList.toggle("on", c === b); });
+    renderList(); swapList();
+    var row = $("cats");
+    row.scrollTo({ left: b.offsetLeft - row.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });
+    var top = $("list").getBoundingClientRect().top + window.scrollY - 190;
     if (window.scrollY > top) window.scrollTo(0, top);
   });
   $("zone").addEventListener("click", function(e){
     var b = e.target.closest("[data-z]"); if (!b) return;
     ui.zone = b.dataset.z; try { localStorage.setItem(KEY + ":zone", ui.zone); } catch(x){}
-    renderStats(); renderList(); renderStats();
+    renderStats(); renderList(); renderStats(); swapList();
   });
   $("seg").addEventListener("click", function(e){
     var b = e.target.closest("[data-f]"); if (!b) return;
@@ -476,11 +630,133 @@ footer button{color:var(--muted);text-decoration:underline;font-size:12.5px}
   $("close").addEventListener("click", closeSheet);
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && ui.sheet) closeSheet(); });
   $("reset").addEventListener("click", function(){
-    if (!count(COLLECT)) return;
-    if (confirm("Clear every check mark for " + CITY.name + "? This can't be undone.")) { done = {}; save(); renderStats(); renderList(); }
+    if (!count(COLLECT)) { toast("Nothing to reset"); return; }
+    ask("Reset all check marks?", "Every place in " + CITY.name + " goes back to not visited. This can't be undone.", "Reset", function(){
+      done = {}; save(); renderStats(); renderList(); renderProfile(); toast("Check marks cleared");
+    });
   });
 
-  renderStats(); renderList();
+  /* ----- world map ----- */
+  var WORLD = window.WORLD || { w: 1000, h: 500, c: [], x: [] }, WKEY = "collectrip:world:v1", been = {};
+  try { been = JSON.parse(localStorage.getItem(WKEY)) || {}; } catch(e){}
+  var COUNTRIES = WORLD.c.concat(WORLD.x).sort(function(a, b){ return a.n.localeCompare(b.n); });
+  var CBY = {}; COUNTRIES.forEach(function(c){ CBY[c.id] = c; });
+  var wui = { q: "", f: "all", pick: null, zoom: 1, built: false };
+  function saveWorld(){ try { localStorage.setItem(WKEY, JSON.stringify(been)); } catch(e){} }
+  function beenCount(){ return COUNTRIES.filter(function(c){ return been[c.id]; }).length; }
+  function worldPct(){ var p = COUNTRIES.length ? beenCount() / COUNTRIES.length * 100 : 0; return (p > 0 && p < 10 ? p.toFixed(1) : Math.round(p)) + "%"; }
+  function flag(id){ return String.fromCodePoint(127397 + id.charCodeAt(0), 127397 + id.charCodeAt(1)); }
+  function paintMap(){
+    var svg = $("map");
+    if (!wui.built) {
+      wui.built = true;
+      svg.setAttribute("viewBox", "0 0 " + WORLD.w + " " + WORLD.h);
+      svg.innerHTML = WORLD.c.map(function(c){ return '<path data-id="' + c.id + '" d="' + c.d + '"/>'; }).join("");
+    }
+    [].forEach.call(svg.children, function(p){
+      var id = p.getAttribute("data-id");
+      p.setAttribute("class", (been[id] ? "been" : "") + (wui.pick === id ? " pick" : ""));
+    });
+  }
+  function paintPicked(){
+    var el = $("picked"), c = wui.pick && CBY[wui.pick];
+    if (!c) { el.innerHTML = '<span class="hint">Tap a country on the map, or use the list below.</span>'; return; }
+    el.innerHTML = '<span class="flag">' + flag(c.id) + '</span><b>' + c.n + '</b><button class="pbtn' + (been[c.id] ? " done" : "") + '" id="pickBtn">' + (been[c.id] ? "\u2713 Been there" : "I've been there") + '</button>';
+  }
+  function renderWorld(){
+    paintMap(); paintPicked();
+    var n = beenCount(), t = COUNTRIES.length;
+    $("wNum").textContent = n; $("wTotal").textContent = "/ " + t + " countries";
+    $("wBar").style.width = (t ? n / t * 100 : 0) + "%";
+    $("wPct").textContent = "\uD83C\uDF0D " + worldPct() + " of the world";
+    $("wLeft").textContent = n ? (t - n) + " still to see" : "Mark the countries you have been to";
+    var q = wui.q.trim().toLowerCase();
+    var rows = COUNTRIES.filter(function(c){ return (!q || c.n.toLowerCase().indexOf(q) >= 0) && (wui.f === "all" || been[c.id]); });
+    $("clist").innerHTML = rows.length ? rows.map(function(c){
+      return '<button class="crow' + (been[c.id] ? " done" : "") + '" data-c="' + c.id + '" aria-pressed="' + !!been[c.id] + '"><span class="flag">' + flag(c.id) + '</span><span class="cname">' + c.n + '</span><span class="check">' + CHECK + '</span></button>';
+    }).join("") : '<div class="empty">' + (wui.f === "been" && !q ? "<b>\uD83C\uDF0D</b>No countries yet.<br>Mark the ones you have been to." : "<b>\uD83D\uDD0E</b>No country matches that.") + '</div>';
+    [].forEach.call(document.querySelectorAll("#wseg button"), function(b){ b.classList.toggle("on", b.dataset.w === wui.f); });
+  }
+  function toggleCountry(id){
+    var c = CBY[id]; if (!c) return;
+    if (been[id]) ask("Remove " + c.n + "?", "It will no longer count as a country you have visited.", "Remove", function(){ delete been[id]; saveWorld(); renderWorld(); });
+    else { been[id] = Date.now(); saveWorld(); renderWorld(); toast("\u2713 " + c.n + " \u00B7 " + worldPct() + " of the world"); }
+  }
+  function setZoom(z){
+    var sc = $("mapScroll"), cx = (sc.scrollLeft + sc.clientWidth / 2) / sc.scrollWidth, cy = (sc.scrollTop + sc.clientHeight / 2) / sc.scrollHeight;
+    wui.zoom = Math.max(1, Math.min(8, z)); $("map").style.width = (wui.zoom * 100) + "%";
+    sc.scrollLeft = cx * sc.scrollWidth - sc.clientWidth / 2; sc.scrollTop = cy * sc.scrollHeight - sc.clientHeight / 2;
+  }
+  $("zIn").addEventListener("click", function(){ setZoom(wui.zoom * 2); });
+  $("zOut").addEventListener("click", function(){ setZoom(wui.zoom / 2); });
+  $("map").addEventListener("click", function(e){
+    var id = e.target.getAttribute && e.target.getAttribute("data-id"); if (!id) return;
+    wui.pick = id; paintMap(); paintPicked();
+  });
+  $("picked").addEventListener("click", function(e){ if (e.target.closest("#pickBtn")) toggleCountry(wui.pick); });
+  $("clist").addEventListener("click", function(e){ var r = e.target.closest("[data-c]"); if (r) toggleCountry(r.dataset.c); });
+  $("q").addEventListener("input", function(){ wui.q = this.value; renderWorld(); });
+  $("wseg").addEventListener("click", function(e){ var b = e.target.closest("[data-w]"); if (b) { wui.f = b.dataset.w; renderWorld(); } });
+
+  /* ----- profile ----- */
+  var PKEY = "collectrip:profile:v1", profile = { name: "Guga", avatar: "guga", photo: "" };
+  try { var sp = JSON.parse(localStorage.getItem(PKEY)); if (sp && sp.avatar) profile = sp; } catch(e){}
+  var STOCK = {};
+  [].forEach.call(document.querySelectorAll("#avStock svg"), function(svg){
+    STOCK[svg.getAttribute("data-av")] = "data:image/svg+xml," + encodeURIComponent(svg.outerHTML);
+  });
+  function avatarUrl(){ return profile.avatar === "photo" && profile.photo ? profile.photo : (STOCK[profile.avatar] || STOCK.guga); }
+  function saveProfile(){ try { localStorage.setItem(PKEY, JSON.stringify(profile)); } catch(e){ toast("Couldn't save that"); } }
+  function renderProfile(){
+    $("meImg").src = $("pImg").src = avatarUrl();
+    if (document.activeElement !== $("pName")) $("pName").value = profile.name || "";
+    $("sPlaces").textContent = count(COLLECT);
+    $("sCountries").textContent = beenCount();
+    $("sWorld").textContent = worldPct();
+    $("pRank").textContent = $("rank").textContent;
+    [].forEach.call(document.querySelectorAll("#pick button"), function(b){
+      var k = b.dataset.av, img = b.querySelector("img");
+      if (img) img.src = STOCK[k];
+      b.classList.toggle("on", profile.avatar === k);
+    });
+  }
+  $("pick").addEventListener("click", function(e){
+    var b = e.target.closest("[data-av]"); if (!b) return;
+    if (b.dataset.av === "photo") { $("file").click(); return; }
+    profile.avatar = b.dataset.av; saveProfile(); renderProfile();
+  });
+  $("pAvatar").addEventListener("click", function(){ $("file").click(); });
+  $("pName").addEventListener("input", function(){ profile.name = this.value.trim(); saveProfile(); });
+  $("pName").addEventListener("keydown", function(e){ if (e.key === "Enter") this.blur(); });
+  $("file").addEventListener("change", function(){
+    var f = this.files && this.files[0]; this.value = ""; if (!f) return;
+    var url = URL.createObjectURL(f), img = new Image();
+    img.onload = function(){
+      var side = Math.min(img.naturalWidth, img.naturalHeight), c = document.createElement("canvas");
+      c.width = c.height = 320;
+      c.getContext("2d").drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, 320, 320);
+      profile.photo = c.toDataURL("image/jpeg", .86); profile.avatar = "photo";
+      URL.revokeObjectURL(url); saveProfile(); renderProfile(); toast("Profile picture updated");
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); toast("Couldn't read that photo"); };
+    img.src = url;
+  });
+
+  /* ----- tabs ----- */
+  var scrollPos = {};
+  function showTab(t){
+    if (t === ui.tab) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    scrollPos[ui.tab] = window.scrollY; ui.tab = t;
+    [].forEach.call(document.querySelectorAll(".view"), function(v){ v.classList.toggle("on", v.id === "v-" + t); });
+    [].forEach.call(document.querySelectorAll(".tab"), function(b){ b.classList.toggle("on", b.dataset.tab === t); });
+    if (t === "map") renderWorld();
+    if (t === "profile") renderProfile();
+    window.scrollTo(0, scrollPos[t] || 0);
+  }
+  $("tabs").addEventListener("click", function(e){ var b = e.target.closest("[data-tab]"); if (b) showTab(b.dataset.tab); });
+  $("meBtn").addEventListener("click", function(){ showTab("profile"); });
+
+  renderStats(); renderList(); renderProfile();
 
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     navigator.serviceWorker.register("sw.js").catch(function(){});
