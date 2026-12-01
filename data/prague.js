@@ -9,6 +9,7 @@ window.CITY = {
   flag: "🇨🇿",
   categories: [
     { id: "sights", name: "Sights", icon: "🏰" },
+    { id: "museums", name: "Museums", icon: "🖼️" },
     { id: "views", name: "Views & Parks", icon: "🌳" },
     { id: "eat", name: "Restaurants", icon: "🍽️" },
     { id: "street", name: "Street Food", icon: "🌭" },
@@ -39,6 +40,18 @@ window.CITY = {
     { id: "national-theatre", c: "sights", s: 0, e: "🎭", n: "National Theatre", a: "New Town riverside", t: "Golden-roofed theatre on the river. Opera and ballet tickets are far cheaper than in Western Europe: a great evening out." },
     { id: "loreta", c: "sights", s: 0, e: "🔔", n: "Loreta", a: "Hradčany", t: "Pilgrimage site with a carillon that plays every hour and a treasury with a 6,000-diamond monstrance." },
     { id: "tv-tower", z: "out", c: "sights", s: 0, e: "📡", n: "Žižkov TV Tower", a: "Žižkov", t: "The strange rocket-like tower with giant babies crawling up it. Observation deck at 93 m." },
+
+    // ---------- MUSEUMS ----------
+    { id: "national-museum", c: "museums", s: 1, e: "🏛️", n: "National Museum", a: "Top of Wenceslas Square", t: "The grand building at the top of the square. Go for the marble staircase hall, the dome view and the natural history rooms. A tunnel links it to the modern building next door." },
+    { id: "communism", c: "museums", s: 1, e: "🚩", n: "Museum of Communism", a: "New Town", t: "Life in Czechoslovakia from 1948 to the Velvet Revolution: shop queues, secret police, propaganda. Compact and takes about an hour. Explains a lot of what you see in the city." },
+    { id: "lobkowicz", c: "museums", s: 1, e: "🎼", n: "Lobkowicz Palace", a: "Inside Prague Castle", t: "A private family collection with original Beethoven and Mozart scores and Canaletto paintings. The audio guide is narrated by the family and is the best in Prague. Café terrace with a view." },
+    { id: "technical", c: "museums", s: 0, e: "🚂", n: "National Technical Museum", a: "Letná", t: "A huge hall of vintage cars, planes hanging from the ceiling, steam trains and motorbikes. Great even if you are not into engineering." },
+    { id: "kampa-museum", c: "museums", s: 0, e: "🐧", n: "Museum Kampa", a: "Kampa Island", t: "Modern Central European art in an old mill on the river. Outside: the line of yellow penguins and the giant babies." },
+    { id: "upm", c: "museums", s: 0, e: "🏺", n: "Museum of Decorative Arts", a: "Old Town", t: "Glass, fashion, posters and furniture, with Bohemian glass as the star. From the upstairs windows you look straight down into the Old Jewish Cemetery." },
+    { id: "st-agnes", c: "museums", s: 0, e: "🕊️", n: "Convent of St. Agnes", a: "Old Town", t: "Medieval Bohemian art inside the oldest Gothic building in Prague. Quiet, with a free sculpture garden." },
+    { id: "illusion", c: "museums", s: 0, e: "🪄", n: "Illusion Art Museum", a: "Old Town Square", t: "Trick-art rooms made for photos of the two of you: giant chairs, upside-down scenes, hidden pictures. Light fun for a rainy hour." },
+    { id: "trade-fair", c: "museums", z: "out", s: 0, e: "🖼️", n: "National Gallery: Trade Fair Palace", a: "Holešovice · 10 min by tram", t: "The biggest art museum in the country, in a 1920s functionalist building. Czech modern art plus Picasso, Klimt, Van Gogh and Monet." },
+    { id: "dox", c: "museums", z: "out", s: 0, e: "🎈", n: "DOX Centre for Contemporary Art", a: "Holešovice · 15 min by tram", t: "Edgy contemporary art in a converted factory, with a wooden airship you can walk inside built on the roof." },
 
     // ---------- VIEWS & PARKS ----------
     { id: "letna", c: "views", s: 1, e: "🌁", n: "Letná Park viewpoint", a: "Letná", t: "The famous photo of all the bridges lined up. Walk to the Hanavský Pavilion and the giant Metronome." },
@@ -111,8 +124,8 @@ window.CITY = {
     { id: "narrowest", c: "do", s: 0, e: "🚦", n: "Narrowest street in Prague", a: "Malá Strana", t: "A 50 cm wide alley with its own traffic light so people don't get stuck in the middle." },
     { id: "beer-spa", c: "do", s: 0, e: "🛁", n: "Beer spa for two", a: "Several in the centre", t: "Soak in a wooden tub of warm hops with your own unlimited beer tap. Silly, relaxing, good couple thing. Book ahead." },
     { id: "concert", c: "do", s: 0, e: "🎻", n: "Classical concert", a: "Rudolfinum or Municipal House", t: "Prague is Mozart and Dvořák's city. A one-hour evening concert in one of the big halls is easy to book." },
-    { id: "mucha", c: "do", s: 0, e: "🖼️", n: "Mucha Museum", a: "New Town", t: "Alfons Mucha's Art Nouveau posters. Small, takes about 45 minutes." },
-    { id: "kafka-museum", c: "do", s: 0, e: "🖋️", n: "Kafka Museum & Piss statues", a: "Malá Strana", t: "A moody museum, and in the courtyard two bronze men peeing into a pond shaped like Czechia." },
+    { id: "mucha", c: "museums", s: 0, e: "🖼️", n: "Mucha Museum", a: "New Town", t: "Alfons Mucha's Art Nouveau posters. Small, takes about 45 minutes." },
+    { id: "kafka-museum", c: "museums", s: 0, e: "🖋️", n: "Kafka Museum & Piss statues", a: "Malá Strana", t: "A moody museum, and in the courtyard two bronze men peeing into a pond shaped like Czechia." },
     { id: "havelske", c: "do", s: 0, e: "🧺", n: "Havel's Market", a: "Old Town", t: "An open-air market running since 1232. Fruit, wooden toys, souvenirs. Good for small gifts." },
     { id: "kutna-hora", z: "out", c: "do", s: 1, e: "💀", n: "Day trip: Kutná Hora", a: "1 hour by train", t: "The Bone Church decorated with 40,000 human skeletons, plus a huge Gothic cathedral. An easy half-day trip." },
     { id: "karlstejn", z: "out", c: "do", s: 0, e: "🏞️", n: "Day trip: Karlštejn Castle", a: "40 minutes by train", t: "A fairy-tale castle on a hill above a village. Check winter opening days before going." },

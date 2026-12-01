@@ -2243,5 +2243,240 @@ window.PHOTOS = {
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Sk%C3%A1la_s_bronzov%C3%BDmi_sochami_surikat%C5%AF_p%C5%99ed_pra%C5%BEskou_ZOO%2C_U_trojsk%C3%A9ho_z%C3%A1mku%2C_Praha_-_Troja_03.JPG/960px-Sk%C3%A1la_s_bronzov%C3%BDmi_sochami_surikat%C5%AF_p%C5%99ed_pra%C5%BEskou_ZOO%2C_U_trojsk%C3%A9ho_z%C3%A1mku%2C_Praha_-_Troja_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "p": "https://commons.wikimedia.org/wiki/File:Sk%C3%A1la_s_bronzov%C3%BDmi_sochami_surikat%C5%AF_p%C5%99ed_pra%C5%BEskou_ZOO,_U_trojsk%C3%A9ho_z%C3%A1mku,_Praha_-_Troja_03.JPG"
   }
+ ],
+ "national-museum": [
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Museo_Nacional%2C_Praga%2C_Rep%C3%BAblica_Checa%2C_2022-07-02%2C_DD_265-267_HDR.jpg/330px-Museo_Nacional%2C_Praga%2C_Rep%C3%BAblica_Checa%2C_2022-07-02%2C_DD_265-267_HDR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Museo_Nacional%2C_Praga%2C_Rep%C3%BAblica_Checa%2C_2022-07-02%2C_DD_265-267_HDR.jpg/960px-Museo_Nacional%2C_Praga%2C_Rep%C3%BAblica_Checa%2C_2022-07-02%2C_DD_265-267_HDR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Museo_Nacional,_Praga,_Rep%C3%BAblica_Checa,_2022-07-02,_DD_265-267_HDR.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Praha%2C_N%C3%A1rodn%C3%AD_muzeum%2C_kupole.jpg/330px-Praha%2C_N%C3%A1rodn%C3%AD_muzeum%2C_kupole.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Praha%2C_N%C3%A1rodn%C3%AD_muzeum%2C_kupole.jpg/960px-Praha%2C_N%C3%A1rodn%C3%AD_muzeum%2C_kupole.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Praha,_N%C3%A1rodn%C3%AD_muzeum,_kupole.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Praha%2C_N%C3%A1rodn%C3%AD_muzeum%2C_interi%C3%A9r.jpg/330px-Praha%2C_N%C3%A1rodn%C3%AD_muzeum%2C_interi%C3%A9r.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Praha%2C_N%C3%A1rodn%C3%AD_muzeum%2C_interi%C3%A9r.jpg/960px-Praha%2C_N%C3%A1rodn%C3%AD_muzeum%2C_interi%C3%A9r.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Praha,_N%C3%A1rodn%C3%AD_muzeum,_interi%C3%A9r.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Praha%2C_N%C3%A1rodn%C3%AD_muzeum%2C_hlavn%C3%AD_schodi%C5%A1t%C4%9B.jpg/330px-Praha%2C_N%C3%A1rodn%C3%AD_muzeum%2C_hlavn%C3%AD_schodi%C5%A1t%C4%9B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Praha%2C_N%C3%A1rodn%C3%AD_muzeum%2C_hlavn%C3%AD_schodi%C5%A1t%C4%9B.jpg/960px-Praha%2C_N%C3%A1rodn%C3%AD_muzeum%2C_hlavn%C3%AD_schodi%C5%A1t%C4%9B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Praha,_N%C3%A1rodn%C3%AD_muzeum,_hlavn%C3%AD_schodi%C5%A1t%C4%9B.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Praha%2C_N%C3%A1rodn%C3%AD_muzeum%2C_Panteon_%285%29.jpg/330px-Praha%2C_N%C3%A1rodn%C3%AD_muzeum%2C_Panteon_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Praha%2C_N%C3%A1rodn%C3%AD_muzeum%2C_Panteon_%285%29.jpg/960px-Praha%2C_N%C3%A1rodn%C3%AD_muzeum%2C_Panteon_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Praha,_N%C3%A1rodn%C3%AD_muzeum,_Panteon_(5).jpg"
+  }
+ ],
+ "communism": [
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Visiting_the_Museum_of_Communism_13.jpg/330px-Visiting_the_Museum_of_Communism_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Visiting_the_Museum_of_Communism_13.jpg/960px-Visiting_the_Museum_of_Communism_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Visiting_the_Museum_of_Communism_13.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Visiting_the_Museum_of_Communism_48.jpg/330px-Visiting_the_Museum_of_Communism_48.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Visiting_the_Museum_of_Communism_48.jpg/960px-Visiting_the_Museum_of_Communism_48.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Visiting_the_Museum_of_Communism_48.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Visiting_the_Museum_of_Communism_07.jpg/330px-Visiting_the_Museum_of_Communism_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Visiting_the_Museum_of_Communism_07.jpg/960px-Visiting_the_Museum_of_Communism_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Visiting_the_Museum_of_Communism_07.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Visiting_the_Museum_of_Communism_34.jpg/330px-Visiting_the_Museum_of_Communism_34.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Visiting_the_Museum_of_Communism_34.jpg/960px-Visiting_the_Museum_of_Communism_34.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Visiting_the_Museum_of_Communism_34.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Visiting_the_Museum_of_Communism_23.jpg/330px-Visiting_the_Museum_of_Communism_23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Visiting_the_Museum_of_Communism_23.jpg/960px-Visiting_the_Museum_of_Communism_23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Visiting_the_Museum_of_Communism_23.jpg"
+  }
+ ],
+ "lobkowicz": [
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Lobkovick%C3%BD_pal%C3%A1c_%28Pra%C5%BEsk%C3%BD_hrad%29_03.JPG/330px-Lobkovick%C3%BD_pal%C3%A1c_%28Pra%C5%BEsk%C3%BD_hrad%29_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Lobkovick%C3%BD_pal%C3%A1c_%28Pra%C5%BEsk%C3%BD_hrad%29_03.JPG/960px-Lobkovick%C3%BD_pal%C3%A1c_%28Pra%C5%BEsk%C3%BD_hrad%29_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Lobkovick%C3%BD_pal%C3%A1c_(Pra%C5%BEsk%C3%BD_hrad)_03.JPG"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Facade_of_the_Lobkowicz_Palace_in_the_Prague_Castle.jpg/330px-Facade_of_the_Lobkowicz_Palace_in_the_Prague_Castle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Facade_of_the_Lobkowicz_Palace_in_the_Prague_Castle.jpg/960px-Facade_of_the_Lobkowicz_Palace_in_the_Prague_Castle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Facade_of_the_Lobkowicz_Palace_in_the_Prague_Castle.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Armor_and_weaponry%2C_Lobkowicz_Palace_%283%29_%2826121538911%29.jpg/330px-Armor_and_weaponry%2C_Lobkowicz_Palace_%283%29_%2826121538911%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Armor_and_weaponry%2C_Lobkowicz_Palace_%283%29_%2826121538911%29.jpg/960px-Armor_and_weaponry%2C_Lobkowicz_Palace_%283%29_%2826121538911%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Armor_and_weaponry,_Lobkowicz_Palace_(3)_(26121538911).jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Armor_and_weaponry%2C_Lobkowicz_Palace_%282%29_%2825585293233%29.jpg/330px-Armor_and_weaponry%2C_Lobkowicz_Palace_%282%29_%2825585293233%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Armor_and_weaponry%2C_Lobkowicz_Palace_%282%29_%2825585293233%29.jpg/960px-Armor_and_weaponry%2C_Lobkowicz_Palace_%282%29_%2825585293233%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Armor_and_weaponry,_Lobkowicz_Palace_(2)_(25585293233).jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Pieter_Brueghel_the_Elder%2C_Haymaking%2C_1565%2C_Lobkowicz_Palace_%285%29_%2825584128343%29.jpg/330px-Pieter_Brueghel_the_Elder%2C_Haymaking%2C_1565%2C_Lobkowicz_Palace_%285%29_%2825584128343%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Pieter_Brueghel_the_Elder%2C_Haymaking%2C_1565%2C_Lobkowicz_Palace_%285%29_%2825584128343%29.jpg/960px-Pieter_Brueghel_the_Elder%2C_Haymaking%2C_1565%2C_Lobkowicz_Palace_%285%29_%2825584128343%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Pieter_Brueghel_the_Elder,_Haymaking,_1565,_Lobkowicz_Palace_(5)_(25584128343).jpg"
+  }
+ ],
+ "technical": [
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Budova_N%C3%A1rodn%C3%ADho_technick%C3%A9ho_muzea_na_Letn%C3%A9.jpg/330px-Budova_N%C3%A1rodn%C3%ADho_technick%C3%A9ho_muzea_na_Letn%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Budova_N%C3%A1rodn%C3%ADho_technick%C3%A9ho_muzea_na_Letn%C3%A9.jpg/960px-Budova_N%C3%A1rodn%C3%ADho_technick%C3%A9ho_muzea_na_Letn%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Budova_N%C3%A1rodn%C3%ADho_technick%C3%A9ho_muzea_na_Letn%C3%A9.jpg"
+  }
+ ],
+ "kampa-museum": [
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Hlavn%C3%AD_budova_Musea_Kampa_z_terasy.jpg/330px-Hlavn%C3%AD_budova_Musea_Kampa_z_terasy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Hlavn%C3%AD_budova_Musea_Kampa_z_terasy.jpg/960px-Hlavn%C3%AD_budova_Musea_Kampa_z_terasy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Hlavn%C3%AD_budova_Musea_Kampa_z_terasy.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Prag%2C_Museum_Kampa_--_2019_--_6716.jpg/330px-Prag%2C_Museum_Kampa_--_2019_--_6716.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Prag%2C_Museum_Kampa_--_2019_--_6716.jpg/960px-Prag%2C_Museum_Kampa_--_2019_--_6716.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Prag,_Museum_Kampa_--_2019_--_6716.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Prag%2C_Museum_Kampa_--_2019_--_6715.jpg/330px-Prag%2C_Museum_Kampa_--_2019_--_6715.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Prag%2C_Museum_Kampa_--_2019_--_6715.jpg/960px-Prag%2C_Museum_Kampa_--_2019_--_6715.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Prag,_Museum_Kampa_--_2019_--_6715.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Praha%2C_Muzeum_Kampa_%28n%C3%A1dvo%C5%99%C3%AD%29.jpg/330px-Praha%2C_Muzeum_Kampa_%28n%C3%A1dvo%C5%99%C3%AD%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Praha%2C_Muzeum_Kampa_%28n%C3%A1dvo%C5%99%C3%AD%29.jpg/960px-Praha%2C_Muzeum_Kampa_%28n%C3%A1dvo%C5%99%C3%AD%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Praha,_Muzeum_Kampa_(n%C3%A1dvo%C5%99%C3%AD).jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Praha_-_Kampa_-_View_East_towards_Smetana_Museum.jpg/330px-Praha_-_Kampa_-_View_East_towards_Smetana_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Praha_-_Kampa_-_View_East_towards_Smetana_Museum.jpg/960px-Praha_-_Kampa_-_View_East_towards_Smetana_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Praha_-_Kampa_-_View_East_towards_Smetana_Museum.jpg"
+  }
+ ],
+ "upm": [
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Praha_UmPrum_1.jpg/330px-Praha_UmPrum_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Praha_UmPrum_1.jpg/960px-Praha_UmPrum_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Praha_UmPrum_1.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Praha_UmPrum_1.jpg/330px-Praha_UmPrum_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Praha_UmPrum_1.jpg/960px-Praha_UmPrum_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Praha_UmPrum_1.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Um%C4%9Bleckopr%C5%AFmyslov%C3%A9_museum_Praha_02.jpg/330px-Um%C4%9Bleckopr%C5%AFmyslov%C3%A9_museum_Praha_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Um%C4%9Bleckopr%C5%AFmyslov%C3%A9_museum_Praha_02.jpg/960px-Um%C4%9Bleckopr%C5%AFmyslov%C3%A9_museum_Praha_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Um%C4%9Bleckopr%C5%AFmyslov%C3%A9_museum_Praha_02.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Praha_UmPrum_2.jpg/330px-Praha_UmPrum_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Praha_UmPrum_2.jpg/960px-Praha_UmPrum_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Praha_UmPrum_2.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Praha%2C_Um%C4%9Bleckopr%C5%AFmyslov%C3%A9_muzeum%2C_ka%C5%A1na_%281%29.jpg/330px-Praha%2C_Um%C4%9Bleckopr%C5%AFmyslov%C3%A9_muzeum%2C_ka%C5%A1na_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Praha%2C_Um%C4%9Bleckopr%C5%AFmyslov%C3%A9_muzeum%2C_ka%C5%A1na_%281%29.jpg/960px-Praha%2C_Um%C4%9Bleckopr%C5%AFmyslov%C3%A9_muzeum%2C_ka%C5%A1na_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Praha,_Um%C4%9Bleckopr%C5%AFmyslov%C3%A9_muzeum,_ka%C5%A1na_(1).jpg"
+  }
+ ],
+ "st-agnes": [
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Ane%C5%BEsk%C3%BD_kl%C3%A1%C5%A1ter_sv._Salv%C3%A1tor_a_sv._Franti%C5%A1ek_1.jpg/330px-Ane%C5%BEsk%C3%BD_kl%C3%A1%C5%A1ter_sv._Salv%C3%A1tor_a_sv._Franti%C5%A1ek_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Ane%C5%BEsk%C3%BD_kl%C3%A1%C5%A1ter_sv._Salv%C3%A1tor_a_sv._Franti%C5%A1ek_1.jpg/960px-Ane%C5%BEsk%C3%BD_kl%C3%A1%C5%A1ter_sv._Salv%C3%A1tor_a_sv._Franti%C5%A1ek_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Ane%C5%BEsk%C3%BD_kl%C3%A1%C5%A1ter_sv._Salv%C3%A1tor_a_sv._Franti%C5%A1ek_1.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Ane%C5%BEsk%C3%BD_kl%C3%A1%C5%A1ter%2C_Star%C3%A9_M%C4%9Bsto_%28Praha%29%2C_Hlavn%C3%AD_m%C4%9Bsto_Praha_01.jpg/330px-Ane%C5%BEsk%C3%BD_kl%C3%A1%C5%A1ter%2C_Star%C3%A9_M%C4%9Bsto_%28Praha%29%2C_Hlavn%C3%AD_m%C4%9Bsto_Praha_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Ane%C5%BEsk%C3%BD_kl%C3%A1%C5%A1ter%2C_Star%C3%A9_M%C4%9Bsto_%28Praha%29%2C_Hlavn%C3%AD_m%C4%9Bsto_Praha_01.jpg/960px-Ane%C5%BEsk%C3%BD_kl%C3%A1%C5%A1ter%2C_Star%C3%A9_M%C4%9Bsto_%28Praha%29%2C_Hlavn%C3%AD_m%C4%9Bsto_Praha_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Ane%C5%BEsk%C3%BD_kl%C3%A1%C5%A1ter,_Star%C3%A9_M%C4%9Bsto_(Praha),_Hlavn%C3%AD_m%C4%9Bsto_Praha_01.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Ane%C5%BEsk%C3%BD_kl%C3%A1%C5%A1ter%2C_Ane%C5%BEsk%C3%A1_12%2C_Star%C3%A9_M%C4%9Bsto_%28Praha%29%2C_Hlavn%C3%AD_m%C4%9Bsto_Praha_02.jpg/330px-Ane%C5%BEsk%C3%BD_kl%C3%A1%C5%A1ter%2C_Ane%C5%BEsk%C3%A1_12%2C_Star%C3%A9_M%C4%9Bsto_%28Praha%29%2C_Hlavn%C3%AD_m%C4%9Bsto_Praha_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Ane%C5%BEsk%C3%BD_kl%C3%A1%C5%A1ter%2C_Ane%C5%BEsk%C3%A1_12%2C_Star%C3%A9_M%C4%9Bsto_%28Praha%29%2C_Hlavn%C3%AD_m%C4%9Bsto_Praha_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "p": "https://commons.wikimedia.org/wiki/File:Ane%C5%BEsk%C3%BD_kl%C3%A1%C5%A1ter,_Ane%C5%BEsk%C3%A1_12,_Star%C3%A9_M%C4%9Bsto_(Praha),_Hlavn%C3%AD_m%C4%9Bsto_Praha_02.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Ane%C5%BEsk%C3%BD_kl%C3%A1%C5%A1ter%2C_Ane%C5%BEsk%C3%A1_12%2C_Star%C3%A9_M%C4%9Bsto_%28Praha%29%2C_Hlavn%C3%AD_m%C4%9Bsto_Praha_03.jpg/330px-Ane%C5%BEsk%C3%BD_kl%C3%A1%C5%A1ter%2C_Ane%C5%BEsk%C3%A1_12%2C_Star%C3%A9_M%C4%9Bsto_%28Praha%29%2C_Hlavn%C3%AD_m%C4%9Bsto_Praha_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://upload.wikimedia.org/wikipedia/commons/6/60/Ane%C5%BEsk%C3%BD_kl%C3%A1%C5%A1ter%2C_Ane%C5%BEsk%C3%A1_12%2C_Star%C3%A9_M%C4%9Bsto_%28Praha%29%2C_Hlavn%C3%AD_m%C4%9Bsto_Praha_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "p": "https://commons.wikimedia.org/wiki/File:Ane%C5%BEsk%C3%BD_kl%C3%A1%C5%A1ter,_Ane%C5%BEsk%C3%A1_12,_Star%C3%A9_M%C4%9Bsto_(Praha),_Hlavn%C3%AD_m%C4%9Bsto_Praha_03.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Ane%C5%BEsk%C3%BD_kl%C3%A1%C5%A1ter%2C_Ane%C5%BEsk%C3%A1_12%2C_Star%C3%A9_M%C4%9Bsto_%28Praha%29%2C_Hlavn%C3%AD_m%C4%9Bsto_Praha_01.jpg/330px-Ane%C5%BEsk%C3%BD_kl%C3%A1%C5%A1ter%2C_Ane%C5%BEsk%C3%A1_12%2C_Star%C3%A9_M%C4%9Bsto_%28Praha%29%2C_Hlavn%C3%AD_m%C4%9Bsto_Praha_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Ane%C5%BEsk%C3%BD_kl%C3%A1%C5%A1ter%2C_Ane%C5%BEsk%C3%A1_12%2C_Star%C3%A9_M%C4%9Bsto_%28Praha%29%2C_Hlavn%C3%AD_m%C4%9Bsto_Praha_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "p": "https://commons.wikimedia.org/wiki/File:Ane%C5%BEsk%C3%BD_kl%C3%A1%C5%A1ter,_Ane%C5%BEsk%C3%A1_12,_Star%C3%A9_M%C4%9Bsto_(Praha),_Hlavn%C3%AD_m%C4%9Bsto_Praha_01.jpg"
+  }
+ ],
+ "illusion": [
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Praha_Stare_Mesto_Staromestske_namesti_24_muzeum.jpg/330px-Praha_Stare_Mesto_Staromestske_namesti_24_muzeum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Praha_Stare_Mesto_Staromestske_namesti_24_muzeum.jpg/960px-Praha_Stare_Mesto_Staromestske_namesti_24_muzeum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Praha_Stare_Mesto_Staromestske_namesti_24_muzeum.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/K%C5%99%C3%ADdla_nad_Prahou.jpg/330px-K%C5%99%C3%ADdla_nad_Prahou.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/K%C5%99%C3%ADdla_nad_Prahou.jpg/960px-K%C5%99%C3%ADdla_nad_Prahou.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:K%C5%99%C3%ADdla_nad_Prahou.jpg"
+  }
+ ],
+ "trade-fair": [
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Veletr%C5%BEn%C3%AD_pal%C3%A1c_01.jpg/330px-Veletr%C5%BEn%C3%AD_pal%C3%A1c_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Veletr%C5%BEn%C3%AD_pal%C3%A1c_01.jpg/960px-Veletr%C5%BEn%C3%AD_pal%C3%A1c_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Veletr%C5%BEn%C3%AD_pal%C3%A1c_01.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Praha_Veletr%C5%BEn%C3%AD_pal%C3%A1c_jih.jpg/330px-Praha_Veletr%C5%BEn%C3%AD_pal%C3%A1c_jih.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Praha_Veletr%C5%BEn%C3%AD_pal%C3%A1c_jih.jpg/960px-Praha_Veletr%C5%BEn%C3%AD_pal%C3%A1c_jih.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Praha_Veletr%C5%BEn%C3%AD_pal%C3%A1c_jih.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Praha_Veletr%C5%BEn%C3%AD_pal%C3%A1c_hala3.jpg/330px-Praha_Veletr%C5%BEn%C3%AD_pal%C3%A1c_hala3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Praha_Veletr%C5%BEn%C3%AD_pal%C3%A1c_hala3.jpg/960px-Praha_Veletr%C5%BEn%C3%AD_pal%C3%A1c_hala3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Praha_Veletr%C5%BEn%C3%AD_pal%C3%A1c_hala3.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Praha_Veletr%C5%BEn%C3%AD_pal%C3%A1c_v%C3%BDchod.jpg/330px-Praha_Veletr%C5%BEn%C3%AD_pal%C3%A1c_v%C3%BDchod.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Praha_Veletr%C5%BEn%C3%AD_pal%C3%A1c_v%C3%BDchod.jpg/960px-Praha_Veletr%C5%BEn%C3%AD_pal%C3%A1c_v%C3%BDchod.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Praha_Veletr%C5%BEn%C3%AD_pal%C3%A1c_v%C3%BDchod.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Praha_Veletr%C5%BEn%C3%AD_pal%C3%A1c_hala.jpg/330px-Praha_Veletr%C5%BEn%C3%AD_pal%C3%A1c_hala.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Praha_Veletr%C5%BEn%C3%AD_pal%C3%A1c_hala.jpg/960px-Praha_Veletr%C5%BEn%C3%AD_pal%C3%A1c_hala.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Praha_Veletr%C5%BEn%C3%AD_pal%C3%A1c_hala.jpg"
+  }
+ ],
+ "dox": [
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Vzducholo%C4%8F_Gulliver%2C_DOX_Praha%2C_2016%2C_foto_Jan_Slav%C3%ADk.jpg/330px-Vzducholo%C4%8F_Gulliver%2C_DOX_Praha%2C_2016%2C_foto_Jan_Slav%C3%ADk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Vzducholo%C4%8F_Gulliver%2C_DOX_Praha%2C_2016%2C_foto_Jan_Slav%C3%ADk.jpg/960px-Vzducholo%C4%8F_Gulliver%2C_DOX_Praha%2C_2016%2C_foto_Jan_Slav%C3%ADk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Vzducholo%C4%8F_Gulliver,_DOX_Praha,_2016,_foto_Jan_Slav%C3%ADk.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Vzducholo%C4%8F_Gulliver_z_n%C3%A1dvo%C5%99%C3%AD_DOX_Praha%2C_2016%2C_foto_Jan_Slav%C3%ADk.jpg/330px-Vzducholo%C4%8F_Gulliver_z_n%C3%A1dvo%C5%99%C3%AD_DOX_Praha%2C_2016%2C_foto_Jan_Slav%C3%ADk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Vzducholo%C4%8F_Gulliver_z_n%C3%A1dvo%C5%99%C3%AD_DOX_Praha%2C_2016%2C_foto_Jan_Slav%C3%ADk.jpg/960px-Vzducholo%C4%8F_Gulliver_z_n%C3%A1dvo%C5%99%C3%AD_DOX_Praha%2C_2016%2C_foto_Jan_Slav%C3%ADk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Vzducholo%C4%8F_Gulliver_z_n%C3%A1dvo%C5%99%C3%AD_DOX_Praha,_2016,_foto_Jan_Slav%C3%ADk.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Pohled_na_vzducholo%C4%8F_Gulliver_z_pta%C4%8D%C3%AD_perspektivy%2C_DOX_Praha%2C_2016%2C_foto_Jan_Slav%C3%ADk.jpg/330px-Pohled_na_vzducholo%C4%8F_Gulliver_z_pta%C4%8D%C3%AD_perspektivy%2C_DOX_Praha%2C_2016%2C_foto_Jan_Slav%C3%ADk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Pohled_na_vzducholo%C4%8F_Gulliver_z_pta%C4%8D%C3%AD_perspektivy%2C_DOX_Praha%2C_2016%2C_foto_Jan_Slav%C3%ADk.jpg/960px-Pohled_na_vzducholo%C4%8F_Gulliver_z_pta%C4%8D%C3%AD_perspektivy%2C_DOX_Praha%2C_2016%2C_foto_Jan_Slav%C3%ADk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Pohled_na_vzducholo%C4%8F_Gulliver_z_pta%C4%8D%C3%AD_perspektivy,_DOX_Praha,_2016,_foto_Jan_Slav%C3%ADk.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Vzducholo%C4%8F_Gulliver_%282017%29%2C_foto_Jind%C5%99ich_Nosek.jpg/330px-Vzducholo%C4%8F_Gulliver_%282017%29%2C_foto_Jind%C5%99ich_Nosek.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Vzducholo%C4%8F_Gulliver_%282017%29%2C_foto_Jind%C5%99ich_Nosek.jpg/960px-Vzducholo%C4%8F_Gulliver_%282017%29%2C_foto_Jind%C5%99ich_Nosek.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Vzducholo%C4%8F_Gulliver_(2017),_foto_Jind%C5%99ich_Nosek.jpg"
+  },
+  {
+   "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Vzducholo%C4%8F_Gulliver%2C_hledi%C5%A1t%C4%9B.jpg/330px-Vzducholo%C4%8F_Gulliver%2C_hledi%C5%A1t%C4%9B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Vzducholo%C4%8F_Gulliver%2C_hledi%C5%A1t%C4%9B.jpg/960px-Vzducholo%C4%8F_Gulliver%2C_hledi%C5%A1t%C4%9B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "p": "https://commons.wikimedia.org/wiki/File:Vzducholo%C4%8F_Gulliver,_hledi%C5%A1t%C4%9B.jpg"
+  }
  ]
 };

@@ -205,7 +205,10 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 .flag{font-size:24px;line-height:1}
 .pbtn{height:40px;padding:0 16px;border-radius:99px;background:var(--ink);color:#fff;font-size:14px;font-weight:700;white-space:nowrap}
 .pbtn.done{background:var(--green)}
-.search{display:block;width:100%;height:50px;margin-top:16px;padding:0 18px;border:0;border-radius:16px;background:var(--card);box-shadow:var(--shadow);font-size:16px;outline:none;-webkit-appearance:none;appearance:none}
+[hidden]{display:none!important}
+.searchwrap{position:relative;margin-top:16px}
+.qx{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;background:var(--soft);color:#55555F;font-size:13px;font-weight:800}
+.search{display:block;width:100%;height:50px;padding:0 52px 0 18px;border:0;border-radius:16px;background:var(--card);box-shadow:var(--shadow);font-size:16px;outline:none;-webkit-appearance:none;appearance:none}
 .search:focus{box-shadow:0 0 0 2px var(--ink),var(--shadow)}
 .wseg{margin-top:10px}
 .clist{display:flex;flex-direction:column;gap:8px;margin-top:12px}
@@ -228,11 +231,8 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 .stats div{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:16px 8px;text-align:center}
 .stats b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .stats span{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
-.pick{display:flex;gap:12px;margin-top:12px}
-.pick button{width:76px;height:76px;border-radius:50%;overflow:hidden;background:var(--card);box-shadow:var(--shadow);border:3px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px}
-.pick button img{width:100%;height:100%;object-fit:cover;display:block}
-.pick button span{font-size:10px;font-weight:700;color:var(--muted);margin-top:2px}
-.pick button.on{border-color:var(--ink)}
+.pbtns{display:flex;gap:8px;margin-top:16px}
+.pbtns button{height:38px;padding:0 16px;border-radius:99px;background:rgba(255,255,255,.82);font-size:13.5px;font-weight:700}
 .prow{display:flex;align-items:center;gap:14px;margin-top:12px;background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:14px 16px;font-size:26px}
 .prow b{display:block;font-size:16.5px}
 .prow small{display:block;font-size:13px;color:var(--muted);margin-top:2px;line-height:1.35}
@@ -296,7 +296,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
     <div class="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">&minus;</button></div>
     <div class="picked" id="picked"></div>
   </div>
-  <input class="search" id="q" type="search" placeholder="Search a country" autocomplete="off" autocorrect="off" spellcheck="false">
+  <div class="searchwrap"><input class="search" id="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Search a country" autocomplete="off" autocorrect="off" spellcheck="false"><button class="qx" id="qx" aria-label="Clear search" hidden>&#10005;</button></div>
   <div class="seg wseg" id="wseg"><button data-w="all">All countries</button><button data-w="been">Been there</button></div>
   <div class="clist" id="clist"></div>
 </section>
@@ -307,17 +307,12 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
     <button class="pavatar" id="pAvatar" aria-label="Change profile picture"><img id="pImg" alt=""><span>Change</span></button>
     <input class="pname" id="pName" maxlength="20" placeholder="Your name" autocomplete="off" autocorrect="off" spellcheck="false">
     <div class="prank" id="pRank"></div>
+    <div class="pbtns"><button id="pChange">Change photo</button><button id="pRemove" hidden>Remove photo</button></div>
   </div>
   <div class="stats">
     <div><b id="sPlaces">0</b><span>places collected</span></div>
     <div><b id="sCountries">0</b><span>countries</span></div>
     <div><b id="sWorld">0%</b><span>of the world</span></div>
-  </div>
-  <div class="group"><h2>Profile picture</h2></div>
-  <div class="pick" id="pick">
-    <button data-av="guga" aria-label="Avatar one"><img alt=""></button>
-    <button data-av="vicky" aria-label="Avatar two"><img alt=""></button>
-    <button data-av="photo" class="upload">&#128247;<span>Your photo</span></button>
   </div>
   <input type="file" accept="image/*" id="file" hidden>
   <div class="group"><h2>Your trip</h2></div>
@@ -336,64 +331,6 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
   <h4 id="askT"></h4><p id="askP"></p>
   <div class="askbtns"><button id="askNo">Keep it</button><button id="askYes" class="danger">Remove</button></div>
 </div></div>
-<div id="avStock" hidden>
-<svg xmlns="http://www.w3.org/2000/svg" data-av="guga" viewBox="0 0 120 120" role="img" aria-label="Guga">
-        <defs>
-          <radialGradient id="gSkin" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#FFE0CC"/><stop offset=".7" stop-color="#F6C6A8"/><stop offset="1" stop-color="#E5A885"/></radialGradient>
-          <linearGradient id="gHair" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#5A3D30"/><stop offset=".5" stop-color="#3A261E"/><stop offset="1" stop-color="#231611"/></linearGradient>
-          <radialGradient id="gIris" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#8A5A34"/><stop offset="1" stop-color="#4A2D18"/></radialGradient>
-          <linearGradient id="gBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCE8FF"/><stop offset="1" stop-color="#C3D3F7"/></linearGradient>
-        </defs>
-        <rect width="120" height="120" fill="url(#gBg)"/>
-        <path d="M44 96h32v30H44z" fill="#E9B08E"/>
-        <ellipse cx="27" cy="70" rx="7" ry="10.5" fill="#F0BC9C"/><ellipse cx="93" cy="70" rx="7" ry="10.5" fill="#F0BC9C"/>
-        <path d="M29 60c0-21 13-31 31-31s31 10 31 31c0 27-13 47-31 47S29 87 29 60z" fill="url(#gSkin)"/>
-        <path d="M33 78c5 20 15 29 27 29s22-9 27-29c-4 12-14 19-27 19s-23-7-27-19z" fill="#3A261E" opacity=".1"/>
-        <path d="M26 64c-5-27 10-46 35-47 23-1 39 13 34 44-2-11-6-19-12-23-15 5-33 5-45 0-6 6-10 14-12 26z" fill="url(#gHair)"/>
-        <path d="M40 30c8-8 22-10 36-5M36 37c10-7 26-9 42-3M70 22c8 2 14 7 18 14" stroke="#7A5644" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/>
-        <path d="M37 60q9-6 18-1.5M65 58.5q9-4.5 18 1.5" stroke="#2B1B15" stroke-width="4.2" fill="none" stroke-linecap="round"/>
-        <ellipse cx="46" cy="72" rx="7.5" ry="8" fill="#fff"/><ellipse cx="74" cy="72" rx="7.5" ry="8" fill="#fff"/>
-        <circle cx="47" cy="72.5" r="5.2" fill="url(#gIris)"/><circle cx="73" cy="72.5" r="5.2" fill="url(#gIris)"/>
-        <circle cx="47" cy="72.5" r="2.6" fill="#0E0906"/><circle cx="73" cy="72.5" r="2.6" fill="#0E0906"/>
-        <circle cx="49" cy="70.3" r="1.5" fill="#fff"/><circle cx="75" cy="70.3" r="1.5" fill="#fff"/>
-        <path d="M38.5 68q7.5-6 15 0M66.5 68q7.5-6 15 0" stroke="#2B1B15" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>
-        <path d="M55 83q5 4.5 10 0" stroke="#D2906E" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-        <path d="M48 91q12 4 24 0q-3 9-12 9t-12-9z" fill="#8E3A32"/>
-        <path d="M49.5 91.5q10.5 3 21 0l-1 3q-9.5 2-19 0z" fill="#fff"/>
-      </svg>
-<svg xmlns="http://www.w3.org/2000/svg" data-av="vicky" viewBox="0 0 120 120" role="img" aria-label="Vicky">
-        <defs>
-          <radialGradient id="vSkin" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#FFE6D6"/><stop offset=".7" stop-color="#F8CFB6"/><stop offset="1" stop-color="#E9B194"/></radialGradient>
-          <radialGradient id="vHair" cx=".5" cy=".25" r=".9"><stop offset="0" stop-color="#4A332B"/><stop offset=".6" stop-color="#2E1E19"/><stop offset="1" stop-color="#1D120F"/></radialGradient>
-          <radialGradient id="vIris" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#7C5230"/><stop offset="1" stop-color="#3E2614"/></radialGradient>
-          <linearGradient id="vBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE3EC"/><stop offset="1" stop-color="#FFD0C2"/></linearGradient>
-        </defs>
-        <rect width="120" height="120" fill="url(#vBg)"/>
-        <g fill="#2E1E19">
-          <circle cx="60" cy="44" r="34"/><circle cx="38" cy="28" r="15"/><circle cx="82" cy="28" r="15"/><circle cx="60" cy="20" r="14"/>
-          <circle cx="24" cy="52" r="16"/><circle cx="96" cy="52" r="16"/>
-          <circle cx="18" cy="74" r="16"/><circle cx="102" cy="74" r="16"/>
-          <circle cx="20" cy="96" r="16"/><circle cx="100" cy="96" r="16"/>
-          <circle cx="28" cy="114" r="15"/><circle cx="92" cy="114" r="15"/>
-        </g>
-        <path d="M46 96h28v30H46z" fill="#EDBBA0"/>
-        <path d="M31 62c0-20 12-30 29-30s29 10 29 30c0 26-12 45-29 45S31 88 31 62z" fill="url(#vSkin)"/>
-        <path d="M30 66c-3-22 9-37 30-37s33 15 30 37c-3-12-9-20-17-23-9 3-18 3-26 0-8 3-14 11-17 23z" fill="url(#vHair)"/>
-        <g fill="#2E1E19"><circle cx="30" cy="70" r="9"/><circle cx="90" cy="70" r="9"/><circle cx="27" cy="86" r="10"/><circle cx="93" cy="86" r="10"/><circle cx="31" cy="102" r="10"/><circle cx="89" cy="102" r="10"/></g>
-        <path d="M30 40q6-8 14-6M76 34q8-2 14 6M22 60q-4 8-2 16M98 60q4 8 2 16M24 92q0 8 4 12M96 92q0 8-4 12" stroke="#6A4A3E" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/>
-        <path d="M39 62q8-5 16-1.5M65 60.5q8-3.5 16 1.5" stroke="#2A1B18" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <ellipse cx="47" cy="73" rx="7.5" ry="8.2" fill="#fff"/><ellipse cx="73" cy="73" rx="7.5" ry="8.2" fill="#fff"/>
-        <circle cx="48" cy="73.5" r="5.4" fill="url(#vIris)"/><circle cx="72" cy="73.5" r="5.4" fill="url(#vIris)"/>
-        <circle cx="48" cy="73.5" r="2.7" fill="#0E0906"/><circle cx="72" cy="73.5" r="2.7" fill="#0E0906"/>
-        <circle cx="50" cy="71.2" r="1.6" fill="#fff"/><circle cx="74" cy="71.2" r="1.6" fill="#fff"/>
-        <path d="M38.5 70q8.5-8 17-1M64.5 69q8.5-7 17 1" stroke="#1D120F" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-        <path d="M38.5 70l-2.5-2.5M81.5 70l2.5-2.5" stroke="#1D120F" stroke-width="1.8" stroke-linecap="round"/>
-        <circle cx="40" cy="84" r="6" fill="#FF9C8F" opacity=".28"/><circle cx="80" cy="84" r="6" fill="#FF9C8F" opacity=".28"/>
-        <path d="M56 84q4 3.5 8 0" stroke="#DB9C80" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-        <path d="M50 92q10 3.5 20 0q-3 7.5-10 7.5t-10-7.5z" fill="#D9706B"/>
-        <path d="M51.5 92.5q8.5 2.5 17 0l-1 2.5q-7.5 1.5-15 0z" fill="#fff"/>
-      </svg>
-</div>
 
 
 <div class="scrim" id="scrim"></div>
@@ -695,17 +632,20 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
   });
   $("picked").addEventListener("click", function(e){ if (e.target.closest("#pickBtn")) toggleCountry(wui.pick); });
   $("clist").addEventListener("click", function(e){ var r = e.target.closest("[data-c]"); if (r) toggleCountry(r.dataset.c); });
-  $("q").addEventListener("input", function(){ wui.q = this.value; renderWorld(); });
+  $("q").addEventListener("input", function(){ wui.q = this.value; $("qx").hidden = !this.value; renderWorld(); });
+  $("q").addEventListener("keydown", function(e){ if (e.key === "Enter") this.blur(); });
+  $("qx").addEventListener("click", function(){ $("q").value = ""; wui.q = ""; this.hidden = true; renderWorld(); $("q").focus(); });
   $("wseg").addEventListener("click", function(e){ var b = e.target.closest("[data-w]"); if (b) { wui.f = b.dataset.w; renderWorld(); } });
 
   /* ----- profile ----- */
-  var PKEY = "collectrip:profile:v1", profile = { name: "Guga", avatar: "guga", photo: "" };
-  try { var sp = JSON.parse(localStorage.getItem(PKEY)); if (sp && sp.avatar) profile = sp; } catch(e){}
-  var STOCK = {};
-  [].forEach.call(document.querySelectorAll("#avStock svg"), function(svg){
-    STOCK[svg.getAttribute("data-av")] = "data:image/svg+xml," + encodeURIComponent(svg.outerHTML);
-  });
-  function avatarUrl(){ return profile.avatar === "photo" && profile.photo ? profile.photo : (STOCK[profile.avatar] || STOCK.guga); }
+  var PKEY = "collectrip:profile:v1", profile = { name: "", photo: "" };
+  try { var sp = JSON.parse(localStorage.getItem(PKEY)); if (sp) profile = { name: sp.name || "", photo: sp.photo || "" }; } catch(e){}
+  function initialAvatar(){
+    var ch = (profile.name || "").trim().charAt(0).toUpperCase();
+    if (!/^[A-Z0-9\u00C0-\u024F\u0400-\u04FF\u10A0-\u10FF]$/.test(ch)) ch = "?";
+    return "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB68F"/><stop offset="1" stop-color="#A9A4FF"/></linearGradient></defs><rect width="120" height="120" fill="url(#g)"/><text x="60" y="62" text-anchor="middle" dominant-baseline="central" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="56" font-weight="800" fill="#fff">' + ch + '</text></svg>');
+  }
+  function avatarUrl(){ return profile.photo || initialAvatar(); }
   function saveProfile(){ try { localStorage.setItem(PKEY, JSON.stringify(profile)); } catch(e){ toast("Couldn't save that"); } }
   function renderProfile(){
     $("meImg").src = $("pImg").src = avatarUrl();
@@ -714,19 +654,14 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
     $("sCountries").textContent = beenCount();
     $("sWorld").textContent = worldPct();
     $("pRank").textContent = $("rank").textContent;
-    [].forEach.call(document.querySelectorAll("#pick button"), function(b){
-      var k = b.dataset.av, img = b.querySelector("img");
-      if (img) img.src = STOCK[k];
-      b.classList.toggle("on", profile.avatar === k);
-    });
+    $("pRemove").hidden = !profile.photo;
   }
-  $("pick").addEventListener("click", function(e){
-    var b = e.target.closest("[data-av]"); if (!b) return;
-    if (b.dataset.av === "photo") { $("file").click(); return; }
-    profile.avatar = b.dataset.av; saveProfile(); renderProfile();
+  $("pChange").addEventListener("click", function(){ $("file").click(); });
+  $("pRemove").addEventListener("click", function(){
+    ask("Remove your photo?", "Your profile will show your initial instead.", "Remove", function(){ profile.photo = ""; saveProfile(); renderProfile(); });
   });
   $("pAvatar").addEventListener("click", function(){ $("file").click(); });
-  $("pName").addEventListener("input", function(){ profile.name = this.value.trim(); saveProfile(); });
+  $("pName").addEventListener("input", function(){ profile.name = this.value.trim(); saveProfile(); if (!profile.photo) $("meImg").src = $("pImg").src = avatarUrl(); });
   $("pName").addEventListener("keydown", function(e){ if (e.key === "Enter") this.blur(); });
   $("file").addEventListener("change", function(){
     var f = this.files && this.files[0]; this.value = ""; if (!f) return;
@@ -735,7 +670,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
       var side = Math.min(img.naturalWidth, img.naturalHeight), c = document.createElement("canvas");
       c.width = c.height = 320;
       c.getContext("2d").drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, 320, 320);
-      profile.photo = c.toDataURL("image/jpeg", .86); profile.avatar = "photo";
+      profile.photo = c.toDataURL("image/jpeg", .86);
       URL.revokeObjectURL(url); saveProfile(); renderProfile(); toast("Profile picture updated");
     };
     img.onerror = function(){ URL.revokeObjectURL(url); toast("Couldn't read that photo"); };
@@ -743,15 +678,14 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
   });
 
   /* ----- tabs ----- */
-  var scrollPos = {};
   function showTab(t){
     if (t === ui.tab) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-    scrollPos[ui.tab] = window.scrollY; ui.tab = t;
+    ui.tab = t;
     [].forEach.call(document.querySelectorAll(".view"), function(v){ v.classList.toggle("on", v.id === "v-" + t); });
     [].forEach.call(document.querySelectorAll(".tab"), function(b){ b.classList.toggle("on", b.dataset.tab === t); });
     if (t === "map") renderWorld();
     if (t === "profile") renderProfile();
-    window.scrollTo(0, scrollPos[t] || 0);
+    window.scrollTo(0, 0);
   }
   $("tabs").addEventListener("click", function(e){ var b = e.target.closest("[data-tab]"); if (b) showTab(b.dataset.tab); });
   $("meBtn").addEventListener("click", function(){ showTab("profile"); });

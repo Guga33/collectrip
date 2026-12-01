@@ -104,6 +104,16 @@ PLACES = {
     "pruhonice": ("Průhonice Park", "Průhonice park zámek"),
     "divoka-sarka": ("Divoká Šárka", "Divoká Šárka Praha"),
     "zoo": ("Prague Zoo", "Zoo Praha Troja"),
+    "national-museum": ("National Museum (Prague)", "Národní muzeum Praha interior"),
+    "communism": ("Museum of Communism, Prague", "Museum of Communism Prague"),
+    "lobkowicz": ("Lobkowicz Palace", "Lobkowicz Palace Prague Castle"),
+    "technical": ("National Technical Museum (Prague)", "Národní technické muzeum dopravní hala"),
+    "kampa-museum": ("Museum Kampa", "Museum Kampa Praha"),
+    "upm": ("Museum of Decorative Arts in Prague", "Uměleckoprůmyslové museum Praha"),
+    "st-agnes": ("Convent of Saint Agnes (Prague)", "Anežský klášter Praha"),
+    "illusion": (None, "Illusion Art Museum Prague"),
+    "trade-fair": ("Trade Fair Palace", "Veletržní palác Praha"),
+    "dox": ("DOX (art centre)", "DOX Praha Gulliver airship"),
 }
 
 
