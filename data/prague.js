@@ -1,5 +1,6 @@
 // One file per city. To add a city later, copy this file and change the content.
 // Categories with finder: true are a quick finder only (no check marks, not counted).
+// z: "out" = outside the walkable centre (needs a tram, bus or train). No z = centre.
 // s: 1 = must-do, 0 = nice if you have time. season: optional note shown as a tag.
 window.CITY = {
   id: "prague",
@@ -34,21 +35,21 @@ window.CITY = {
     { id: "st-nicholas", c: "sights", s: 0, e: "⛪", n: "St. Nicholas Church", a: "Malá Strana", t: "The big green dome. The inside is the most over-the-top Baroque in the city." },
     { id: "nerudova", c: "sights", s: 1, e: "🚶", n: "Nerudova Street & Malá Strana", a: "Malá Strana", t: "The steep lane up to the castle. Look for the old house signs above the doors (two suns, red lion, three fiddles)." },
     { id: "dancing-house", c: "sights", s: 0, e: "💃", n: "Dancing House", a: "New Town riverside", t: "Frank Gehry's 'Fred and Ginger' building. There's a rooftop bar on top: buy a drink and you get the terrace view." },
-    { id: "vysehrad", c: "sights", s: 1, e: "🛡️", n: "Vyšehrad Fortress", a: "Vyšehrad", t: "The quieter 'second castle' on a cliff over the river. Walk the walls, see the cemetery where Dvořák and Mucha are buried." },
+    { id: "vysehrad", z: "out", c: "sights", s: 1, e: "🛡️", n: "Vyšehrad Fortress", a: "Vyšehrad", t: "The quieter 'second castle' on a cliff over the river. Walk the walls, see the cemetery where Dvořák and Mucha are buried." },
     { id: "national-theatre", c: "sights", s: 0, e: "🎭", n: "National Theatre", a: "New Town riverside", t: "Golden-roofed theatre on the river. Opera and ballet tickets are far cheaper than in Western Europe: a great evening out." },
     { id: "loreta", c: "sights", s: 0, e: "🔔", n: "Loreta", a: "Hradčany", t: "Pilgrimage site with a carillon that plays every hour and a treasury with a 6,000-diamond monstrance." },
-    { id: "tv-tower", c: "sights", s: 0, e: "📡", n: "Žižkov TV Tower", a: "Žižkov", t: "The strange rocket-like tower with giant babies crawling up it. Observation deck at 93 m." },
+    { id: "tv-tower", z: "out", c: "sights", s: 0, e: "📡", n: "Žižkov TV Tower", a: "Žižkov", t: "The strange rocket-like tower with giant babies crawling up it. Observation deck at 93 m." },
 
     // ---------- VIEWS & PARKS ----------
     { id: "letna", c: "views", s: 1, e: "🌁", n: "Letná Park viewpoint", a: "Letná", t: "The famous photo of all the bridges lined up. Walk to the Hanavský Pavilion and the giant Metronome." },
     { id: "petrin", c: "views", s: 1, e: "🗼", n: "Petřín Hill & Lookout Tower", a: "Malá Strana", t: "Prague's mini Eiffel Tower on a wooded hill. Take the funicular if it's running, otherwise it's a nice 25-minute walk up." },
-    { id: "riegrovy", c: "views", s: 1, e: "🌇", n: "Riegrovy Sady at sunset", a: "Vinohrady", t: "The grassy slope where locals watch the sun go down behind the castle. Bring a drink." },
+    { id: "riegrovy", z: "out", c: "views", s: 1, e: "🌇", n: "Riegrovy Sady at sunset", a: "Vinohrady", t: "The grassy slope where locals watch the sun go down behind the castle. Bring a drink." },
     { id: "kampa", c: "views", s: 1, e: "🏝️", n: "Kampa Island", a: "Malá Strana", t: "A calm island under Charles Bridge with the Devil's Canal, an old mill wheel and the giant crawling-baby sculptures." },
     { id: "strahov-view", c: "views", s: 1, e: "🍇", n: "Strahov vineyard viewpoint", a: "Hradčany", t: "Just behind the monastery. The whole city over a vineyard, and far fewer people than at the castle." },
     { id: "bridge-tower", c: "views", s: 0, e: "🧱", n: "Old Town Bridge Tower", a: "Old Town", t: "Climb the tower at the end of Charles Bridge for the classic shot of the bridge with the castle behind it." },
     { id: "naplavka", c: "views", s: 0, e: "🦢", n: "Náplavka riverbank", a: "New Town riverside", t: "The riverside walk with swans and bars built into the embankment wall. Farmers' market on Saturday mornings." },
     { id: "strelecky", c: "views", s: 0, e: "🌿", n: "Střelecký Island", a: "On the Vltava", t: "A small island park reached by stairs or lift from Legion Bridge. Nice bench views of the National Theatre." },
-    { id: "grebovka", c: "views", s: 0, e: "🍷", n: "Havlíčkovy Sady (Grébovka)", a: "Vinohrady", t: "A park with its own vineyard and a wooden gazebo wine bar looking over the valley." },
+    { id: "grebovka", z: "out", c: "views", s: 0, e: "🍷", n: "Havlíčkovy Sady (Grébovka)", a: "Vinohrady", t: "A park with its own vineyard and a wooden gazebo wine bar looking over the valley." },
     { id: "wallenstein", c: "views", s: 0, e: "🦚", n: "Wallenstein Garden", a: "Malá Strana", season: "Apr–Oct only", t: "Free Baroque garden with peacocks and a weird dripstone wall. Closed in winter." },
 
     // ---------- EAT ----------
@@ -57,10 +58,10 @@ window.CITY = {
     { id: "savoy", c: "eat", s: 1, e: "🥐", n: "Café Savoy", a: "Malá Strana", t: "The breakfast spot, under a beautiful 1893 ceiling. Get the French toast. Book a table, the queue is long." },
     { id: "louvre", c: "eat", s: 1, e: "🎩", n: "Café Louvre", a: "New Town", t: "A grand café from 1902 where Kafka and Einstein were regulars. Good for lunch, hot chocolate and a game of billiards." },
     { id: "kuchyn", c: "eat", s: 1, e: "🍲", n: "Kuchyň", a: "Next to Prague Castle", t: "You walk into the kitchen, lift the pot lids and point at what you want. Terrace with a view over the city." },
-    { id: "u-kroka", c: "eat", s: 1, e: "🥘", n: "U Kroka", a: "Vyšehrad", t: "A local favourite for honest Czech classics at fair prices. Pair with a Vyšehrad walk. Booking is a must." },
+    { id: "u-kroka", z: "out", c: "eat", s: 1, e: "🥘", n: "U Kroka", a: "Vyšehrad", t: "A local favourite for honest Czech classics at fair prices. Pair with a Vyšehrad walk. Booking is a must." },
     { id: "mlejnice", c: "eat", s: 0, e: "🍖", n: "Mlejnice", a: "Old Town", t: "Cosy little place two minutes from the square. Ribs, goulash in bread, potato pancakes. Book ahead." },
     { id: "imperial", c: "eat", s: 0, e: "🏺", n: "Café Imperial", a: "New Town", t: "Walls and ceiling covered in 1914 ceramic mosaics. Go for breakfast or a dressed-up dinner." },
-    { id: "eska", c: "eat", s: 0, e: "🍞", n: "Eska", a: "Karlín", t: "Modern Czech cooking and a bakery in an old factory. Famous for potatoes in ash and its sourdough." },
+    { id: "eska", z: "out", c: "eat", s: 0, e: "🍞", n: "Eska", a: "Karlín", t: "Modern Czech cooking and a bakery in an old factory. Famous for potatoes in ash and its sourdough." },
     { id: "field", c: "eat", s: 0, e: "⭐", n: "Field", a: "Old Town", t: "The Michelin-star splurge night. Tasting menu, book weeks ahead." },
     { id: "u-medvidku", c: "eat", s: 0, e: "🐻", n: "U Medvídků", a: "Old Town", t: "A beer hall from 1466 serving Budvar and roast pork knuckle. Loud, wooden, very Czech." },
     { id: "maitrea", c: "eat", s: 0, e: "🥗", n: "Maitrea", a: "Old Town", t: "For a break from meat. Vegetarian food in a beautiful cave-like basement right behind Týn Church." },
@@ -93,8 +94,8 @@ window.CITY = {
     { id: "tygr", c: "drink", s: 1, e: "🐯", n: "U Zlatého Tygra", a: "Old Town", t: "The most legendary pub in Prague. Havel took Bill Clinton here. Opens at 15:00, be at the door. Cash only." },
     { id: "u-fleku", c: "drink", s: 1, e: "🍺", n: "U Fleků", a: "New Town", t: "Brewing since 1499, and they make just one beer: a dark lager. Touristy and worth it. Politely refuse the shots tray, it's not free." },
     { id: "strahov-brewery", c: "drink", s: 1, e: "⛪", n: "Strahov Monastery Brewery", a: "Hradčany", t: "The monks' St. Norbert beer, right after the castle. Try the amber or the seasonal special." },
-    { id: "dva-kohouti", c: "drink", s: 0, e: "🐓", n: "Dva Kohouti", a: "Karlín", t: "A taproom in a courtyard where the cool locals drink. Fresh lager brewed on the spot." },
-    { id: "vinohradsky", c: "drink", s: 0, e: "🏭", n: "Vinohradský Pivovar", a: "Vinohrady", t: "A neighbourhood brewery with good food. A real local evening away from the centre." },
+    { id: "dva-kohouti", z: "out", c: "drink", s: 0, e: "🐓", n: "Dva Kohouti", a: "Karlín", t: "A taproom in a courtyard where the cool locals drink. Fresh lager brewed on the spot." },
+    { id: "vinohradsky", z: "out", c: "drink", s: 0, e: "🏭", n: "Vinohradský Pivovar", a: "Vinohrady", t: "A neighbourhood brewery with good food. A real local evening away from the centre." },
     { id: "hemingway", c: "drink", s: 1, e: "🍸", n: "Hemingway Bar", a: "Old Town", t: "Among the best cocktail bars in Europe. Reserve a table online, they turn walk-ins away." },
     { id: "anonymous", c: "drink", s: 0, e: "🎭", n: "Anonymous Bar", a: "Old Town", t: "A hidden V for Vendetta themed bar with theatrical cocktails. Ask for the secret menu." },
     { id: "black-angels", c: "drink", s: 0, e: "🕯️", n: "Black Angel's Bar", a: "Old Town Square", t: "A 1930s-style cocktail bar in a Gothic cellar under the square. Reserve ahead." },
@@ -113,8 +114,18 @@ window.CITY = {
     { id: "mucha", c: "do", s: 0, e: "🖼️", n: "Mucha Museum", a: "New Town", t: "Alfons Mucha's Art Nouveau posters. Small, takes about 45 minutes." },
     { id: "kafka-museum", c: "do", s: 0, e: "🖋️", n: "Kafka Museum & Piss statues", a: "Malá Strana", t: "A moody museum, and in the courtyard two bronze men peeing into a pond shaped like Czechia." },
     { id: "havelske", c: "do", s: 0, e: "🧺", n: "Havel's Market", a: "Old Town", t: "An open-air market running since 1232. Fruit, wooden toys, souvenirs. Good for small gifts." },
-    { id: "kutna-hora", c: "do", s: 1, e: "💀", n: "Day trip: Kutná Hora", a: "1 hour by train", t: "The Bone Church decorated with 40,000 human skeletons, plus a huge Gothic cathedral. An easy half-day trip." },
-    { id: "karlstejn", c: "do", s: 0, e: "🏞️", n: "Day trip: Karlštejn Castle", a: "40 minutes by train", t: "A fairy-tale castle on a hill above a village. Check winter opening days before going." },
+    { id: "kutna-hora", z: "out", c: "do", s: 1, e: "💀", n: "Day trip: Kutná Hora", a: "1 hour by train", t: "The Bone Church decorated with 40,000 human skeletons, plus a huge Gothic cathedral. An easy half-day trip." },
+    { id: "karlstejn", z: "out", c: "do", s: 0, e: "🏞️", n: "Day trip: Karlštejn Castle", a: "40 minutes by train", t: "A fairy-tale castle on a hill above a village. Check winter opening days before going." },
+    { id: "troja", c: "sights", z: "out", s: 0, e: "🏛️", n: "Troja Château", a: "Troja · 25 min by bus", t: "A Baroque summer palace with a grand garden staircase, next to the zoo and the botanical garden. Easy to combine all three in one day." },
+    { id: "krumlov", c: "do", z: "out", s: 1, e: "🏘️", n: "Day trip: Český Krumlov", a: "2.5 hours by bus", t: "A fairy-tale town wrapped in a river bend, with a castle on the rock above. A long day, but the most beautiful trip from Prague. Book the bus ahead." },
+    { id: "karlovy-vary", c: "do", z: "out", s: 0, e: "♨️", n: "Day trip: Karlovy Vary", a: "2 hours by bus", t: "The famous spa town. Walk the colonnades, sip the hot spring water from a porcelain cup and try the warm spa wafers." },
+    { id: "terezin", c: "do", z: "out", s: 0, e: "🕯️", n: "Day trip: Terezín", a: "1 hour by bus", t: "A fortress town that became a WWII ghetto and camp. A heavy but important visit. Allow half a day." },
+    { id: "konopiste", c: "do", z: "out", s: 0, e: "🦌", n: "Day trip: Konopiště Castle", a: "45 minutes by train", t: "The hunting château of Archduke Franz Ferdinand, full of his collections, with a big park and a bear in the moat." },
+    { id: "pilsen", c: "drink", z: "out", s: 0, e: "🍻", n: "Day trip: Pilsner Urquell Brewery", a: "Plzeň · 1 hour by train", t: "Where pilsner was invented in 1842. The tour ends in the cellars with unfiltered beer poured straight from an oak barrel." },
+    { id: "bohemian-switzerland", c: "views", z: "out", s: 0, e: "⛰️", n: "Day trip: Bohemian Switzerland", a: "2 hours by train", t: "A national park of sandstone towers and gorges. The hike to Pravčická brána, the biggest natural rock arch in Europe, is the highlight." },
+    { id: "pruhonice", c: "views", z: "out", s: 0, e: "🌸", n: "Průhonice Park", a: "30 minutes by bus", t: "A huge landscaped park around a château, with ponds and winding paths. A quiet half-day away from the crowds." },
+    { id: "divoka-sarka", c: "views", z: "out", s: 0, e: "🥾", n: "Divoká Šárka", a: "30 minutes by tram", t: "A wild rocky valley at the edge of the city. An easy nature walk without leaving Prague." },
+    { id: "zoo", c: "do", z: "out", s: 0, e: "🦒", n: "Prague Zoo", a: "Troja · 25 min by bus", t: "Regularly ranked among the best zoos in the world, built on a hillside over the river. Takes most of a day." },
 
     // ---------- CHAINS (finder only, not collectible) ----------
     { id: "ch-starbucks", c: "chains", e: "☕", n: "Starbucks", a: "All branches", map: "Starbucks", t: "The one with the best view is at Prague Castle, right by the main gate." },

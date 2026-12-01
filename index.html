@@ -77,6 +77,8 @@ h1{margin:6px 0 0;font-size:40px;line-height:1;font-weight:800;letter-spacing:-.
 .cat.on small{color:rgba(255,255,255,.6)}
 .cat.full:not(.on) small{color:var(--green-deep)}
 .filters{display:flex;gap:8px;margin-top:10px}
+.seg.zone{margin-bottom:10px}
+.seg.zone button{height:38px;font-size:14px}
 .seg{display:flex;flex:1;background:var(--soft);border-radius:14px;padding:3px}
 .seg button{flex:1;height:34px;border-radius:11px;font-size:13.5px;font-weight:600;color:var(--muted)}
 .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(16,16,40,.12)}
@@ -238,6 +240,11 @@ footer button{color:var(--muted);text-decoration:underline;font-size:12.5px}
   </section>
 
   <div class="controls">
+    <div class="seg zone" id="zone">
+      <button data-z="center">🚶 Center</button>
+      <button data-z="out">🚆 Outside</button>
+      <button data-z="all">Both</button>
+    </div>
     <div class="cats" id="cats"></div>
     <div class="filters" id="filters">
       <div class="seg" id="seg">
@@ -271,7 +278,8 @@ footer button{color:var(--muted);text-decoration:underline;font-size:12.5px}
   var CITY = window.CITY, PHOTOS = window.PHOTOS || {}, KEY = "collectrip:" + CITY.id + ":v1";
   var done = {};
   try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){}
-  var ui = { cat: "all", filter: "all", must: false, sheet: null };
+  var ui = { cat: "all", filter: "all", must: false, sheet: null, zone: "center" };
+  try { ui.zone = localStorage.getItem(KEY + ":zone") || "center"; } catch(e){}
   var $ = function(id){ return document.getElementById(id); };
   var CATS = {}; CITY.categories.forEach(function(c){ CATS[c.id] = c; });
   var BYID = {}; CITY.places.forEach(function(p){ BYID[p.id] = p; });
@@ -283,7 +291,8 @@ footer button{color:var(--muted);text-decoration:underline;font-size:12.5px}
 
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e){} }
   function count(list){ return list.filter(function(p){ return done[p.id]; }).length; }
-  function inCat(id){ return CITY.places.filter(function(p){ return p.c === id; }); }
+  function inZone(p){ return ui.zone === "all" || CATS[p.c].finder || (ui.zone === "out") === (p.z === "out"); }
+  function inCat(id){ return CITY.places.filter(function(p){ return p.c === id && inZone(p); }); }
   function fmtDate(ts){ return new Date(ts).toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"}); }
   function mapsUrl(p){
     var q = p.map ? p.map + " " + CITY.name : p.n.replace(/^Day trip: /, "") + ", " + (/^Day trip/.test(p.n) ? CITY.country : CITY.name);
@@ -301,9 +310,11 @@ footer button{color:var(--muted);text-decoration:underline;font-size:12.5px}
     var must = COLLECT.filter(function(p){ return p.s; });
     $("mustNum").textContent = count(must) + "/" + must.length;
 
-    var html = chip("all", "🗺️", "All", d, t);
+    var zc = COLLECT.filter(inZone);
+    var html = chip("all", "🗺️", "All", count(zc), zc.length);
     CITY.categories.forEach(function(c){
       var ps = inCat(c.id);
+      if (!ps.length) { if (ui.cat === c.id) ui.cat = "all"; return; }
       html += c.finder ? chip(c.id, c.icon, c.name) : chip(c.id, c.icon, c.name, count(ps), ps.length);
     });
     $("cats").innerHTML = html;
@@ -359,12 +370,13 @@ footer button{color:var(--muted);text-decoration:underline;font-size:12.5px}
     if (!shown) {
       html = ui.filter === "done"
         ? '<div class="empty"><b>🧳</b>Nothing collected here yet.<br>Go explore, then tap the circle.</div>'
-        : '<div class="empty"><b>🎉</b>All done here. Nothing left to collect.</div>';
+        : '<div class="empty"><b>🎉</b>Nothing left to collect here.</div>';
     }
     $("list").innerHTML = html;
     $("list").classList.toggle("tight", onlyFinder);
     $("filters").style.display = onlyFinder ? "none" : "";
     [].forEach.call(document.querySelectorAll("#seg button"), function(b){ b.classList.toggle("on", b.dataset.f === ui.filter); });
+    [].forEach.call(document.querySelectorAll("#zone button"), function(b){ b.classList.toggle("on", b.dataset.z === ui.zone); });
     $("star").classList.toggle("on", ui.must);
   }
 
@@ -444,6 +456,11 @@ footer button{color:var(--muted);text-decoration:underline;font-size:12.5px}
     var on = document.querySelector(".cat.on"); if (on && on.scrollIntoView) on.scrollIntoView({inline:"center",block:"nearest"});
     var top = $("list").getBoundingClientRect().top + window.scrollY - 130;
     if (window.scrollY > top) window.scrollTo(0, top);
+  });
+  $("zone").addEventListener("click", function(e){
+    var b = e.target.closest("[data-z]"); if (!b) return;
+    ui.zone = b.dataset.z; try { localStorage.setItem(KEY + ":zone", ui.zone); } catch(x){}
+    renderStats(); renderList(); renderStats();
   });
   $("seg").addEventListener("click", function(e){
     var b = e.target.closest("[data-f]"); if (!b) return;

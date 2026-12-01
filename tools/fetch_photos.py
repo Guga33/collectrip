@@ -94,6 +94,16 @@ PLACES = {
     "havelska-koruna": (None, "ovocné knedlíky"),
     "field": (None, None),  # no good free photo; app falls back to the emoji
     "maitrea": (None, "Týnská ulička Praha"),
+    "troja": ("Troja Palace", "Troja Château Prague"),
+    "krumlov": ("Český Krumlov", "Český Krumlov castle view"),
+    "karlovy-vary": ("Karlovy Vary", "Karlovy Vary Mlýnská kolonáda"),
+    "terezin": ("Theresienstadt Ghetto", "Terezín Malá pevnost"),
+    "konopiste": ("Konopiště", "Konopiště castle"),
+    "pilsen": ("Pilsner Urquell Brewery", "Plzeňský Prazdroj brewery gate"),
+    "bohemian-switzerland": ("Pravčická brána", "Pravčická brána"),
+    "pruhonice": ("Průhonice Park", "Průhonice park zámek"),
+    "divoka-sarka": ("Divoká Šárka", "Divoká Šárka Praha"),
+    "zoo": ("Prague Zoo", "Zoo Praha Troja"),
 }
 
 
