@@ -40,8 +40,8 @@ a{color:inherit;text-decoration:none}
 
 /* ---------- header ---------- */
 header{display:flex;align-items:flex-end;justify-content:space-between;padding:22px 2px 16px}
-.brand{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.brand i{width:8px;height:8px;border-radius:50%;background:var(--green);display:block}
+.brand{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.brand img{height:19px;width:auto;display:block}
 h1{margin:6px 0 0;font-size:40px;line-height:1;font-weight:800;letter-spacing:-.035em}
 .avatars{display:flex;align-items:center}
 .avatars .av{width:62px;height:62px;border-radius:50%;border:3px solid var(--bg);overflow:hidden;box-shadow:0 6px 16px -6px rgba(16,16,40,.25)}
@@ -311,7 +311,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 <section class="view on" id="v-explore">
   <header>
     <div>
-      <div class="brand"><i></i>Collectrip</div>
+      <div class="brand"><img src="icons/logo-small.png" alt="">Collectrip</div>
       <h1 id="city"></h1>
     </div>
     <button class="me" id="meBtn" aria-label="Open profile"><img id="meImg" alt=""></button>
@@ -350,7 +350,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 </section>
 
 <section class="view" id="v-map">
-  <header><div><div class="brand"><i></i>Collectrip</div><h1>World</h1></div></header>
+  <header><div><div class="brand"><img src="icons/logo-small.png" alt="">Collectrip</div><h1>World</h1></div></header>
   <section class="hero">
     <div class="hero-top"><span class="rank" id="wPct"></span><span class="who">Countries visited</span></div>
     <div class="big"><b id="wNum">0</b><span id="wTotal"></span></div>
@@ -368,12 +368,12 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 </section>
 
 <section class="view" id="v-group">
-  <header><div><div class="brand"><i></i>Collectrip</div><h1>Group</h1></div></header>
+  <header><div><div class="brand"><img src="icons/logo-small.png" alt="">Collectrip</div><h1>Group</h1></div></header>
   <div id="groupBody"></div>
 </section>
 
 <section class="view" id="v-profile">
-  <header><div><div class="brand"><i></i>Collectrip</div><h1>Profile</h1></div></header>
+  <header><div><div class="brand"><img src="icons/logo-small.png" alt="">Collectrip</div><h1>Profile</h1></div></header>
   <div class="pcard">
     <div class="pavatar"><img id="pImg" alt=""></div>
     <div class="pname" id="pNameText"></div>
