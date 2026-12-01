@@ -1,0 +1,422 @@
+{
+"orloj": [
+"Prague astronomical clock",
+"Prague astronomical clock Orloj"
+],
+"charles-bridge": [
+"Charles Bridge",
+"Charles Bridge Prague"
+],
+"castle": [
+"Prague Castle",
+"Prague Castle panorama Hradčany"
+],
+"st-vitus": [
+"St. Vitus Cathedral",
+"St. Vitus Cathedral Prague interior"
+],
+"golden-lane": [
+"Golden Lane",
+"Zlatá ulička Prague"
+],
+"old-town-hall-tower": [
+"Old Town Hall (Prague)",
+"Old Town Hall tower Prague"
+],
+"tyn": [
+"Church of Our Lady before Týn",
+"Týn Church Prague"
+],
+"josefov": [
+"Old Jewish Cemetery, Prague",
+"Spanish Synagogue Prague interior"
+],
+"municipal-house": [
+"Municipal House",
+"Obecní dům Prague"
+],
+"wenceslas": [
+"Wenceslas Square",
+"Wenceslas Square Prague"
+],
+"klementinum": [
+"Clementinum",
+"Klementinum baroque library hall"
+],
+"strahov-library": [
+"Strahov Monastery",
+"Strahov library hall"
+],
+"lennon-wall": [
+"Lennon Wall",
+"Lennon Wall Prague"
+],
+"st-nicholas": [
+"St. Nicholas Church (Malá Strana)",
+"St. Nicholas Church Malá Strana"
+],
+"nerudova": [
+null,
+"Nerudova ulice Praha"
+],
+"dancing-house": [
+"Dancing House",
+"Dancing House Prague"
+],
+"vysehrad": [
+"Vyšehrad",
+"Vyšehrad Prague basilica"
+],
+"national-theatre": [
+"National Theatre (Prague)",
+"National Theatre Prague"
+],
+"loreta": [
+"Loreta (Prague)",
+"Loreta Praha"
+],
+"tv-tower": [
+"Žižkov Television Tower",
+"Žižkov Television Tower"
+],
+"letna": [
+"Letná Park",
+"Prague bridges view from Letná"
+],
+"petrin": [
+"Petřín Lookout Tower",
+"Petřín lookout tower"
+],
+"riegrovy": [
+"Riegrovy sady",
+"Riegrovy sady Praha"
+],
+"kampa": [
+"Kampa Island",
+"Kampa Čertovka Prague"
+],
+"strahov-view": [
+null,
+"Prague view from Strahov monastery"
+],
+"bridge-tower": [
+"Old Town Bridge Tower",
+"Old Town Bridge Tower Prague"
+],
+"naplavka": [
+null,
+"Náplavka Praha Rašínovo nábřeží"
+],
+"strelecky": [
+"Střelecký Island",
+"Střelecký ostrov Praha"
+],
+"grebovka": [
+"Havlíčkovy sady",
+"Havlíčkovy sady Grébovka"
+],
+"wallenstein": [
+"Wallenstein Palace",
+"Wallenstein Garden Prague"
+],
+"lokal": [
+"Svíčková",
+"svíčková na smetaně"
+],
+"kantyna": [
+"Steak tartare",
+"tatarák topinky"
+],
+"savoy": [
+null,
+"Café Savoy Praha"
+],
+"louvre": [
+"Café Louvre",
+"Café Louvre Praha"
+],
+"imperial": [
+null,
+"Café Imperial Praha"
+],
+"eska": [
+null,
+null
+],
+"u-medvidku": [
+"U Medvídků",
+"U Medvídků Praha"
+],
+"mysak": [
+null,
+"Myšák Vodičkova Praha"
+],
+"svetozor": [
+null,
+"Světozor pasáž Praha"
+],
+"slavia": [
+"Café Slavia",
+"Café Slavia Praha"
+],
+"orient": [
+"House of the Black Madonna",
+"Grand Café Orient Praha"
+],
+"tygr": [
+"U Zlatého Tygra",
+"U Zlatého tygra Praha"
+],
+"u-fleku": [
+"U Fleků",
+"U Fleků Praha"
+],
+"strahov-brewery": [
+null,
+"Klášterní pivovar Strahov"
+],
+"vinohradsky": [
+null,
+"Vinohradský pivovar Praha"
+],
+"letna-beer-garden": [
+null,
+"Letenské sady zahradní restaurace"
+],
+"xmas-markets": [
+null,
+"Christmas market Old Town Square Prague"
+],
+"river-cruise": [
+null,
+"Vltava boat Charles Bridge Prague"
+],
+"tram-22": [
+"Trams in Prague",
+"tram Malostranské náměstí Praha"
+],
+"kafka-head": [
+"Head of Franz Kafka",
+"Head of Franz Kafka Prague"
+],
+"idiom": [
+null,
+"Idiom Matej Kren Prague library"
+],
+"lucerna": [
+null,
+"Kůň Lucerna David Černý"
+],
+"narrowest": [
+null,
+"nejužší ulička Praha semafor"
+],
+"concert": [
+"Rudolfinum",
+"Rudolfinum Dvořák Hall"
+],
+"mucha": [
+"Mucha Museum",
+"Mucha Museum Prague"
+],
+"kafka-museum": [
+"Franz Kafka Museum",
+"Piss David Černý Prague"
+],
+"havelske": [
+null,
+"Havelské tržiště Praha"
+],
+"kutna-hora": [
+"Sedlec Ossuary",
+"Sedlec Ossuary"
+],
+"karlstejn": [
+"Karlštejn",
+"Karlštejn castle"
+],
+"klobasa": [
+"Klobása",
+"klobása gril"
+],
+"parek": [
+"Párek v rohlíku",
+"párek v rohlíku"
+],
+"smazak": [
+"Smažený sýr",
+"smažený sýr hranolky"
+],
+"langos": [
+"Lángos",
+"langoš"
+],
+"bramborak": [
+null,
+"bramborák"
+],
+"ham": [
+"Prague Ham",
+"Prague ham Old Town Square"
+],
+"trdelnik": [
+"Trdelník",
+"trdelník"
+],
+"nase-maso": [
+null,
+"sekaná v housce"
+],
+"sisters": [
+"Obložené chlebíčky",
+"chlebíčky"
+],
+"svarak": [
+"Mulled wine",
+"svařené víno"
+],
+"u-kroka": [
+"Goulash",
+"hovězí guláš knedlík"
+],
+"mlejnice": [
+null,
+"pečená žebra"
+],
+"kuchyn": [
+null,
+"Hradčanské náměstí Praha"
+],
+"skala": [
+null,
+"větrník zákusek"
+],
+"ema": [
+"Espresso",
+"espresso cup cafe"
+],
+"artic": [
+"Croissant",
+"croissants bakery"
+],
+"dva-kohouti": [
+null,
+"Karlín Praha Křižíkova"
+],
+"hemingway": [
+"Absinthe",
+"absinthe glass spoon"
+],
+"anonymous": [
+"Cocktail",
+"cocktail bar smoke"
+],
+"black-angels": [
+null,
+"Hotel U Prince Praha Staroměstské náměstí"
+],
+"beer-spa": [
+null,
+"pivní lázně"
+],
+"banh-mi": [
+"Bánh mì",
+"bánh mì sandwich"
+],
+"mr-hotdog": [
+"Hot dog",
+"hot dog bun"
+],
+"havelska-koruna": [
+null,
+"ovocné knedlíky"
+],
+"field": [
+null,
+null
+],
+"maitrea": [
+null,
+"Týnská ulička Praha"
+],
+"troja": [
+"Troja Palace",
+"Troja Château Prague"
+],
+"krumlov": [
+"Český Krumlov",
+"Český Krumlov castle view"
+],
+"karlovy-vary": [
+"Karlovy Vary",
+"Karlovy Vary Mlýnská kolonáda"
+],
+"terezin": [
+"Theresienstadt Ghetto",
+"Terezín Malá pevnost"
+],
+"konopiste": [
+"Konopiště",
+"Konopiště castle"
+],
+"pilsen": [
+"Pilsner Urquell Brewery",
+"Plzeňský Prazdroj brewery gate"
+],
+"bohemian-switzerland": [
+"Pravčická brána",
+"Pravčická brána"
+],
+"pruhonice": [
+"Průhonice Park",
+"Průhonice park zámek"
+],
+"divoka-sarka": [
+"Divoká Šárka",
+"Divoká Šárka Praha"
+],
+"zoo": [
+"Prague Zoo",
+"Zoo Praha Troja"
+],
+"national-museum": [
+"National Museum (Prague)",
+"Národní muzeum Praha interior"
+],
+"communism": [
+"Museum of Communism, Prague",
+"Museum of Communism Prague"
+],
+"lobkowicz": [
+"Lobkowicz Palace",
+"Lobkowicz Palace Prague Castle"
+],
+"technical": [
+"National Technical Museum (Prague)",
+"Národní technické muzeum dopravní hala"
+],
+"kampa-museum": [
+"Museum Kampa",
+"Museum Kampa Praha"
+],
+"upm": [
+"Museum of Decorative Arts in Prague",
+"Uměleckoprůmyslové museum Praha"
+],
+"st-agnes": [
+"Convent of Saint Agnes (Prague)",
+"Anežský klášter Praha"
+],
+"illusion": [
+null,
+"Illusion Art Museum Prague"
+],
+"trade-fair": [
+"Trade Fair Palace",
+"Veletržní palác Praha"
+],
+"dox": [
+"DOX (art centre)",
+"DOX Praha Gulliver airship"
+]
+}

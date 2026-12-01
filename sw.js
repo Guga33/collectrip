@@ -1,6 +1,6 @@
 // Offline support. Bump VERSION whenever the app or the places change.
-var VERSION = "collectrip-v12";
-var FILES = ["./", "index.html", "data/prague.js", "data/prague-photos.js", "data/world.js", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/logo-small.png"];
+var VERSION = "collectrip-v13";
+var FILES = ["./", "index.html", "data/cities.js", "data/prague.js", "data/prague-photos.js", "data/rome.js", "data/rome-photos.js", "data/world.js", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/logo-small.png"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));

@@ -9,7 +9,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Collectrip">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#F4F4F7">
+<meta name="theme-color" content="#F4F4F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#F4F4F7" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
@@ -25,7 +26,7 @@
 html,body{touch-action:manipulation}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .tip,.sheet-body h3{-webkit-user-select:text;user-select:text}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;background:#F4F4F7}
 body{
   margin:0;background:var(--bg);color:var(--ink);
   font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;
@@ -41,7 +42,10 @@ a{color:inherit;text-decoration:none}
 /* ---------- header ---------- */
 header{display:flex;align-items:flex-end;justify-content:space-between;padding:22px 2px 16px}
 .brand{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.brand img{height:19px;width:auto;display:block}
+.brand i{width:8px;height:8px;border-radius:50%;background:#C4C4CE;display:block;transition:background .2s}
+.brand.on i{background:var(--green)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#C4C4CE;margin-right:6px;vertical-align:1px}
+.dot.on{background:var(--green)}
 h1{margin:6px 0 0;font-size:40px;line-height:1;font-weight:800;letter-spacing:-.035em}
 .avatars{display:flex;align-items:center}
 .avatars .av{width:62px;height:62px;border-radius:50%;border:3px solid var(--bg);overflow:hidden;box-shadow:0 6px 16px -6px rgba(16,16,40,.25)}
@@ -68,7 +72,7 @@ h1{margin:6px 0 0;font-size:40px;line-height:1;font-weight:800;letter-spacing:-.
 .hero-foot b{color:var(--ink);font-variant-numeric:tabular-nums}
 
 /* ---------- sticky controls ---------- */
-.controls{position:sticky;top:0;z-index:5;margin:8px -18px 0;padding:12px 18px 10px;
+.controls{position:sticky;top:0;z-index:5;margin:4px -18px 0;padding:10px 18px;
   background:rgba(244,244,247,.82);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px)}
 .cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}
 .cats::-webkit-scrollbar{display:none}
@@ -77,8 +81,8 @@ h1{margin:6px 0 0;font-size:40px;line-height:1;font-weight:800;letter-spacing:-.
 .cat.on{background:var(--ink);color:#fff}
 .cat.on small{color:rgba(255,255,255,.6)}
 .cat.full:not(.on) small{color:var(--green-deep)}
-.filters{display:flex;gap:8px;margin-top:10px}
-.seg.zone{margin-bottom:10px}
+.filters{display:flex;gap:8px;margin-top:2px}
+.seg.zone{margin-top:14px}
 .seg.zone button{height:38px;font-size:14px}
 .seg{display:flex;flex:1;background:var(--soft);border-radius:14px;padding:3px}
 .seg button{flex:1;height:34px;border-radius:11px;font-size:13.5px;font-weight:600;color:var(--muted)}
@@ -286,19 +290,32 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 .fplace em{font-style:normal;font-size:11px;font-weight:700;color:var(--green-deep);background:var(--green-soft);padding:3px 8px;border-radius:99px;white-space:nowrap}
 
 /* ---------- profile ---------- */
-.pcard{display:flex;flex-direction:column;align-items:center;padding:26px 20px 22px;border-radius:var(--r);box-shadow:var(--shadow);
+.pcard{display:flex;align-items:center;gap:16px;padding:18px;border-radius:var(--r);box-shadow:var(--shadow);
   background:radial-gradient(120% 140% at 100% 0%,#FFD9C2 0%,rgba(255,217,194,0) 55%),radial-gradient(120% 140% at 0% 100%,#D6DCFF 0%,rgba(214,220,255,0) 60%),linear-gradient(135deg,#FFF1E6,#F3EEFF)}
-.pavatar{position:relative;width:116px;height:116px;border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 10px 26px -8px rgba(16,16,40,.35)}
+.pavatar{position:relative;flex-shrink:0;width:84px;height:84px;border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 10px 26px -8px rgba(16,16,40,.35)}
 .pavatar img{width:100%;height:100%;object-fit:cover;display:block}
-.pname{margin-top:14px;text-align:center;font-size:28px;font-weight:800;letter-spacing:-.03em;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pinfo{flex:1;min-width:0}
+.pname{font-size:24px;font-weight:800;letter-spacing:-.03em;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pname.empty{color:rgba(14,14,18,.4)}
-.prank{margin-top:6px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.75)}
+.prank{display:inline-block;margin-top:7px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.75)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 .stats div{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:16px 8px;text-align:center}
 .stats b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .stats span{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
-.pbtns{display:flex;gap:8px;margin-top:16px}
-.pbtns button{height:38px;padding:0 16px;border-radius:99px;background:rgba(255,255,255,.82);font-size:13.5px;font-weight:700}
+.pedit{flex-shrink:0;height:38px;padding:0 16px;border-radius:99px;background:rgba(255,255,255,.85);font-size:13.5px;font-weight:700}
+.trip{margin-top:10px}
+.trip.cur{box-shadow:0 0 0 2px var(--ink)}
+.panel .trip{box-shadow:none;background:var(--soft)}
+.panel .trip.cur{box-shadow:0 0 0 2px var(--ink)}
+.tflag{width:54px;height:54px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+.panel .tflag{background:#fff}
+.curtag{font-style:normal;font-size:11px;font-weight:700;background:var(--ink);color:#fff;padding:4px 9px;border-radius:99px}
+.tripbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.tripbtns .gbtn{margin-top:0;height:48px;font-size:15px}
+.notrip .hero,.notrip .zone,.notrip .controls,.notrip .filters,.notrip footer{display:none}
+.welcome{text-align:center;padding:34px 22px 26px}
+.welcome .big-emoji{font-size:54px;line-height:1}
+.welcome h3{margin-top:12px;font-size:24px}
 .prow{display:flex;align-items:center;gap:14px;margin-top:12px;background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:14px 16px;font-size:26px}
 .prow b{display:block;font-size:16.5px}
 .prow small{display:block;font-size:13px;color:var(--muted);margin-top:2px;line-height:1.35}
@@ -311,7 +328,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 <section class="view on" id="v-explore">
   <header>
     <div>
-      <div class="brand"><img src="icons/logo-small.png" alt="">Collectrip</div>
+      <div class="brand"><i></i>Collectrip</div>
       <h1 id="city"></h1>
     </div>
     <button class="me" id="meBtn" aria-label="Open profile"><img id="meImg" alt=""></button>
@@ -324,21 +341,19 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
     <div class="hero-foot"><span id="left"></span><span>★ Must-dos <b id="mustNum"></b></span></div>
   </section>
 
-  <div class="controls">
-    <div class="seg zone" id="zone">
-      <button data-z="center">🚶 Center</button>
-      <button data-z="out">🚆 Outside</button>
-      <button data-z="all">Both</button>
+  <div class="seg zone" id="zone">
+    <button data-z="center">🚶 Center</button>
+    <button data-z="out">🚆 Outside</button>
+    <button data-z="all">Both</button>
+  </div>
+  <div class="controls"><div class="cats" id="cats"></div></div>
+  <div class="filters" id="filters">
+    <div class="seg" id="seg">
+      <button data-f="all">All</button>
+      <button data-f="todo">To go</button>
+      <button data-f="done">Collected</button>
     </div>
-    <div class="cats" id="cats"></div>
-    <div class="filters" id="filters">
-      <div class="seg" id="seg">
-        <button data-f="all">All</button>
-        <button data-f="todo">To go</button>
-        <button data-f="done">Collected</button>
-      </div>
-      <button class="star" id="star">★ Must-dos</button>
-    </div>
+    <button class="star" id="star">★ Must-dos</button>
   </div>
 
   <main class="list" id="list"></main>
@@ -350,7 +365,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 </section>
 
 <section class="view" id="v-map">
-  <header><div><div class="brand"><img src="icons/logo-small.png" alt="">Collectrip</div><h1>World</h1></div></header>
+  <header><div><div class="brand"><i></i>Collectrip</div><h1>World</h1></div></header>
   <section class="hero">
     <div class="hero-top"><span class="rank" id="wPct"></span><span class="who">Countries visited</span></div>
     <div class="big"><b id="wNum">0</b><span id="wTotal"></span></div>
@@ -368,17 +383,16 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 </section>
 
 <section class="view" id="v-group">
-  <header><div><div class="brand"><img src="icons/logo-small.png" alt="">Collectrip</div><h1>Group</h1></div></header>
+  <header><div><div class="brand"><i></i>Collectrip</div><h1>Group</h1></div></header>
   <div id="groupBody"></div>
 </section>
 
 <section class="view" id="v-profile">
-  <header><div><div class="brand"><img src="icons/logo-small.png" alt="">Collectrip</div><h1>Profile</h1></div></header>
+  <header><div><div class="brand"><i></i>Collectrip</div><h1>Profile</h1></div></header>
   <div class="pcard">
     <div class="pavatar"><img id="pImg" alt=""></div>
-    <div class="pname" id="pNameText"></div>
-    <div class="prank" id="pRank"></div>
-    <div class="pbtns"><button id="pEdit">Edit profile</button></div>
+    <div class="pinfo"><div class="pname" id="pNameText"></div><div class="prank" id="pRank"></div></div>
+    <button class="pedit" id="pEdit">Edit</button>
   </div>
   <div class="stats">
     <div><b id="sPlaces">0</b><span>places collected</span></div>
@@ -389,8 +403,10 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
   <div class="group"><h2>Friends</h2><span id="fCount"></span></div>
   <div id="friendsBody"></div>
   <div class="group"><h2>Your trip</h2></div>
-  <div class="prow"><span>&#127464;&#127487;</span><div><b>Prague, Czechia</b><small>Your account lives on this phone. Sign in with Google is coming next.</small></div></div>
-  <footer><button id="reset">Reset my Prague check marks</button></footer>
+  <div id="tripBody"></div>
+  <div class="group"><h2>Account</h2></div>
+  <div id="accountBody"></div>
+  <footer><button id="reset"></button></footer>
 </section>
 </div>
 
@@ -414,12 +430,11 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 </aside>
 <div class="toast" id="toast"></div>
 
-<script src="data/prague.js"></script>
-<script src="data/prague-photos.js"></script>
+<script src="data/cities.js"></script>
 <script src="data/world.js"></script>
 <script>
-(function(){
-  var CITY = window.CITY, PHOTOS = window.PHOTOS || {}, KEY = "collectrip:" + CITY.id + ":v1";
+function main(CITY, PHOTOS, CATALOG){
+  var KEY = "collectrip:" + CITY.id + ":v1", TKEY = "collectrip:trip:v1", NOTRIP = !CITY.places.length;
   var done = {};
   try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){}
   var ui = { cat: "all", filter: "all", must: false, sheet: null, zone: "center", tab: "explore" };
@@ -428,10 +443,12 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
   var CATS = {}; CITY.categories.forEach(function(c){ CATS[c.id] = c; });
   var BYID = {}; CITY.places.forEach(function(p){ BYID[p.id] = p; });
   var COLLECT = CITY.places.filter(function(p){ return !CATS[p.c].finder; });
-  var RANKS = [[100,"👑 Prague legend"],[85,"🏅 Prague pro"],[60,"🧭 Almost a local"],[30,"🥾 Explorer"],[10,"📸 Tourist"],[1,"✨ First stamps"],[0,"🛬 Just landed"]];
+  var RANKS = [[100,"👑 " + CITY.name + " legend"],[85,"🏅 " + CITY.name + " pro"],[60,"🧭 Almost a local"],[30,"🥾 Explorer"],[10,"📸 Tourist"],[1,"✨ First stamps"],[0,"🛬 Just landed"]];
   var CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
-  $("city").textContent = CITY.name;
+  $("city").textContent = NOTRIP ? "Explore" : CITY.name;
+  if (NOTRIP) $("v-explore").classList.add("notrip");
+  [].forEach.call(document.querySelectorAll(".brand"), function(b){ b.classList.toggle("on", !NOTRIP); });   // green = on a trip, gray = not travelling
 
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e){} scheduleSync(); }
   function count(list){ return list.filter(function(p){ return done[p.id]; }).length; }
@@ -493,6 +510,12 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
   }
 
   function renderList(){
+    if (NOTRIP) {
+      $("list").innerHTML = CITY.failed
+        ? '<div class="gcard welcome"><div class="big-emoji">📡</div><h3>Couldn\'t load this city</h3><p>Check your connection and try again.</p><button class="gbtn" id="retryTrip">Try again</button></div>'
+        : '<div class="gcard welcome"><div class="big-emoji">🧳</div><h3>Where are you travelling?</h3><p>Pick a city and you get its must-sees, food and hidden spots, ready to collect.</p><button class="gbtn" id="pickTrip">Choose a city</button></div>';
+      return;
+    }
     var html = "", shown = 0, onlyFinder = ui.cat !== "all" && CATS[ui.cat].finder;
     CITY.categories.forEach(function(c){
       if (ui.cat !== "all" && ui.cat !== c.id) return;
@@ -589,6 +612,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
   function setDone(id, nowDone){
     if (nowDone) done[id] = Date.now(); else delete done[id];
     save(); renderStats();
+    if (nowDone && CITY.cc && !been[CITY.cc]) { been[CITY.cc] = Date.now(); saveWorld(); }   // being there counts as visiting the country
     var el = document.querySelector('.place[data-id="' + id + '"]');
     if (ui.filter === "all") {
       if (el) {
@@ -619,7 +643,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
     renderList(); swapList();
     var row = $("cats");
     row.scrollTo({ left: b.offsetLeft - row.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });
-    var top = $("list").getBoundingClientRect().top + window.scrollY - 190;
+    var top = $("list").getBoundingClientRect().top + window.scrollY - 76;
     if (window.scrollY > top) window.scrollTo(0, top);
   });
   $("zone").addEventListener("click", function(e){
@@ -633,6 +657,8 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
   });
   $("star").addEventListener("click", function(){ ui.must = !ui.must; renderList(); });
   $("list").addEventListener("click", function(e){
+    if (e.target.closest("#pickTrip")) { openTrips(); return; }
+    if (e.target.closest("#retryTrip")) { location.reload(); return; }
     var el = e.target.closest(".place"); if (!el) return;
     if (e.target.closest("[data-check]")) toggle(el.dataset.id); else openSheet(el.dataset.id);
   });
@@ -645,6 +671,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
     else if (t.closest("#fShare")) shareMyCode();
     else if (t.closest("#fAdd")) addFriend();
     else if (t.closest("[data-rm]")) removeFriend(t.closest("[data-rm]").getAttribute("data-rm"));
+    else if (t.closest("[data-trip]")) { var tid = t.closest("[data-trip]").getAttribute("data-trip"); if (tid === CITY.id) closeSheet(); else setTrip(tid); }
   });
   $("sheetScroll").addEventListener("input", function(e){
     if (e.target.id !== "eName") return;
@@ -743,13 +770,42 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
     $("meImg").src = $("pImg").src = avatarUrl();
     $("pNameText").textContent = profile.name || "Add your name";
     $("pNameText").classList.toggle("empty", !profile.name);
-    $("sPlaces").textContent = count(COLLECT);
+    $("sPlaces").textContent = totalCollected();
     $("sCountries").textContent = beenCount();
     $("sWorld").textContent = worldPct();
     $("pRank").textContent = $("rank").textContent;
     paintWho();
-    renderFriends();
+    renderFriends(); renderTrip(); renderAccount();
   }
+  /* ----- trips: which city Explore shows ----- */
+  function cityCount(id){
+    if (id === CITY.id) return count(COLLECT);
+    try { return Object.keys(JSON.parse(localStorage.getItem("collectrip:" + id + ":v1")) || {}).length; } catch(e){ return 0; }
+  }
+  function totalCollected(){ return CATALOG.reduce(function(sum, c){ return sum + cityCount(c.id); }, 0); }
+  function setTrip(id){ try { localStorage.setItem(TKEY, id || ""); } catch(e){} location.reload(); }
+  function openTrips(){
+    openPanel('<div class="sheet-body panel"><h3>Where are you travelling?</h3>' +
+      '<p class="tip">Pick a city and Explore shows its guide. Check marks you made in other cities are kept.</p>' +
+      CATALOG.map(function(c){
+        var n = cityCount(c.id), cur = c.id === CITY.id;
+        return '<button class="member frow trip' + (cur ? " cur" : "") + '" data-trip="' + c.id + '"><span class="tflag">' + flag(c.cc) + '</span><div class="mi"><b>' + c.name + '</b>' +
+          '<small>' + c.country + ' \u00B7 ' + c.n + ' places' + (n ? ' \u00B7 ' + n + ' collected' : '') + '</small></div>' +
+          (cur ? '<em class="curtag">Current</em>' : '<span class="chev">\u203A</span>') + '</button>';
+      }).join("") + '<p class="gnote">More cities are on the way.</p></div>');
+  }
+  function renderTrip(){
+    var el = $("tripBody");
+    $("reset").textContent = NOTRIP ? "" : "Reset my " + CITY.name + " check marks";
+    if (NOTRIP) { el.innerHTML = '<button class="gbtn soft" id="tripPick" style="margin-top:12px">Choose a city</button>'; return; }
+    el.innerHTML = '<div class="member trip"><span class="tflag">' + flag(CITY.cc) + '</span><div class="mi"><b>' + CITY.name + ', ' + CITY.country + '</b>' +
+      '<small>' + count(COLLECT) + ' of ' + COLLECT.length + ' collected</small></div></div>' +
+      '<div class="tripbtns"><button class="gbtn soft" id="tripPick">Change city</button><button class="gbtn soft" id="tripEnd">End trip</button></div>';
+  }
+  $("tripBody").addEventListener("click", function(e){
+    if (e.target.closest("#tripPick")) openTrips();
+    else if (e.target.closest("#tripEnd")) ask("End this trip?", "Explore will ask where you are travelling next. Your " + CITY.name + " check marks are kept.", "End trip", function(){ setTrip(""); });
+  });
   function openPanel(html){
     ui.sheet = null;
     $("sheetScroll").innerHTML = html; $("sheetScroll").scrollTop = 0;
@@ -804,10 +860,90 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
   var session = null, group = null, sessionP = null, syncTimer = null, syncing = false, syncAgain = false, gbusy = false;
   try { session = JSON.parse(localStorage.getItem(SKEY)); } catch(e){}
   try { group = JSON.parse(localStorage.getItem(GKEY)); } catch(e){}
+
+  // Coming back from "Continue with Google": the new session arrives in the address after the #.
+  var MKEY = "collectrip:merge:v1", GOKEY = "collectrip:google:v1", merging = false, authReturn = false, guestSession = session, googleOn = false;
+  try { merging = localStorage.getItem(MKEY) === "1"; googleOn = localStorage.getItem(GOKEY) === "1"; } catch(e){}
+  (function(){
+    var h = location.hash.slice(1), q = {}; if (!h) return;
+    h.split("&").forEach(function(kv){ var i = kv.indexOf("="); if (i > 0) q[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, " ")); });
+    if (!q.access_token && !q.error && !q.error_code) return;
+    try { history.replaceState(null, "", location.pathname + location.search); } catch(e){}
+    if (q.access_token && q.refresh_token) {
+      session = { at: q.access_token, rt: q.refresh_token, exp: Date.now() + (parseInt(q.expires_in, 10) || 3600) * 1000, uid: "", anon: false, email: "" };
+      authReturn = true; merging = true;
+    } else {
+      setTimeout(function(){ toast("Sign-in didn't complete. Please try again."); }, 600);
+    }
+  })();
+  // Signing in: bring what the account already has onto this phone and keep what is here too.
+  function pullMerge(){
+    var uid = session.uid;
+    return Promise.all([
+      api("GET", "profiles?select=name,photo,trip&id=eq." + uid),
+      api("GET", "checks?select=city,place,at&user_id=eq." + uid),
+      api("GET", "visited?select=country,at&user_id=eq." + uid)
+    ]).then(function(res){
+      var row = res[0][0] || {};
+      localStorage.setItem(PKEY, JSON.stringify({ name: profile.name || row.name || "", photo: profile.photo || okPhoto(row.photo) }));
+      var byCity = {};
+      res[1].forEach(function(c){ (byCity[c.city] = byCity[c.city] || {})[c.place] = Date.parse(c.at) || Date.now(); });
+      Object.keys(byCity).forEach(function(city){
+        var key = "collectrip:" + city + ":v1", cur = {};
+        try { cur = JSON.parse(localStorage.getItem(key)) || {}; } catch(e){}
+        Object.keys(byCity[city]).forEach(function(pl){ if (!cur[pl]) cur[pl] = byCity[city][pl]; });
+        localStorage.setItem(key, JSON.stringify(cur));
+      });
+      var w = {}; try { w = JSON.parse(localStorage.getItem(WKEY)) || {}; } catch(e){}
+      res[2].forEach(function(v){ if (!w[v.country]) w[v.country] = Date.parse(v.at) || Date.now(); });
+      localStorage.setItem(WKEY, JSON.stringify(w));
+      if (!localStorage.getItem(TKEY) && row.trip) localStorage.setItem(TKEY, row.trip);
+    });
+  }
+  function startMerge(){
+    var first = !authReturn ? Promise.resolve() :
+      fetch(SB + "/auth/v1/user", { headers: { apikey: SBKEY, Authorization: "Bearer " + session.at } })
+        .then(function(r){ if (!r.ok) throw new Error("user"); return r.json(); })
+        .then(function(u){
+          session.uid = u.id; session.email = u.email || ""; session.anon = !!u.is_anonymous;
+          localStorage.setItem(SKEY, JSON.stringify(session)); localStorage.setItem(MKEY, "1");
+          Object.keys(localStorage).forEach(function(k){ if (k.indexOf("collectrip:group:") === 0 || k === "collectrip:friends:v1" || k === "collectrip:code:v1") localStorage.removeItem(k); });
+        });
+    first.then(pullMerge).then(function(){ localStorage.removeItem(MKEY); location.reload(); }, function(){
+      if (authReturn && !session.uid) session = guestSession;
+      merging = false; toast("Couldn't finish signing in. Check your connection and reopen the app.");
+    });
+  }
+  function checkProviders(){
+    fetch(SB + "/auth/v1/settings", { headers: { apikey: SBKEY } }).then(function(r){ return r.json(); }).then(function(d){
+      var on = !!(d && d.external && d.external.google);
+      if (on !== googleOn) { googleOn = on; try { localStorage.setItem(GOKEY, on ? "1" : "0"); } catch(e){} renderAccount(); }
+    }).catch(function(){});
+  }
+  function renderAccount(){
+    var el = $("accountBody");
+    if (session && session.anon === false && session.uid) {
+      el.innerHTML = '<div class="member trip"><span class="tflag">\u2705</span><div class="mi"><b>Signed in</b><small>' + esc(session.email || "Google account") + '</small></div></div>' +
+        '<button class="gbtn soft" id="signOut" style="margin-top:10px">Sign out</button>';
+    } else {
+      el.innerHTML = '<div class="gcard"><h3>Keep your collection safe</h3><p>Right now everything is saved only on this phone. Sign in and it comes back if you reinstall the app or change phones.</p>' +
+        (googleOn ? '<button class="gbtn" id="signGoogle">Continue with Google</button>' : '<p class="gnote" style="text-align:left;margin:12px 0 0">Sign-in is being set up and will appear here.</p>') + '</div>';
+    }
+  }
+  $("accountBody").addEventListener("click", function(e){
+    if (e.target.closest("#signGoogle")) {
+      location.href = SB + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(location.origin + location.pathname);
+    } else if (e.target.closest("#signOut")) {
+      ask("Sign out?", "This phone is cleared. Everything stays in your account and comes back when you sign in again.", "Sign out", function(){
+        Object.keys(localStorage).forEach(function(k){ if (k.indexOf("collectrip:") === 0) localStorage.removeItem(k); });
+        location.reload();
+      });
+    }
+  });
   function esc(v){ return String(v == null ? "" : v).replace(/[&<>"']/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function saveGroup(){ try { if (group) localStorage.setItem(GKEY, JSON.stringify(group)); else localStorage.removeItem(GKEY); } catch(e){} }
   function setSession(d){
-    session = { at: d.access_token, rt: d.refresh_token, exp: Date.now() + (d.expires_in || 3600) * 1000, uid: d.user.id };
+    session = { at: d.access_token, rt: d.refresh_token, exp: Date.now() + (d.expires_in || 3600) * 1000, uid: d.user.id, anon: !!d.user.is_anonymous, email: d.user.email || "" };
     try { localStorage.setItem(SKEY, JSON.stringify(session)); } catch(e){}
   }
   function authCall(path, body){
@@ -857,11 +993,12 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
   }
   function pushAll(){
     return ensureSession().then(function(se){
-      return api("POST", "profiles?on_conflict=id", { id: se.uid, name: (profile.name || "").slice(0, 30), photo: profile.photo || "", updated_at: new Date().toISOString() }, "resolution=merge-duplicates,return=minimal");
-    }).then(function(){ return reconcile("checks", "place", { q: "city=eq." + CITY.id, k: "city", v: CITY.id }, done); })
+      return api("POST", "profiles?on_conflict=id", { id: se.uid, name: (profile.name || "").slice(0, 30), photo: profile.photo || "", trip: NOTRIP ? "" : CITY.id, updated_at: new Date().toISOString() }, "resolution=merge-duplicates,return=minimal");
+    }).then(function(){ return NOTRIP ? null : reconcile("checks", "place", { q: "city=eq." + CITY.id, k: "city", v: CITY.id }, done); })
       .then(function(){ return reconcile("visited", "country", null, been); });
   }
   function runSync(){
+    if (merging) return Promise.resolve();
     if (syncing) { syncAgain = true; return Promise.resolve(); }
     syncing = true;
     return pushAll().catch(function(){}).then(function(){
@@ -872,6 +1009,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
   function scheduleSync(){ clearTimeout(syncTimer); syncTimer = setTimeout(runSync, 1200); }
 
   function loadGroup(){
+    if (NOTRIP) { group = null; return Promise.resolve(null); }
     return api("GET", "groups?select=id,code,city&city=eq." + CITY.id + "&order=created_at.desc&limit=1").then(function(gs){
       if (!gs.length) { group = null; saveGroup(); return null; }
       var g = gs[0];
@@ -914,6 +1052,10 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
   }
   function renderGroup(){
     var el = $("groupBody");
+    if (NOTRIP) {
+      el.innerHTML = '<div class="gcard"><h3>Choose a trip first</h3><p>Groups are made for a city. Pick where you are travelling, then invite people to it.</p><button class="gbtn" id="gPick">Choose a city</button></div>';
+      return;
+    }
     if (!group) {
       el.innerHTML =
         '<div class="gcard"><h3>Travel together</h3><p>Make a group for ' + esc(CITY.name) + ' and invite up to 3 people. Everyone gets the same places. Your check marks stay your own, and you can see where the others have been.</p>' +
@@ -950,6 +1092,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
     runSync().then(work).then(function(){ gbusy = false; groupChanged(); }, function(){ gbusy = false; renderGroup(); toast("That didn't work. Check your connection and try again."); });
   }
   $("groupBody").addEventListener("click", function(e){
+    if (e.target.closest("#gPick")) { openTrips(); return; }
     if (e.target.closest("#gCreate")) {
       groupAction(function(){ return api("POST", "rpc/create_group", { p_city: CITY.id }).then(loadGroup).then(function(){ toast("Group created"); }); });
     } else if (e.target.closest("#gJoin")) {
@@ -991,7 +1134,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
       if (!ids.length) { friends = []; saveFriends(); return friends; }
       var f = inList(ids);
       return Promise.all([
-        api("GET", "profiles?select=id,name,photo&id=" + f),
+        api("GET", "profiles?select=id,name,photo,trip&id=" + f),
         api("GET", "checks?select=user_id,place&city=eq." + CITY.id + "&user_id=" + f),
         api("GET", "visited?select=user_id,country&user_id=" + f)
       ]).then(function(res){
@@ -999,18 +1142,22 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
         res[0].forEach(function(x){ pb[x.id] = x; });
         res[1].forEach(function(x){ (cb[x.user_id] = cb[x.user_id] || []).push(x.place); });
         res[2].forEach(function(x){ (vb[x.user_id] = vb[x.user_id] || []).push(x.country); });
-        friends = ids.map(function(id){ var x = pb[id] || {}; return { id: id, name: x.name || "", photo: okPhoto(x.photo), places: cb[id] || [], countries: vb[id] || [] }; });
+        friends = ids.map(function(id){ var x = pb[id] || {}; return { id: id, name: x.name || "", photo: okPhoto(x.photo), trip: x.trip || "", places: cb[id] || [], countries: vb[id] || [] }; });
         saveFriends(); return friends;
       });
     });
   }
   function fPlaces(f){ return f.places.filter(function(x){ return BYID[x] && !CATS[BYID[x].c].finder; }); }
   function fCountries(f){ return f.countries.filter(function(x){ return CBY[x]; }); }
+  function tripLabel(f){
+    var c = CATALOG.filter(function(x){ return x.id === f.trip; })[0];
+    return '<span class="dot' + (c ? " on" : "") + '"></span>' + (c ? "In " + c.name : "Not travelling");
+  }
   function renderFriends(){
     $("fCount").textContent = friends.length ? friends.length : "";
     $("friendsBody").innerHTML = friends.map(function(f){
       return '<button class="member frow" data-f="' + esc(f.id) + '"><img alt="" src="' + mAvatar(f) + '"><div class="mi"><b>' + esc(f.name || "Friend") + '</b>' +
-        '<small>' + fPlaces(f).length + ' places in ' + esc(CITY.name) + ' \u00B7 ' + fCountries(f).length + ' countries</small></div><span class="chev">\u203A</span></button>';
+        '<small>' + tripLabel(f) + ' \u00B7 ' + fCountries(f).length + ' countries</small></div><span class="chev">\u203A</span></button>';
     }).join("") + '<button class="gbtn soft" id="fOpenAdd"' + (friends.length ? ' style="margin-top:10px"' : ' style="margin-top:12px"') + '>Add a friend</button>';
   }
   function refreshFriends(quiet){
@@ -1058,12 +1205,12 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
     var ps = fPlaces(f), cs = fCountries(f).map(function(c){ return CBY[c]; }).sort(function(a, b){ return a.n.localeCompare(b.n); });
     var pct = COUNTRIES.length ? cs.length / COUNTRIES.length * 100 : 0;
     var name = esc(f.name || "Friend");
-    openPanel('<div class="sheet-body panel"><div class="fhead"><img alt="" src="' + mAvatar(f) + '"><div><h3>' + name + '</h3><small>Your friend on Collectrip</small></div></div>' +
-      '<div class="stats"><div><b>' + ps.length + '</b><span>' + esc(CITY.name) + ' places</span></div><div><b>' + cs.length + '</b><span>countries</span></div><div><b>' + (pct > 0 && pct < 10 ? pct.toFixed(1) : Math.round(pct)) + '%</b><span>of the world</span></div></div>' +
+    openPanel('<div class="sheet-body panel"><div class="fhead"><img alt="" src="' + mAvatar(f) + '"><div><h3>' + name + '</h3><small>' + tripLabel(f) + '</small></div></div>' +
+      '<div class="stats"><div><b>' + ps.length + '</b><span>' + (NOTRIP ? "places here" : esc(CITY.name) + " places") + '</span></div><div><b>' + cs.length + '</b><span>countries</span></div><div><b>' + (pct > 0 && pct < 10 ? pct.toFixed(1) : Math.round(pct)) + '%</b><span>of the world</span></div></div>' +
       '<h4 class="fh">Countries <span>' + cs.length + '</span></h4>' +
       (cs.length ? '<div class="chips">' + cs.map(function(c){ return '<span class="pill">' + flag(c.id) + ' ' + c.n + '</span>'; }).join("") + '</div>' : '<p class="fempty">No countries marked yet.</p>') +
-      '<h4 class="fh">' + esc(CITY.name) + ' <span>' + ps.length + ' / ' + COLLECT.length + '</span></h4>' +
-      (ps.length ? ps.map(function(x){ var pl = BYID[x]; return '<div class="fplace"><span>' + pl.e + '</span><div><b>' + pl.n + '</b><small>' + CATS[pl.c].name + '</small></div>' + (done[x] ? '<em>you too</em>' : '') + '</div>'; }).join("") : '<p class="fempty">Nothing collected here yet.</p>') +
+      (NOTRIP ? '' : '<h4 class="fh">' + esc(CITY.name) + ' <span>' + ps.length + ' / ' + COLLECT.length + '</span></h4>') +
+      (NOTRIP ? '' : ps.length ? ps.map(function(x){ var pl = BYID[x]; return '<div class="fplace"><span>' + pl.e + '</span><div><b>' + pl.n + '</b><small>' + CATS[pl.c].name + '</small></div>' + (done[x] ? '<em>you too</em>' : '') + '</div>'; }).join("") : '<p class="fempty">Nothing collected here yet.</p>') +
       '<button class="gleave" data-rm="' + esc(f.id) + '">Remove friend</button></div>');
   }
   function removeFriend(id){
@@ -1082,11 +1229,29 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) refreshFriends(true); });
 
   renderStats(); renderList(); renderProfile();
-  refreshGroup(true); refreshFriends(true);
+  checkProviders();
+  if (merging) startMerge(); else { refreshGroup(true); refreshFriends(true); }
 
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     navigator.serviceWorker.register("sw.js").catch(function(){});
   }
+}
+
+// Which city is the current trip? Load just that city's guide and photos, then start.
+(function(){
+  var CATALOG = window.CATALOG || [], trip = null;
+  try {
+    trip = localStorage.getItem("collectrip:trip:v1");
+    if (trip === null && localStorage.getItem("collectrip:prague:v1")) trip = "prague";   // people who used the Prague-only version
+  } catch(e){}
+  var entry = CATALOG.filter(function(c){ return c.id === trip; })[0];
+  function load(src, next){ var el = document.createElement("script"); el.src = src; el.onload = el.onerror = next; document.head.appendChild(el); }
+  function start(){
+    var city = entry && (window.CITIES || {})[entry.id];
+    main(city || { id: "none", name: "", country: "", categories: [], places: [], failed: !!entry },
+         (city && (window.CITY_PHOTOS || {})[entry.id]) || {}, CATALOG);
+  }
+  if (entry) load(entry.file, function(){ load(entry.photos, start); }); else start();
 })();
 </script>
 </body>

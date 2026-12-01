@@ -144,3 +144,6 @@ grant select, insert, delete on public.visited to authenticated;
 grant select on public.groups, public.members to authenticated;
 revoke all on function public.create_group(text), public.join_group(text), public.leave_group(uuid), public.shares_group(uuid), public.in_group(uuid) from public, anon;
 grant execute on function public.create_group(text), public.join_group(text), public.leave_group(uuid), public.shares_group(uuid), public.in_group(uuid) to authenticated;
+
+-- Added 2026-12-02: which city someone is currently travelling in ('' = not travelling). Friends see it as a green/gray dot.
+alter table public.profiles add column if not exists trip text not null default '' check (char_length(trip) <= 40);

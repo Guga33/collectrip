@@ -2,10 +2,11 @@
 // Categories with finder: true are a quick finder only (no check marks, not counted).
 // z: "out" = outside the walkable centre (needs a tram, bus or train). No z = centre.
 // s: 1 = must-do, 0 = nice if you have time. season: optional note shown as a tag.
-window.CITY = {
+(window.CITIES = window.CITIES || {}).prague = {
   id: "prague",
   name: "Prague",
   country: "Czechia",
+  cc: "CZ",
   flag: "🇨🇿",
   categories: [
     { id: "sights", name: "Sights", icon: "🏰" },
