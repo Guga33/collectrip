@@ -253,14 +253,45 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 .whohere{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;font-weight:600;color:var(--green-deep)}
 .whohere img{width:26px;height:26px;border-radius:50%;object-fit:cover}
 
+/* ---------- panels inside the sheet (edit profile, friends) ---------- */
+.panel{padding-top:26px}
+.panel h3{padding-right:40px}
+.eavatar{width:112px;height:112px;margin:18px auto 4px;border-radius:50%;overflow:hidden;box-shadow:0 10px 26px -8px rgba(16,16,40,.35)}
+.eavatar img{width:100%;height:100%;object-fit:cover;display:block}
+.flabel{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:16px 2px 6px}
+.field{display:block;width:100%;height:54px;border:0;border-radius:17px;background:var(--soft);padding:0 16px;font-size:17px;font-weight:600;outline:none}
+.field:focus{box-shadow:0 0 0 2px var(--ink)}
+.act[disabled]{opacity:.4}
+.panel .acts{margin-top:12px}
+.panel .codecard{margin-top:16px;box-shadow:none}
+.panel .joinrow{margin-top:0}
+.frow{width:100%;text-align:left}
+.member small{display:block;font-size:13px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{font-size:24px;color:#C9C9D2;font-weight:600}
+.fhead{display:flex;align-items:center;gap:14px;padding-right:40px}
+.fhead img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.fhead small{display:block;font-size:13.5px;color:var(--muted);margin-top:3px}
+.panel .stats div{box-shadow:none;background:var(--soft)}
+.fh{margin:22px 2px 10px;font-size:17px;font-weight:800;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:baseline}
+.fh span{font-size:13px;font-weight:700;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips .pill{font-size:14px;padding:7px 12px}
+.fempty{font-size:14px;color:var(--muted);margin:0 2px}
+.fplace{display:flex;align-items:center;gap:12px;padding:9px 2px;border-top:1px solid var(--line)}
+.fplace:first-of-type{border-top:0}
+.fplace>span{width:38px;height:38px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.fplace div{flex:1;min-width:0}
+.fplace b{display:block;font-size:15px;font-weight:600;line-height:1.25}
+.fplace small{display:block;font-size:12.5px;color:var(--muted)}
+.fplace em{font-style:normal;font-size:11px;font-weight:700;color:var(--green-deep);background:var(--green-soft);padding:3px 8px;border-radius:99px;white-space:nowrap}
+
 /* ---------- profile ---------- */
 .pcard{display:flex;flex-direction:column;align-items:center;padding:26px 20px 22px;border-radius:var(--r);box-shadow:var(--shadow);
   background:radial-gradient(120% 140% at 100% 0%,#FFD9C2 0%,rgba(255,217,194,0) 55%),radial-gradient(120% 140% at 0% 100%,#D6DCFF 0%,rgba(214,220,255,0) 60%),linear-gradient(135deg,#FFF1E6,#F3EEFF)}
 .pavatar{position:relative;width:116px;height:116px;border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 10px 26px -8px rgba(16,16,40,.35)}
 .pavatar img{width:100%;height:100%;object-fit:cover;display:block}
-.pavatar span{position:absolute;left:0;right:0;bottom:0;padding:5px 0 8px;background:rgba(14,14,18,.55);color:#fff;font-size:11.5px;font-weight:700}
-.pname{width:100%;margin-top:14px;border:0;background:transparent;text-align:center;font-size:28px;font-weight:800;letter-spacing:-.03em;outline:none;border-radius:12px;padding:2px 8px}
-.pname:focus{background:rgba(255,255,255,.7)}
+.pname{margin-top:14px;text-align:center;font-size:28px;font-weight:800;letter-spacing:-.03em;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pname.empty{color:rgba(14,14,18,.4)}
 .prank{margin-top:6px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.75)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 .stats div{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:16px 8px;text-align:center}
@@ -344,10 +375,10 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 <section class="view" id="v-profile">
   <header><div><div class="brand"><i></i>Collectrip</div><h1>Profile</h1></div></header>
   <div class="pcard">
-    <button class="pavatar" id="pAvatar" aria-label="Change profile picture"><img id="pImg" alt=""><span>Change</span></button>
-    <input class="pname" id="pName" maxlength="20" placeholder="Your name" autocomplete="off" autocorrect="off" spellcheck="false">
+    <div class="pavatar"><img id="pImg" alt=""></div>
+    <div class="pname" id="pNameText"></div>
     <div class="prank" id="pRank"></div>
-    <div class="pbtns"><button id="pChange">Change photo</button><button id="pRemove" hidden>Remove photo</button></div>
+    <div class="pbtns"><button id="pEdit">Edit profile</button></div>
   </div>
   <div class="stats">
     <div><b id="sPlaces">0</b><span>places collected</span></div>
@@ -355,6 +386,8 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
     <div><b id="sWorld">0%</b><span>of the world</span></div>
   </div>
   <input type="file" accept="image/*" id="file" hidden>
+  <div class="group"><h2>Friends</h2><span id="fCount"></span></div>
+  <div id="friendsBody"></div>
   <div class="group"><h2>Your trip</h2></div>
   <div class="prow"><span>&#127464;&#127487;</span><div><b>Prague, Czechia</b><small>Your account lives on this phone. Sign in with Google is coming next.</small></div></div>
   <footer><button id="reset">Reset my Prague check marks</button></footer>
@@ -363,7 +396,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 
 <div class="tabbar"><nav id="tabs">
   <button class="tab on" data-tab="explore"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Explore</span></button>
-  <button class="tab" data-tab="map"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>Map</span></button>
+  <button class="tab" data-tab="map"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><ellipse cx="12" cy="12" rx="4" ry="9"/></svg><span>Map</span></button>
   <button class="tab" data-tab="group"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5c.9-3.4 3.5-4.800 6.5-4.800s5.600 1.400 6.5 4.800"/><path d="M15.5 5.200a3.5 3.5 0 010 6.600M17.800 14.900c1.900.6 3.200 2 3.700 4.600"/></svg><span>Group</span></button>
   <button class="tab" data-tab="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-4 4.2-5.5 7.5-5.5s6.3 1.5 7.5 5.5"/></svg><span>Profile</span></button>
 </nav></div>
@@ -416,7 +449,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
     $("doneNum").textContent = d;
     $("totalNum").textContent = "/ " + t + " collected";
     $("mainBar").style.width = pct + "%";
-    $("rank").textContent = RANKS.filter(function(r){ return pct >= r[0] && (r[0] !== 1 || d > 0); })[0][1];
+    $("rank").textContent = RANKS.filter(function(r){ return r[0] === 1 ? d > 0 : pct >= r[0]; })[0][1];
     $("left").textContent = d === t ? "Every place collected!" : (t - d) + " to go";
     var must = COLLECT.filter(function(p){ return p.s; });
     $("mustNum").textContent = count(must) + "/" + must.length;
@@ -603,10 +636,28 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
     var el = e.target.closest(".place"); if (!el) return;
     if (e.target.closest("[data-check]")) toggle(el.dataset.id); else openSheet(el.dataset.id);
   });
-  $("sheetScroll").addEventListener("click", function(e){ if (e.target.closest("#collect")) toggle(ui.sheet); });
+  $("sheetScroll").addEventListener("click", function(e){
+    var t = e.target;
+    if (t.closest("#collect")) toggle(ui.sheet);
+    else if (t.closest("#eChange")) $("file").click();
+    else if (t.closest("#eRemove")) ask("Remove your photo?", "Your profile will show your initial instead.", "Remove", function(){ profile.photo = ""; saveProfile(); renderProfile(); paintEdit(); });
+    else if (t.closest("#eDone")) closeSheet();
+    else if (t.closest("#fShare")) shareMyCode();
+    else if (t.closest("#fAdd")) addFriend();
+    else if (t.closest("[data-rm]")) removeFriend(t.closest("[data-rm]").getAttribute("data-rm"));
+  });
+  $("sheetScroll").addEventListener("input", function(e){
+    if (e.target.id !== "eName") return;
+    profile.name = e.target.value.trim(); saveProfile(); renderProfile(); paintEdit();
+  });
+  $("sheetScroll").addEventListener("keydown", function(e){
+    if (e.key !== "Enter") return;
+    if (e.target.id === "eName") e.target.blur();
+    if (e.target.id === "fCode") { e.target.blur(); addFriend(); }
+  });
   $("scrim").addEventListener("click", closeSheet);
   $("close").addEventListener("click", closeSheet);
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && ui.sheet) closeSheet(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && $("sheet").classList.contains("show")) closeSheet(); });
   $("reset").addEventListener("click", function(){
     if (!count(COLLECT)) { toast("Nothing to reset"); return; }
     ask("Reset all check marks?", "Every place in " + CITY.name + " goes back to not visited. This can't be undone.", "Reset", function(){
@@ -690,21 +741,33 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
   function saveProfile(){ try { localStorage.setItem(PKEY, JSON.stringify(profile)); } catch(e){ toast("Couldn't save that"); } scheduleSync(); }
   function renderProfile(){
     $("meImg").src = $("pImg").src = avatarUrl();
-    if (document.activeElement !== $("pName")) $("pName").value = profile.name || "";
+    $("pNameText").textContent = profile.name || "Add your name";
+    $("pNameText").classList.toggle("empty", !profile.name);
     $("sPlaces").textContent = count(COLLECT);
     $("sCountries").textContent = beenCount();
     $("sWorld").textContent = worldPct();
     $("pRank").textContent = $("rank").textContent;
     paintWho();
-    $("pRemove").hidden = !profile.photo;
+    renderFriends();
   }
-  $("pChange").addEventListener("click", function(){ $("file").click(); });
-  $("pRemove").addEventListener("click", function(){
-    ask("Remove your photo?", "Your profile will show your initial instead.", "Remove", function(){ profile.photo = ""; saveProfile(); renderProfile(); });
-  });
-  $("pAvatar").addEventListener("click", function(){ $("file").click(); });
-  $("pName").addEventListener("input", function(){ profile.name = this.value.trim(); saveProfile(); if (!profile.photo) $("meImg").src = $("pImg").src = avatarUrl(); });
-  $("pName").addEventListener("keydown", function(e){ if (e.key === "Enter") this.blur(); });
+  function openPanel(html){
+    ui.sheet = null;
+    $("sheetScroll").innerHTML = html; $("sheetScroll").scrollTop = 0;
+    $("sheet").classList.add("show"); $("scrim").classList.add("show");
+    $("sheet").setAttribute("aria-hidden", "false");
+    document.body.classList.add("locked");
+  }
+  function openEdit(){
+    openPanel('<div class="sheet-body panel"><h3>Edit profile</h3>' +
+      '<div class="eavatar"><img id="eImg" alt=""></div>' +
+      '<label class="flabel" for="eName">Name</label>' +
+      '<input class="field" id="eName" maxlength="20" placeholder="Your name" autocomplete="off" autocorrect="off" spellcheck="false" value="' + esc(profile.name) + '">' +
+      '<div class="acts"><button class="act" id="eChange">Change photo</button><button class="act" id="eRemove">Remove photo</button></div>' +
+      '<button class="collect" id="eDone">Done</button></div>');
+    paintEdit();
+  }
+  function paintEdit(){ var im = $("eImg"); if (!im) return; im.src = avatarUrl(); $("eRemove").disabled = !profile.photo; }
+  $("pEdit").addEventListener("click", openEdit);
   $("file").addEventListener("change", function(){
     var f = this.files && this.files[0]; this.value = ""; if (!f) return;
     var url = URL.createObjectURL(f), img = new Image();
@@ -713,7 +776,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
       c.width = c.height = 320;
       c.getContext("2d").drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, 320, 320);
       profile.photo = c.toDataURL("image/jpeg", .86);
-      URL.revokeObjectURL(url); saveProfile(); renderProfile(); toast("Profile picture updated");
+      URL.revokeObjectURL(url); saveProfile(); renderProfile(); paintEdit(); toast("Profile picture updated");
     };
     img.onerror = function(){ URL.revokeObjectURL(url); toast("Couldn't read that photo"); };
     img.src = url;
@@ -726,7 +789,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
     [].forEach.call(document.querySelectorAll(".view"), function(v){ v.classList.toggle("on", v.id === "v-" + t); });
     [].forEach.call(document.querySelectorAll(".tab"), function(b){ b.classList.toggle("on", b.dataset.tab === t); });
     if (t === "map") renderWorld();
-    if (t === "profile") renderProfile();
+    if (t === "profile") { renderProfile(); refreshFriends(true); }
     if (t === "group") { renderGroup(); refreshGroup(); }
     window.scrollTo(0, 0);
   }
@@ -882,7 +945,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
   }
   function groupAction(work){
     if (gbusy) return;
-    if (!(profile.name || "").trim()) { toast("Add your name first"); showTab("profile"); $("pName").focus(); return; }
+    if (!(profile.name || "").trim()) { toast("Add your name first"); showTab("profile"); openEdit(); return; }
     gbusy = true; renderGroup();
     runSync().then(work).then(function(){ gbusy = false; groupChanged(); }, function(){ gbusy = false; renderGroup(); toast("That didn't work. Check your connection and try again."); });
   }
@@ -916,8 +979,110 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) refreshGroup(true); });
   window.addEventListener("online", function(){ refreshGroup(true); });
 
+  /* ----- friends ----- */
+  var FKEY = "collectrip:friends:v1", CKEY = "collectrip:code:v1", friends = [], myCode = "", fbusy = false;
+  try { friends = JSON.parse(localStorage.getItem(FKEY)) || []; } catch(e){}
+  try { myCode = localStorage.getItem(CKEY) || ""; } catch(e){}
+  function saveFriends(){ try { localStorage.setItem(FKEY, JSON.stringify(friends)); } catch(e){} }
+  function okPhoto(v){ return /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v || "") ? v : ""; }
+  function loadFriends(){
+    return api("GET", "friends?select=friend_id,created_at&order=created_at.asc").then(function(rows){
+      var ids = rows.map(function(r){ return r.friend_id; });
+      if (!ids.length) { friends = []; saveFriends(); return friends; }
+      var f = inList(ids);
+      return Promise.all([
+        api("GET", "profiles?select=id,name,photo&id=" + f),
+        api("GET", "checks?select=user_id,place&city=eq." + CITY.id + "&user_id=" + f),
+        api("GET", "visited?select=user_id,country&user_id=" + f)
+      ]).then(function(res){
+        var pb = {}, cb = {}, vb = {};
+        res[0].forEach(function(x){ pb[x.id] = x; });
+        res[1].forEach(function(x){ (cb[x.user_id] = cb[x.user_id] || []).push(x.place); });
+        res[2].forEach(function(x){ (vb[x.user_id] = vb[x.user_id] || []).push(x.country); });
+        friends = ids.map(function(id){ var x = pb[id] || {}; return { id: id, name: x.name || "", photo: okPhoto(x.photo), places: cb[id] || [], countries: vb[id] || [] }; });
+        saveFriends(); return friends;
+      });
+    });
+  }
+  function fPlaces(f){ return f.places.filter(function(x){ return BYID[x] && !CATS[BYID[x].c].finder; }); }
+  function fCountries(f){ return f.countries.filter(function(x){ return CBY[x]; }); }
+  function renderFriends(){
+    $("fCount").textContent = friends.length ? friends.length : "";
+    $("friendsBody").innerHTML = friends.map(function(f){
+      return '<button class="member frow" data-f="' + esc(f.id) + '"><img alt="" src="' + mAvatar(f) + '"><div class="mi"><b>' + esc(f.name || "Friend") + '</b>' +
+        '<small>' + fPlaces(f).length + ' places in ' + esc(CITY.name) + ' \u00B7 ' + fCountries(f).length + ' countries</small></div><span class="chev">\u203A</span></button>';
+    }).join("") + '<button class="gbtn soft" id="fOpenAdd"' + (friends.length ? ' style="margin-top:10px"' : ' style="margin-top:12px"') + '>Add a friend</button>';
+  }
+  function refreshFriends(quiet){
+    return runSync().then(loadFriends).then(renderFriends, function(){ if (!quiet) toast("Can't reach the server. Check your connection."); });
+  }
+  function openAddFriend(){
+    openPanel('<div class="sheet-body panel"><h3>Add a friend</h3>' +
+      '<p class="tip">Send your code to a friend, or type theirs. You will each see the places and countries the other has collected.</p>' +
+      '<div class="codecard"><small>Your friend code</small><div class="code" id="myCode">' + esc(myCode || "\u00B7\u00B7\u00B7\u00B7\u00B7\u00B7") + '</div><button class="gbtn" id="fShare">Share my code</button></div>' +
+      '<label class="flabel" for="fCode">Your friend\'s code</label>' +
+      '<div class="joinrow"><input id="fCode" maxlength="6" placeholder="Code" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false"><button id="fAdd">Add</button></div></div>');
+    if (!myCode) api("POST", "rpc/my_code", {}).then(function(c){
+      myCode = c || ""; try { localStorage.setItem(CKEY, myCode); } catch(e){}
+      var el = $("myCode"); if (el) el.textContent = myCode;
+    }, function(){ toast("Can't reach the server. Check your connection."); });
+  }
+  function needName(){
+    if ((profile.name || "").trim()) return false;
+    toast("Add your name first"); openEdit(); return true;
+  }
+  function shareMyCode(){
+    if (!myCode) { toast("Your code is still loading"); return; }
+    if (needName()) return;
+    var text = "Add me on Collectrip. Open https://guga33.github.io/collectrip/ , go to Profile, tap Add a friend and enter my code " + myCode;
+    if (navigator.share) navigator.share({ text: text }).catch(function(){});
+    else if (navigator.clipboard) navigator.clipboard.writeText(text).then(function(){ toast("Copied"); }, function(){ toast("Code: " + myCode); });
+    else toast("Code: " + myCode);
+  }
+  function addFriend(){
+    var inp = $("fCode"); if (!inp || fbusy) return;
+    var code = (inp.value || "").trim().toUpperCase();
+    if (code.length !== 6) { toast("The code has 6 characters"); return; }
+    if (needName()) return;
+    fbusy = true;
+    runSync().then(function(){ return api("POST", "rpc/add_friend", { p_code: code }); }).then(function(res){
+      fbusy = false;
+      if (res === "not_found") { toast("Nobody has that code"); return; }
+      if (res === "self") { toast("That's your own code"); return; }
+      if (res === "limit") { toast("You've reached the friend limit"); return; }
+      return loadFriends().then(function(){ renderFriends(); closeSheet(); toast("Friend added"); });
+    }).catch(function(){ fbusy = false; toast("That didn't work. Check your connection and try again."); });
+  }
+  function openFriend(id){
+    var f = friends.filter(function(x){ return x.id === id; })[0]; if (!f) return;
+    var ps = fPlaces(f), cs = fCountries(f).map(function(c){ return CBY[c]; }).sort(function(a, b){ return a.n.localeCompare(b.n); });
+    var pct = COUNTRIES.length ? cs.length / COUNTRIES.length * 100 : 0;
+    var name = esc(f.name || "Friend");
+    openPanel('<div class="sheet-body panel"><div class="fhead"><img alt="" src="' + mAvatar(f) + '"><div><h3>' + name + '</h3><small>Your friend on Collectrip</small></div></div>' +
+      '<div class="stats"><div><b>' + ps.length + '</b><span>' + esc(CITY.name) + ' places</span></div><div><b>' + cs.length + '</b><span>countries</span></div><div><b>' + (pct > 0 && pct < 10 ? pct.toFixed(1) : Math.round(pct)) + '%</b><span>of the world</span></div></div>' +
+      '<h4 class="fh">Countries <span>' + cs.length + '</span></h4>' +
+      (cs.length ? '<div class="chips">' + cs.map(function(c){ return '<span class="pill">' + flag(c.id) + ' ' + c.n + '</span>'; }).join("") + '</div>' : '<p class="fempty">No countries marked yet.</p>') +
+      '<h4 class="fh">' + esc(CITY.name) + ' <span>' + ps.length + ' / ' + COLLECT.length + '</span></h4>' +
+      (ps.length ? ps.map(function(x){ var pl = BYID[x]; return '<div class="fplace"><span>' + pl.e + '</span><div><b>' + pl.n + '</b><small>' + CATS[pl.c].name + '</small></div>' + (done[x] ? '<em>you too</em>' : '') + '</div>'; }).join("") : '<p class="fempty">Nothing collected here yet.</p>') +
+      '<button class="gleave" data-rm="' + esc(f.id) + '">Remove friend</button></div>');
+  }
+  function removeFriend(id){
+    var f = friends.filter(function(x){ return x.id === id; })[0]; if (!f) return;
+    ask("Remove " + (f.name || "this friend") + "?", "You will stop seeing each other's places and countries.", "Remove", function(){
+      api("POST", "rpc/remove_friend", { p_friend: id }).then(function(){
+        friends = friends.filter(function(x){ return x.id !== id; }); saveFriends(); renderFriends(); closeSheet(); toast("Friend removed");
+      }, function(){ toast("That didn't work. Check your connection and try again."); });
+    });
+  }
+  $("friendsBody").addEventListener("click", function(e){
+    var r = e.target.closest("[data-f]");
+    if (r) openFriend(r.getAttribute("data-f"));
+    else if (e.target.closest("#fOpenAdd")) openAddFriend();
+  });
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) refreshFriends(true); });
+
   renderStats(); renderList(); renderProfile();
-  refreshGroup(true);
+  refreshGroup(true); refreshFriends(true);
 
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     navigator.serviceWorker.register("sw.js").catch(function(){});

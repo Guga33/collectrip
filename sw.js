@@ -1,5 +1,5 @@
 // Offline support. Bump VERSION whenever the app or the places change.
-var VERSION = "collectrip-v9";
+var VERSION = "collectrip-v11";
 var FILES = ["./", "index.html", "data/prague.js", "data/prague-photos.js", "data/world.js", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", function (e) {
