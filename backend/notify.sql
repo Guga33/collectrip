@@ -81,3 +81,21 @@ $$;
 
 revoke all on function public.my_name(), public.group_check(uuid, text), public.join_group(text), public.leave_group(uuid) from public, anon;
 grant execute on function public.my_name(), public.group_check(uuid, text), public.join_group(text), public.leave_group(uuid) to authenticated;
+
+-- Added 2026-12-03: tell the rest of the group when someone collects a place.
+alter table public.notifications drop constraint if exists notifications_kind_check;
+alter table public.notifications add constraint notifications_kind_check check (kind in ('join','leave','check','got'));
+create or replace function public.group_collected(p_city text, p_place text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null or char_length(p_place) = 0 or char_length(p_place) > 80 then return; end if;
+  insert into notifications (user_id, kind, actor_name, city, place)
+    select distinct m2.user_id, 'got', my_name(), g.city, p_place
+    from members m1
+    join groups g on g.id = m1.group_id and g.city = left(p_city, 60)
+    join members m2 on m2.group_id = g.id
+    where m1.user_id = auth.uid() and m2.user_id <> auth.uid();
+end;
+$$;
+revoke all on function public.group_collected(text, text) from public, anon;
+grant execute on function public.group_collected(text, text) to authenticated;

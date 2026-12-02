@@ -523,6 +523,7 @@ header{padding-top:24px}
 .place.been .check svg{stroke:#fff}
 .collect.been{background:#8A8A96}
 .askbtns.one{grid-template-columns:1fr}
+.act.wide{grid-column:1/-1}
 .badge.flm,.pill.flm{background:#ECEAFF;color:#4A3FD0}
 .place.seen{background:#F1EFFF;box-shadow:0 0 0 2px #6457F0,var(--shadow)}
 .place.seen .check,.collect.seen{background:#6457F0}
@@ -553,6 +554,7 @@ header{padding-top:24px}
 .rrow small{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
 .rrow.cur{box-shadow:0 0 0 2px var(--ink)}
 .rrow.locked b{color:var(--muted)}
+.rrow.locked .rbadge{opacity:.5;filter:saturate(.75)}
 .rdone{color:var(--green-deep);font-weight:800;font-size:17px;padding-right:4px}
 .colsearch{margin-top:14px}
 .colsearch .search{background:var(--soft);box-shadow:none}
@@ -746,7 +748,7 @@ html[data-theme=dark]{background:#0F0F12;color-scheme:dark;
   <div id="tripBody"></div>
   <div class="group" id="acctH"><h2>Account</h2></div>
   <div id="accountBody"></div>
-  <footer><button id="reset"></button><div id="ver">Collectrip version 3.3</div></footer>
+  <footer><button id="reset"></button><div id="ver">Collectrip version 3.4</div></footer>
 </section>
 </div>
 
@@ -830,9 +832,9 @@ function main(CITY, PHOTOS, CATALOG){
     try { localStorage.setItem(COLKEY, JSON.stringify(col)); } catch(e){}
   }
   function totalK(){ return Object.keys(col).reduce(function(n, id){ return n + col[id].items.length; }, 0); }
-  var GRANKS = [["Newcomer",0,"#B9BDC9","#8B90A0"],["Wanderer",5,"#D9A679","#A9683F"],["Explorer",15,"#E9C9A4","#B98250"],["Pathfinder",30,"#DADDE6","#9AA0B0"],
-    ["Voyager",60,"#E9EBF2","#B5BAC8"],["Globetrotter",100,"#FFE08A","#E0A21C"],["Trailblazer",200,"#FFD25E","#F08A24"],["Legend",400,"#7EE8B5","#12B76A"],
-    ["Icon",700,"#A9A4FF","#6457F0"],["Grand Collector",1000,"#3A3A46","#0E0E12"]];
+  var GRANKS = [["Newcomer",0,"#B9BDC9","#8B90A0"],["Wanderer",5,"#D9A679","#A9683F"],["Explorer",15,"#F2B08C","#D96F4A"],["Pathfinder",30,"#FFD08A","#F0962E"],
+    ["Voyager",60,"#FFE27A","#E6AE12"],["Globetrotter",100,"#B8EE8A","#4CBF4A"],["Trailblazer",200,"#7EE8C5","#12B79A"],["Legend",400,"#8CC8FF","#2F7BF0"],
+    ["Icon",700,"#B9A4FF","#6E4FF0"],["Grand Collector",1000,"#3A3A46","#0E0E12"]];
   function rankOf(n){ var r = 0; GRANKS.forEach(function(g, i){ if (n >= g[1]) r = i; }); return r; }
   function hexPath(r){ var pts = []; for (var i = 0; i < 6; i++){ var a = (-90 + 60 * i) * Math.PI / 180; pts.push((60 + r * Math.cos(a)).toFixed(1) + " " + (60 + r * Math.sin(a)).toFixed(1)); } return "M" + pts.join(" L") + "Z"; }
   function starPath(cx, cy, R){ var pts = []; for (var i = 0; i < 10; i++){ var a = (-90 + i * 36) * Math.PI / 180, rr = i % 2 ? R * .45 : R; pts.push((cx + rr * Math.cos(a)).toFixed(1) + " " + (cy + rr * Math.sin(a)).toFixed(1)); } return "M" + pts.join(" L") + "Z"; }
@@ -864,7 +866,7 @@ function main(CITY, PHOTOS, CATALOG){
     var n = totalK(), r = rankOf(n);
     openPanel('<div class="sheet-body panel"><h3>Ranks</h3><p class="tip">Every collectible you collect, in any city, moves you up. You have ' + n + '.</p>' +
       GRANKS.map(function(g, i){
-        return '<div class="rrow' + (i === r ? " cur" : "") + (i > r ? " locked" : "") + '">' + badgeSvg(i, i > r) + '<div class="mi"><b>' + g[0] + '</b><small>' +
+        return '<div class="rrow' + (i === r ? " cur" : "") + (i > r ? " locked" : "") + '">' + badgeSvg(i) + '<div class="mi"><b>' + g[0] + '</b><small>' +
           (i === 0 ? 'Where everyone starts' : g[1] + ' collectibles') + '</small></div>' + (i === r ? '<em class="curtag">You</em>' : i < r ? '<span class="rdone">\u2713</span>' : '') + '</div>'; }).join("") + '</div>');
   }
   function colHtml(q){
@@ -902,6 +904,11 @@ function main(CITY, PHOTOS, CATALOG){
   function mapsUrl(p){
     var q = p.map ? p.map + " " + CITY.name : p.n.replace(/^Day trip: /, "") + ", " + (/^Day trip/.test(p.n) ? CITY.country : CITY.name);
     return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+  }
+  // A web search that lands on the place's story: its history, or the scene that was shot there.
+  function moreUrl(p){
+    var name = p.n.replace(/^Day trip: /, "");
+    return "https://www.google.com/search?q=" + encodeURIComponent(CATS[p.c].film ? p.film + " filming location " + name + " " + CITY.name : name + " " + CITY.name + " history");
   }
   function imagesUrl(p){ return "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(p.n.replace(/^Day trip: /, "") + " " + CITY.name); }
 
@@ -1021,7 +1028,8 @@ function main(CITY, PHOTOS, CATALOG){
         (isK(p) ? '<span class="pill kol">◆ Collectible</span>' : isF(p) ? '<span class="pill flm">🎬 ' + esc(p.film) + '</span>' : '') + (p.s ? '<span class="pill must">★ Must-do</span>' : '') + (p.season ? '<span class="pill season">' + p.season + '</span>' : '') + '</div>' +
       whoHere(p.id) + '<p class="tip">' + p.t + '</p>' +
       '<div class="acts"><a class="act" target="_blank" rel="noopener" href="' + mapsUrl(p) + '">📍 Open in Maps</a>' +
-        '<a class="act" target="_blank" rel="noopener" href="' + imagesUrl(p) + '">🖼️ More photos</a></div>' +
+        '<a class="act" target="_blank" rel="noopener" href="' + imagesUrl(p) + '">🖼️ More photos</a>' +
+        (isK(p) || isF(p) ? '<a class="act wide" target="_blank" rel="noopener" href="' + moreUrl(p) + '">🔎 Find out more</a>' : '') + '</div>' +
       '<button class="collect" id="collect"></button><div class="when" id="when"></div></div>';
     paintCollect();
     var track = $("track");
@@ -1145,6 +1153,8 @@ function main(CITY, PHOTOS, CATALOG){
       setTimeout(renderList, 450);
     } else { renderList(); }
     paintCollect();
+    // tell the rest of the group (they see it behind the bell in Profile)
+    if (nowDone && kind(BYID[id]) !== "been" && group && group.members.length > 1) api("POST", "rpc/group_collected", { p_city: CITY.id, p_place: id }).catch(function(){});
     if (nowDone && isF(BYID[id])) toast("\uD83C\uDFAC Film location collected \u00B7 " + count(FILMS) + " of " + FILMS.length);
     else if (nowDone && !isK(BYID[id])) toast("\u2713 Marked as been here");
     else if (nowDone) {
@@ -1802,6 +1812,7 @@ function main(CITY, PHOTOS, CATALOG){
     if (n.kind === "join") return ["\uD83D\uDC4B", who + ' joined your ' + city + ' group'];
     if (n.kind === "leave") return ["\uD83D\uDEAA", who + ' left your ' + city + ' group'];
     var pl = n.city === CITY.id && BYID[n.place] ? '<b>' + esc(BYID[n.place].n) + '</b>' : 'a place in ' + city;
+    if (n.kind === "got") return ["\uD83D\uDCCD", who + ' collected ' + pl + '. ' + (n.city === CITY.id && BYID[n.place] && !done[n.place] ? 'Go get it too.' : 'Nice.')];
     return ["\u2705", who + ' marked ' + pl + ' for the whole group'];
   }
   $("bell").addEventListener("click", function(){
