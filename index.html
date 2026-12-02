@@ -506,6 +506,7 @@ header{padding-top:24px}
 
 /* ---------- collectibles, ranks, collection ---------- */
 .badge.kol,.pill.kol{background:var(--green-soft);color:var(--green-deep)}
+.dia{display:inline-block;width:.55em;height:.55em;margin-right:.45em;background:currentColor;transform:rotate(45deg);border-radius:1px;vertical-align:.08em}
 .place.been{background:var(--soft);box-shadow:none}
 .place.been .check{background:#9A9AA6}
 .place.been .check svg{stroke:#fff}
@@ -639,6 +640,15 @@ header{padding-top:24px}
 .iart img{width:96px;height:auto}
 .iart .rbadge{width:64px;height:64px;margin:0 -7px}
 .iart .rbadge.mid{width:88px;height:88px;position:relative;z-index:1}
+.iart.wide{width:auto;height:190px;border-radius:0;background:none;box-shadow:none}
+.imock{display:flex;align-items:center;gap:12px;width:292px;padding:10px 12px 10px 10px;text-align:left;font-size:16px;background:var(--green-soft);border-radius:22px;box-shadow:0 0 0 2px var(--green),0 20px 50px -18px rgba(16,16,40,.3)}
+.imock .ph{width:76px;height:76px;font-size:36px;border-radius:15px}
+.imock .body{flex:1;min-width:0;display:block}
+.imock .badge{display:inline-block;font-size:11px}
+.imock b{display:block;margin-top:5px;font-size:17px;font-weight:700;letter-spacing:-.015em}
+.imock small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+.imock .check{width:40px;height:40px;background:var(--green)}
+.imock .check svg{stroke:#fff}
 .icard h3{margin:34px 0 0;font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.03em}
 .icard p{margin:12px 0 0;font-size:16.5px;line-height:1.5;color:rgba(14,14,18,.62);max-width:300px}
 .idots{display:flex;justify-content:center;gap:7px;margin:4px 0 18px}
@@ -793,7 +803,7 @@ html[data-theme=dark]{background:#0F0F12;color-scheme:dark;
   <div id="tripBody"></div>
   <div class="group" id="acctH"><h2>Account</h2></div>
   <div id="accountBody"></div>
-  <footer><button id="reset"></button><div id="ver">Collectrip version 3.6</div></footer>
+  <footer><button id="reset"></button><div id="ver">Collectrip version 3.7</div></footer>
 </section>
 </div>
 
@@ -881,7 +891,17 @@ function main(CITY, PHOTOS, CATALOG){
     ["Voyager",60,"#FFE27A","#E6AE12"],["Globetrotter",100,"#B8EE8A","#4CBF4A"],["Trailblazer",200,"#7EE8C5","#12B79A"],["Legend",400,"#8CC8FF","#2F7BF0"],
     ["Icon",700,"#B9A4FF","#6E4FF0"],["Grand Collector",1000,"#3A3A46","#0E0E12"]];
   function rankOf(n){ var r = 0; GRANKS.forEach(function(g, i){ if (n >= g[1]) r = i; }); return r; }
-  function hexPath(r){ var pts = []; for (var i = 0; i < 6; i++){ var a = (-90 + 60 * i) * Math.PI / 180; pts.push((60 + r * Math.cos(a)).toFixed(1) + " " + (60 + r * Math.sin(a)).toFixed(1)); } return "M" + pts.join(" L") + "Z"; }
+  // A hexagon of radius R whose corners are rounded off by r.
+  function hexPath(R, r){
+    var v = [], d = "";
+    for (var i = 0; i < 6; i++){ var a = (-90 + 60 * i) * Math.PI / 180; v.push([60 + R * Math.cos(a), 60 + R * Math.sin(a)]); }
+    for (i = 0; i < 6; i++){
+      var c = v[i], p = v[(i + 5) % 6], n = v[(i + 1) % 6], side = Math.hypot(n[0] - c[0], n[1] - c[1]), t = Math.min(r, side / 2) / side;
+      var p1 = [c[0] + (p[0] - c[0]) * t, c[1] + (p[1] - c[1]) * t], p2 = [c[0] + (n[0] - c[0]) * t, c[1] + (n[1] - c[1]) * t];
+      d += (i ? "L" : "M") + p1[0].toFixed(1) + " " + p1[1].toFixed(1) + " Q" + c[0].toFixed(1) + " " + c[1].toFixed(1) + " " + p2[0].toFixed(1) + " " + p2[1].toFixed(1) + " ";
+    }
+    return d + "Z";
+  }
   function starPath(cx, cy, R){ var pts = []; for (var i = 0; i < 10; i++){ var a = (-90 + i * 36) * Math.PI / 180, rr = i % 2 ? R * .45 : R; pts.push((cx + rr * Math.cos(a)).toFixed(1) + " " + (cy + rr * Math.sin(a)).toFixed(1)); } return "M" + pts.join(" L") + "Z"; }
   function badgeSvg(i, locked){
     var W = 'fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"', g = GRANKS[i], id = "rg" + i + (locked ? "l" : ""), c1 = locked ? "#C9CCD6" : g[2], c2 = locked ? "#A9ADBA" : g[3];
@@ -893,9 +913,9 @@ function main(CITY, PHOTOS, CATALOG){
       i === 7 ? crown : i === 8 ? '<g transform="translate(0,6)">' + crown + '</g>' + star(60, 30, 9) :
       '<path d="M60 32 L84 54 L60 90 L36 54 Z" ' + W + '/><path d="M36 54 H84 M49 54 L60 32 L71 54 L60 90 Z" fill="none" stroke="#0E0E12" stroke-opacity=".45" stroke-width="2.5" stroke-linejoin="round"/>';
     return '<svg class="rbadge" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></linearGradient></defs>' +
-      (i >= 5 && !locked ? '<path d="' + hexPath(57) + '" fill="none" stroke="' + c2 + '" stroke-opacity=".5" stroke-width="3" stroke-linejoin="round"/>' : '') +
-      '<path d="' + hexPath(44) + '" fill="url(#' + id + ')" stroke="url(#' + id + ')" stroke-width="12" stroke-linejoin="round"/>' +
-      '<path d="' + hexPath(41) + '" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2.2" stroke-linejoin="round"/>' + gl + '</svg>';
+      (i >= 5 && !locked ? '<path d="' + hexPath(58, 22) + '" fill="none" stroke="' + c2 + '" stroke-opacity=".5" stroke-width="3"/>' : '') +
+      '<path d="' + hexPath(51, 19) + '" fill="url(#' + id + ')"/>' +
+      '<path d="' + hexPath(45, 16) + '" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2.2"/>' + gl + '</svg>';
   }
   function renderRank(){
     var n = totalK(), r = rankOf(n), next = GRANKS[r + 1];
@@ -993,7 +1013,7 @@ function main(CITY, PHOTOS, CATALOG){
     return '<article class="place' + (isDone ? " " + kind(p) : "") + '" data-id="' + p.id + '">' +
       '<div class="ph">' + p.e + (ph.length ? '<img loading="lazy" alt="" src="' + ph[0].t + '" onerror="this.remove()">' : '') + '</div>' +
       '<div class="body">' +
-        '<div class="tags">' + (k ? '<span class="badge kol">◆ Collectible</span>' : isF(p) ? '<span class="badge flm">🎬 Film location</span>' : '') + (p.s ? '<span class="badge must">★ Must</span>' : '') + (p.season ? '<span class="badge">' + p.season + '</span>' : '') + '</div>' +
+        '<div class="tags">' + (k ? '<span class="badge kol"><i class="dia"></i>Collectible</span>' : isF(p) ? '<span class="badge flm">🎬 Film location</span>' : '') + (p.s ? '<span class="badge must">★ Must</span>' : '') + (p.season ? '<span class="badge">' + p.season + '</span>' : '') + '</div>' +
         '<div class="name">' + p.n + '</div>' +
         '<div class="meta">' + p.a + minis(p.id) + '</div>' +
         '<div class="blurb">' + p.t + '</div>' +
@@ -1070,7 +1090,7 @@ function main(CITY, PHOTOS, CATALOG){
     $("sheetScroll").innerHTML = gal +
       '<div class="sheet-body"><h3>' + p.n + '</h3>' +
       '<div class="sheet-meta"><span class="pill">' + c.icon + " " + c.name + '</span><span class="pill">📍 ' + p.a + '</span>' +
-        (isK(p) ? '<span class="pill kol">◆ Collectible</span>' : isF(p) ? '<span class="pill flm">🎬 ' + esc(p.film) + '</span>' : '') + (p.s ? '<span class="pill must">★ Must-do</span>' : '') + (p.season ? '<span class="pill season">' + p.season + '</span>' : '') + '</div>' +
+        (isK(p) ? '<span class="pill kol"><i class="dia"></i>Collectible</span>' : isF(p) ? '<span class="pill flm">🎬 ' + esc(p.film) + '</span>' : '') + (p.s ? '<span class="pill must">★ Must-do</span>' : '') + (p.season ? '<span class="pill season">' + p.season + '</span>' : '') + '</div>' +
       whoHere(p.id) + '<p class="tip">' + p.t + '</p>' +
       '<div class="acts"><a class="act" target="_blank" rel="noopener" href="' + mapsUrl(p) + '">📍 Open in Maps</a>' +
         '<a class="act" target="_blank" rel="noopener" href="' + imagesUrl(p) + '">🖼️ More photos</a>' +
@@ -2078,7 +2098,7 @@ function main(CITY, PHOTOS, CATALOG){
   /* intro cards, once per phone */
   var IKEY = "collectrip:intro:v1", INTRO = [
     ['<img alt="" src="' + document.querySelector("#splash img, #gate .glogo").src + '">', "Travel, but make it a collection", "Collectrip is the companion for people who love to travel and love to collect."],
-    ["\u25C6", "Find what's worth collecting", "In every city we show you the places with real history and impact. Those are your collectibles."],
+    ['<div class="imock"><span class="ph">\uD83C\uDFF0</span><span class="body"><span class="badge kol"><i class="dia"></i>Collectible</span><b>Prague Castle</b><small>Hradčany</small></span><span class="check">' + CHECK + '</span></div>', "Find what's worth collecting", "In every city we show you the places with real history and impact. Those are your collectibles."],
     ["\uD83D\uDCCD", "Be there to collect it", "You can only collect a place when you are standing right there. No shortcuts, so every one is earned."],
     [badgeSvg(4) + badgeSvg(9).replace('class="rbadge"', 'class="rbadge mid"') + badgeSvg(7), "Climb the ranks", "From Newcomer to Grand Collector. Every collectible moves you up."],
     ["\uD83C\uDF0D", "Fill the map, bring your friends", "Watch the world turn green as you go, and see what your friends have collected."]
@@ -2086,7 +2106,7 @@ function main(CITY, PHOTOS, CATALOG){
   function paintIntro(){
     $("gate").classList.add("intro");
     $("gateBox").innerHTML = '<button class="iskip" id="iSkip">Skip</button><div class="itrack" id="iTrack">' +
-      INTRO.map(function(c, i){ return '<div class="icard"><div class="iart"' + (i === 1 ? ' style="color:var(--green);font-size:96px"' : '') + '>' + c[0] + '</div><h3>' + c[1] + '</h3><p>' + c[2] + '</p></div>'; }).join("") +
+      INTRO.map(function(c, i){ return '<div class="icard"><div class="iart' + (i === 1 ? ' wide' : '') + '">' + c[0] + '</div><h3>' + c[1] + '</h3><p>' + c[2] + '</p></div>'; }).join("") +
       '</div><div class="idots" id="iDots">' + INTRO.map(function(c, i){ return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join("") + '</div>' +
       '<button class="gbtn inext" id="iNext">Next</button>';
     $("iTrack").addEventListener("scroll", function(){
