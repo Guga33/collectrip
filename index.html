@@ -1958,12 +1958,12 @@ function main(CITY, PHOTOS, CATALOG){
   syncCol();
   checkProviders();
   // A guide made before the newer format (no quick-fact tiles) is rewritten once in the background.
-  if (CITY.gen && session && session.anon === false && !(CITY.good && CITY.good.quick && CITY.good.quick.length) && !sessionStorage.getItem("collectrip:fix:" + CITY.id)) {
+  if (CITY.gen && session && session.anon === false && (!(CITY.good && CITY.good.quick && CITY.good.quick.length) || !CITY.places.some(function(p){ return p.g; })) && !sessionStorage.getItem("collectrip:fix:" + CITY.id)) {
     sessionStorage.setItem("collectrip:fix:" + CITY.id, "1");
     ensureSession().then(function(se){
       return fetch(SB + "/functions/v1/make-city", { method: "POST", headers: { apikey: SBKEY, Authorization: "Bearer " + se.at, "Content-Type": "application/json" }, body: JSON.stringify({ fix: CITY.id }) });
     }).then(function(r){ return r.json(); }).then(function(d){
-      if (d && d.id && d.data && d.data.city && d.data.city.good && d.data.city.good.quick && d.data.city.good.quick.length) { storeCity(d.id, d.data); toast(CITY.name + " guide updated. Reopen the app to see it."); }
+      if (d && d.id && d.data && d.data.city && d.data.city.places && d.data.city.places.some(function(p){ return p.g; })) { storeCity(d.id, d.data); toast(CITY.name + " guide updated. Reopen the app to see it."); }
     }).catch(function(){});
   }
   if (CITY.missing && !sessionStorage.getItem("collectrip:fetched")) {   // a city made on another phone: fetch its guide once, then start again

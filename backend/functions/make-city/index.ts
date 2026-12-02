@@ -27,11 +27,13 @@ const clean = (v: unknown, max: number) => String(v ?? "").replace(/[<>]/g, "").
 const RULES = `Rules for places:
 - Only real, well-known, long-established places that are open today. Never invent a place. If unsure a restaurant or bar still exists, leave it out.
 - "s": 1 for the must-dos (about a third), otherwise 0.
+- "k": 1 only if the place is a real collectible: it has history or lasting impact (a landmark, monument, museum, historic square, old church, famous viewpoint, a cafe, pub or restaurant that is itself historic or legendary). 0 for ordinary restaurants, bars, street food, shops and modern venues.
+- "size": how big the place is on the ground: "s" a single building or spot, "m" a large complex, park or square, "l" a whole district or very long site, "xl" a separate town or day trip.
 - "t": one or two short practical sentences in plain English, at most 160 characters: when to go, what to order, how to skip the queue.
 - "z": "out" if it is not walkable from the centre (needs transport), otherwise "".
 - "w": the exact title of the place's English Wikipedia article, only if you are confident it exists, otherwise "".
 No markdown. Return ONLY JSON.`;
-const PLACE = `{"c":"category id","s":1,"e":"one emoji","n":"Place name","a":"Neighbourhood or area","t":"Tip","z":"","w":""}`;
+const PLACE = `{"c":"category id","s":1,"e":"one emoji","n":"Place name","a":"Neighbourhood or area","t":"Tip","z":"","w":"","k":0,"size":"s"}`;
 // Part A: what to see and do. Also decides whether the place exists at all.
 const PROMPT_A = (q: string) => `You are writing a travel "collection" guide for the place: "${q}".
 Return JSON: {"valid":true,"name":"City name in English","country":"Country in English","cc":"ISO 3166-1 alpha-2 code","places":[${PLACE}]}
@@ -50,6 +52,33 @@ List 20 to 28 places for a big city, 8 to 15 for a small one. "c" must be one of
 "good.tips": 6 to 9 practical tips (money, transport, scams, customs, safety, food habits), one or two sentences each, each with a fitting emoji.
 Plain English.
 ${RULES}`;
+
+// Part C: film locations. Optional: a city with no famous films simply gets none.
+const PROMPT_C = (q: string) => `List locations in or near "${q}" where widely known feature films were actually shot.
+Return ONLY JSON: {"films":[{"film":"Title (Year)","places":[{"e":"one emoji","n":"Location name","a":"Neighbourhood or area","t":"What was filmed here","w":"Exact English Wikipedia article title of the location"}]}]}
+Rules: at most 5 films, the most famous first, with 2 to 5 locations each. Only films most people have heard of. Only real, visitable locations you are confident were used in the film; never guess. Every location needs "w", the Wikipedia article of the place itself (not of the film); leave a location out if it has none. "t": one or two plain sentences, at most 150 characters, saying which scene was shot there. If there are no well-known films, return {"films":[]}. No markdown.`;
+
+// Coordinates of Wikipedia articles: used to check that someone is really at a place before they can collect it.
+async function wikiCoords(titles: string[]) {
+  const out: Record<string, number[]> = {};
+  for (let i = 0; i < titles.length; i += 50) {
+    const batch = titles.slice(i, i + 50);
+    const u = "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=coordinates&colimit=max&titles=" + encodeURIComponent(batch.join("|"));
+    const r = await fetch(u, { headers: { "User-Agent": "Collectrip/1.0 (https://guga33.github.io/collectrip/)" } });
+    if (!r.ok) continue;
+    const d = await r.json();
+    const back: Record<string, string[]> = {};   // final page title -> the titles we asked for
+    const link = (to: string, from: string) => { (back[to] = back[to] ?? []).push(...(back[from] ?? [from])); };
+    batch.forEach((t) => (back[t] = [t]));
+    for (const k of ["normalized", "redirects"]) for (const m of d?.query?.[k] ?? []) link(m.to, m.from);
+    for (const pg of Object.values(d?.query?.pages ?? {}) as any[]) {
+      const c = pg?.coordinates?.[0];
+      if (c && back[pg.title]) for (const t of back[pg.title]) out[t] = [Math.round(c.lat * 1e5) / 1e5, Math.round(c.lon * 1e5) / 1e5];
+    }
+  }
+  return out;
+}
+const SIZE: Record<string, number> = { s: 300, m: 600, l: 1500, xl: 3000 };
 
 async function wikiPhotos(titles: string[], size: number) {
   const out: Record<string, { src: string; title: string }> = {};
@@ -138,6 +167,7 @@ const countIn = (places: unknown, set: string[]) => (Array.isArray(places) ? pla
 // A saved guide counts as complete when it has both things to see and places to eat.
 // It must also have the newer Good to know format (quick-fact tiles); older guides are written again.
 const complete = (d: any) => countIn(d?.city?.places, SEE) >= 5 && countIn(d?.city?.places, FOOD) >= 5 &&
+  (d.city.places as any[]).some((p) => Array.isArray(p?.g)) &&      // has coordinates, so the "be there to collect" rule works
   Array.isArray(d?.city?.good?.quick) && d.city.good.quick.length >= 4;
 
 // Find a Wikipedia article for a place the model gave no title for. Only accepted when the title really matches the name.
@@ -206,8 +236,9 @@ Deno.serve(async (req) => {
     if (!key) return json({ error: "nokey" }, 500);
     const t0 = Date.now();
     const { picks, info } = await pickModels(key);
-    const [A, B] = await Promise.all([ask(key, picks, PROMPT_A(q), t0, "sights", (x) => x.valid === false || countIn(x.places, SEE) >= 6),
-      ask(key, picks, PROMPT_B(q), t0, "food", (x) => countIn(x.places, FOOD) >= 6)]);
+    const [A, B, C] = await Promise.all([ask(key, picks, PROMPT_A(q), t0, "sights", (x) => x.valid === false || countIn(x.places, SEE) >= 6),
+      ask(key, picks, PROMPT_B(q), t0, "food", (x) => countIn(x.places, FOOD) >= 6),
+      ask(key, picks.slice(0, 2), PROMPT_C(q), t0, "films", (x) => Array.isArray(x.films))]);
     const g: any = A.g;
     if (!g) { console.error("make-city: no model worked", JSON.stringify(info.picks)); return json({ error: "busy", status: A.last?.status, detail: A.last?.detail }, 502); }
     if (!g?.valid) return json({ error: "notfound" }, 404);
@@ -227,11 +258,22 @@ Deno.serve(async (req) => {
       const c = cat(p?.c);
       if (!n || !pid || seen.has(pid) || !okCat.has(c)) continue;
       seen.add(pid);
-      const row: any = { id: pid, c, s: p.s ? 1 : 0, e: clean(p.e, 8) || "📍", n, a: clean(p.a, 50), t: clean(p.t, 220) };
+      const row: any = { id: pid, c, s: p.s ? 1 : 0, e: clean(p.e, 8) || "📍", n, a: clean(p.a, 50), t: clean(p.t, 220), _k: p.k ? 1 : 0, _size: String(p.size ?? "") };
       if (p.z === "out") row.z = "out";
       places.push(row);
       const w = clean(p.w, 120).replace(/\|/g, "");
       if (w) wiki[pid] = w;
+    }
+    // film locations, one nest per film
+    for (const f of (Array.isArray(C.g?.films) ? C.g.films : []).slice(0, 5)) {
+      const film = clean(f?.film, 60);
+      for (const p of (Array.isArray(f?.places) ? f.places : []).slice(0, 5)) {
+        const n = clean(p?.n, 70), w = clean(p?.w, 120).replace(/\|/g, ""), pid = "film-" + slug(film).slice(0, 18) + "-" + slug(n).slice(0, 24);
+        if (!film || !n || !w || seen.has(pid)) continue;
+        seen.add(pid);
+        places.push({ id: pid, c: "film", film, e: clean(p.e, 8) || "🎬", n, a: clean(p.a, 50), t: clean(p.t, 220), _size: "s" });
+        wiki[pid] = w;
+      }
     }
     if (places.length < 10) console.error("make-city: too few places", places.length);
     if (places.length < 10) return json({ error: "ai", detail: "too few places" }, 502);
@@ -239,7 +281,7 @@ Deno.serve(async (req) => {
     const arr = (a: unknown) => (Array.isArray(a) ? a : []);
     const items = (a: unknown, max: number) => arr(a).map((x: any) => (typeof x === "string" ? { e: "", t: clean(x, 320) } : { e: clean(x?.e, 8), t: clean(x?.t, 320) })).filter((x) => x.t).slice(0, max);
     const list = (a: unknown, max: number) => (Array.isArray(a) ? a : []).map((x) => clean(x, 320)).filter(Boolean).slice(0, max);
-    const city = {
+    const city: any = {
       id, name, country, cc, gen: true,
       good: !B.g?.good ? undefined : {
         quick: arr(B.g.good.quick).map((x: any) => ({ e: clean(x?.e, 8), k: clean(x?.k, 20), v: clean(x?.v, 40) })).filter((x: any) => x.k && x.v).slice(0, 6),
@@ -264,10 +306,21 @@ Deno.serve(async (req) => {
       for (const [pid, w] of Object.entries(wiki)) {
         if (small[w]) photos[pid] = [{ t: small[w].src, u: (large[w] ?? small[w]).src, p: "https://en.wikipedia.org/wiki/" + encodeURIComponent(small[w].title.replace(/ /g, "_")) }];
       }
-    } catch (_) { /* photos are optional */ }
+      // where each place is: needed for the "you have to be there" rule. A place only becomes collectible if we know where it is.
+      const coords = await wikiCoords(titles);
+      for (const p of places) {
+        const g = wiki[p.id] ? coords[wiki[p.id]] : undefined;
+        if (g) { p.g = g; p.r = /^day trip/i.test(p.n) ? 3000 : SIZE[p._size] ?? (p.c === "views" ? 600 : 300); if (p._k) p.k = 1; }
+      }
+    } catch (e) { console.error("make-city: photo or coordinate lookup failed", String(e)); }
+    for (const p of places) { delete p._k; delete p._size; }
+    city.places = places.filter((p) => p.c !== "film" || p.g);          // a film location without a known position is dropped
+    if (city.places.some((p: any) => p.c === "film")) city.categories = [...city.categories, { id: "film", name: "Film locations", icon: "🎬", film: true,
+      note: "Places from well-known films shot here, grouped by film. They are counted on their own, not in your main collection." }];
+    console.log("make-city:", id, "collectibles", city.places.filter((p: any) => p.k).length, "with position", city.places.filter((p: any) => p.g).length, "film", city.places.filter((p: any) => p.c === "film").length);
 
     const data = { city, photos };
-    const ins = await admin.from("cities").upsert({ id, name, country, cc, n: places.length, data, created_by: u.user.id });
+    const ins = await admin.from("cities").upsert({ id, name, country, cc, n: city.places.length, data, created_by: u.user.id });
     console.log("make-city: saved", id, places.length, "places,", Object.keys(photos).length, "photos");
     if (ins.error && ins.error.code !== "23505") console.error("make-city: save failed", ins.error.code, ins.error.message);
     if (ins.error && ins.error.code !== "23505") return json({ error: "save", detail: ins.error.message }, 500);
