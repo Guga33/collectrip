@@ -451,6 +451,9 @@ h1{font-size:32px;margin-top:4px}
 
 .panel .gcard{box-shadow:none;background:var(--soft);margin-top:16px;padding:16px}
 .panel .gcard .field{background:#fff;margin-top:12px}
+.eacct{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.4}
+.eacct b{color:var(--ink);font-weight:600}
+.eacct button{font-size:13.5px;font-weight:700;color:#C4291C;padding:8px 0 8px 12px;white-space:nowrap}
 .sug button{display:flex;align-items:center;gap:10px;width:100%;margin-top:6px;padding:10px 12px;border-radius:13px;background:#fff;text-align:left}
 .sug .fl{font-size:20px;width:26px;text-align:center;flex-shrink:0}
 .sug b{display:block;font-size:15px}
@@ -881,6 +884,7 @@ function main(CITY, PHOTOS, CATALOG){
     else if (t.closest("#eChange")) $("file").click();
     else if (t.closest("#eRemove")) ask("Remove your photo?", "Your profile will show your initial instead.", "Remove", function(){ profile.photo = ""; saveProfile(); renderProfile(); paintEdit(); });
     else if (t.closest("#eDone")) closeSheet();
+    else if (t.closest("#eSignOut")) { closeSheet(); signOut(); }
     else if (t.closest("#gShare")) shareGroup();
     else if (t.closest("#gmInvite")) openInvite();
     else if (t.closest("#gmLeave")) { closeSheet(); leaveGroup(); }
@@ -1109,7 +1113,7 @@ function main(CITY, PHOTOS, CATALOG){
     if (NOTRIP) { el.innerHTML = '<button class="gbtn soft" id="tripPick" style="margin-top:12px">Choose a city</button>'; return; }
     el.innerHTML = '<div class="member trip"><span class="tflag">' + flag(CITY.cc) + '</span><div class="mi"><b>' + CITY.name + ', ' + CITY.country + '</b>' +
       '<small>' + count(COLLECT) + ' of ' + COLLECT.length + ' collected</small></div><em class="curtag live">Active</em></div>' +
-      '<div class="tripbtns"><button class="gbtn soft" id="tripPick">Change city</button><button class="gbtn soft" id="tripEnd">End trip</button></div>';
+      '<div class="tripbtns"><button class="gbtn soft" id="tripPick">Change / add city</button><button class="gbtn soft" id="tripEnd">End trip</button></div>';
   }
   $("tripBody").addEventListener("click", function(e){
     if (e.target.closest("#tripPick")) openTrips();
@@ -1128,7 +1132,8 @@ function main(CITY, PHOTOS, CATALOG){
       '<label class="flabel" for="eName">Name</label>' +
       '<input class="field" id="eName" maxlength="20" placeholder="Your name" autocomplete="off" autocorrect="off" spellcheck="false" value="' + esc(profile.name) + '">' +
       '<div class="acts"><button class="act" id="eChange">Change photo</button><button class="act" id="eRemove">Remove photo</button></div>' +
-      '<button class="collect" id="eDone">Done</button></div>');
+      '<button class="collect" id="eDone">Done</button>' +
+      (session && session.anon === false && session.uid ? '<div class="eacct"><span>Signed in with Google<br><b>' + esc(session.email || "") + '</b></span><button id="eSignOut">Sign out</button></div>' : '') + '</div>');
     paintEdit();
   }
   function paintEdit(){ var im = $("eImg"); if (!im) return; im.src = avatarUrl(); $("eRemove").disabled = !profile.photo; }
@@ -1241,7 +1246,7 @@ function main(CITY, PHOTOS, CATALOG){
     if (session && session.anon === false && session.uid) {
       $("acctH").style.display = "none";
       $("pMail").textContent = session.email || "";
-      el.innerHTML = '<div class="acct"><span>Signed in with Google</span><button id="signOut">Sign out</button></div>';
+      el.innerHTML = "";   // signed in: the account line lives in Edit profile
     } else {
       $("acctH").style.display = ""; $("pMail").textContent = "";
       el.innerHTML = '<div class="gcard"><h3>Keep your collection safe</h3><p>Right now everything is saved only on this phone. Sign in and it comes back if you reinstall the app or change phones.</p>' +
@@ -1251,13 +1256,14 @@ function main(CITY, PHOTOS, CATALOG){
   $("accountBody").addEventListener("click", function(e){
     if (e.target.closest("#signGoogle")) {
       location.href = SB + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(location.origin + location.pathname);
-    } else if (e.target.closest("#signOut")) {
-      ask("Sign out?", "This phone is cleared. Everything stays in your account and comes back when you sign in again.", "Sign out", function(){
-        Object.keys(localStorage).forEach(function(k){ if (k.indexOf("collectrip:") === 0) localStorage.removeItem(k); });
-        location.reload();
-      });
     }
   });
+  function signOut(){
+    ask("Sign out?", "This phone is cleared. Everything stays in your account and comes back when you sign in again.", "Sign out", function(){
+      Object.keys(localStorage).forEach(function(k){ if (k.indexOf("collectrip:") === 0) localStorage.removeItem(k); });
+      location.reload();
+    });
+  }
   function esc(v){ return String(v == null ? "" : v).replace(/[&<>"']/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function saveGroup(){ try { if (group) localStorage.setItem(GKEY, JSON.stringify(group)); else localStorage.removeItem(GKEY); } catch(e){} }
   function setSession(d){
