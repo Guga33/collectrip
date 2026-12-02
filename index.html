@@ -11,6 +11,18 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#F4F4F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#F4F4F7" media="(prefers-color-scheme: dark)">
+<script>
+(function(){
+  var t = "light"; try { t = localStorage.getItem("collectrip:theme:v1") || "light"; } catch(e){}
+  window.applyTheme = function(mode){
+    var dark = mode === "dark" || (mode === "auto" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function(m){ m.setAttribute("content", dark ? "#0F0F12" : "#F4F4F7"); });
+  };
+  window.applyTheme(t);
+  if (window.matchMedia) { var mq = matchMedia("(prefers-color-scheme: dark)"), re = function(){ var m = "light"; try { m = localStorage.getItem("collectrip:theme:v1") || "light"; } catch(e){} window.applyTheme(m); }; if (mq.addEventListener) mq.addEventListener("change", re); }
+})();
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
@@ -477,6 +489,50 @@ h1{font-size:32px;margin-top:4px}
 /* keep the header clear of the iPhone's blurred strip under the status bar */
 header{padding-top:24px}
 
+/* ---------- dark theme ---------- */
+html[data-theme=dark]{background:#0F0F12;color-scheme:dark;
+  --bg:#0F0F12; --card:#1C1C21; --ink:#F4F4F7; --muted:#9A9AA6; --line:#2C2C33; --soft:#27272E;
+  --green-soft:#12301F; --green-deep:#3DD68C;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -8px rgba(0,0,0,.5)}
+[data-theme=dark] input{color:var(--ink)}
+[data-theme=dark] input::placeholder{color:#6E6E7A}
+/* buttons that are black in light mode become white in dark mode, so their text flips to dark */
+[data-theme=dark] .cat.on,[data-theme=dark] .tab.on,[data-theme=dark] .gbtn:not(.soft),[data-theme=dark] .collect:not(.done),[data-theme=dark] .toast,
+[data-theme=dark] .chain .go,[data-theme=dark] .pbtn:not(.done),[data-theme=dark] .joinrow button,[data-theme=dark] .curtag:not(.live),[data-theme=dark] .askbtns .go{color:#0E0E12}
+[data-theme=dark] .cat.on small{color:rgba(14,14,18,.55)}
+[data-theme=dark] .collect:not(.done) svg,[data-theme=dark] .fbtn.on svg{stroke:#0E0E12}
+[data-theme=dark] .hero,[data-theme=dark] .codecard,[data-theme=dark] .pcard{background:
+  radial-gradient(120% 140% at 100% 0%,rgba(255,150,105,.26) 0%,rgba(255,150,105,0) 55%),
+  radial-gradient(120% 140% at 0% 100%,rgba(120,130,255,.28) 0%,rgba(120,130,255,0) 60%),
+  linear-gradient(135deg,#231D1F,#1E1C2B)}
+[data-theme=dark] .rank,[data-theme=dark] .prank,[data-theme=dark] .pedit{background:rgba(255,255,255,.12)}
+[data-theme=dark] .bar{background:rgba(255,255,255,.14)}
+[data-theme=dark] .who,[data-theme=dark] .big span,[data-theme=dark] .hero-foot,[data-theme=dark] .codecard small,[data-theme=dark] .pmail,[data-theme=dark] .nophoto small{color:rgba(255,255,255,.6)}
+[data-theme=dark] .pname.empty{color:rgba(255,255,255,.4)}
+[data-theme=dark] .controls{background:rgba(15,15,18,.82)}
+[data-theme=dark] .ph,[data-theme=dark] .nophoto{background:linear-gradient(135deg,#34292B,#2A2941)}
+[data-theme=dark] .badge,[data-theme=dark] .pill{color:#C4C4CE}
+[data-theme=dark] .badge.must,[data-theme=dark] .pill.must,[data-theme=dark] .star.on{background:#3A300F;color:#F2C94C}
+[data-theme=dark] .pill.season{background:#1B2A4A;color:#9DBBFF}
+[data-theme=dark] .blurb,[data-theme=dark] .gcard p,[data-theme=dark] .qx{color:#A6A6B2}
+[data-theme=dark] .tip{color:#D6D6DE}
+[data-theme=dark] .check svg{stroke:#5E5E6A}
+[data-theme=dark] .place.done .check svg,[data-theme=dark] .crow.done .check svg{stroke:#fff}
+[data-theme=dark] .close,[data-theme=dark] .zoom button{background:rgba(48,48,56,.94)}
+[data-theme=dark] .tabbar nav{background:rgba(30,30,35,.9);box-shadow:0 10px 34px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.07)}
+[data-theme=dark] .askbtns .danger{background:#3A1A17;color:#FF8A7E}
+[data-theme=dark] .gleave,[data-theme=dark] .menu button.danger,[data-theme=dark] .eacct button{color:#FF8A7E}
+[data-theme=dark] #map path{fill:#2B2B32;stroke:#5A5A66}
+[data-theme=dark] #map path.been{fill:var(--green);stroke:#0A9454}
+[data-theme=dark] .me,[data-theme=dark] .pavatar,[data-theme=dark] .minis img,[data-theme=dark] .ndot{border-color:#2C2C33}
+[data-theme=dark] .panel .tflag,[data-theme=dark] .panel .gcard .field,[data-theme=dark] .sug button{background:#34343C}
+[data-theme=dark] .chev{color:#55555F}
+[data-theme=dark] .brand i,[data-theme=dark] .dot{background:#4A4A55}
+[data-theme=dark] .brand.on i,[data-theme=dark] .dot.on{background:var(--green)}
+[data-theme=dark] #ver{color:#5E5E6A}
+[data-theme=dark] .place.done,[data-theme=dark] .crow.done{background:var(--green-soft)}
+.eapp .seg{margin-top:0}
+
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -886,6 +942,7 @@ function main(CITY, PHOTOS, CATALOG){
     else if (t.closest("#eChange")) $("file").click();
     else if (t.closest("#eRemove")) ask("Remove your photo?", "Your profile will show your initial instead.", "Remove", function(){ profile.photo = ""; saveProfile(); renderProfile(); paintEdit(); });
     else if (t.closest("#eDone")) closeSheet();
+    else if (t.closest("[data-theme-set]")) { var th = t.closest("[data-theme-set]").getAttribute("data-theme-set"); try { localStorage.setItem("collectrip:theme:v1", th); } catch(x){} window.applyTheme(th); paintEdit(); }
     else if (t.closest("#eSignOut")) { closeSheet(); signOut(); }
     else if (t.closest("#gShare")) shareGroup();
     else if (t.closest("#gmInvite")) openInvite();
@@ -1138,11 +1195,14 @@ function main(CITY, PHOTOS, CATALOG){
       '<label class="flabel" for="eName">Name</label>' +
       '<input class="field" id="eName" maxlength="20" placeholder="Your name" autocomplete="off" autocorrect="off" spellcheck="false" value="' + esc(profile.name) + '">' +
       '<div class="acts"><button class="act" id="eChange">Change photo</button><button class="act" id="eRemove">Remove photo</button></div>' +
+      '<label class="flabel">Appearance</label><div class="eapp"><div class="seg" id="themeSeg"><button data-theme-set="light">Light</button><button data-theme-set="dark">Dark</button><button data-theme-set="auto">Auto</button></div></div>' +
       '<button class="collect" id="eDone">Done</button>' +
       (session && session.anon === false && session.uid ? '<div class="eacct"><span>Signed in with Google<br><b>' + esc(session.email || "") + '</b></span><button id="eSignOut">Sign out</button></div>' : '') + '</div>');
     paintEdit();
   }
-  function paintEdit(){ var im = $("eImg"); if (!im) return; im.src = avatarUrl(); $("eRemove").disabled = !profile.photo; }
+  function paintEdit(){ var im = $("eImg"); if (!im) return;
+    var th = "light"; try { th = localStorage.getItem("collectrip:theme:v1") || "light"; } catch(e){}
+    [].forEach.call(document.querySelectorAll("#themeSeg button"), function(b){ b.classList.toggle("on", b.getAttribute("data-theme-set") === th); }); im.src = avatarUrl(); $("eRemove").disabled = !profile.photo; }
   $("pEdit").addEventListener("click", openEdit);
   $("file").addEventListener("change", function(){
     var f = this.files && this.files[0]; this.value = ""; if (!f) return;
@@ -1266,7 +1326,7 @@ function main(CITY, PHOTOS, CATALOG){
   });
   function signOut(){
     ask("Sign out?", "This phone is cleared. Everything stays in your account and comes back when you sign in again.", "Sign out", function(){
-      Object.keys(localStorage).forEach(function(k){ if (k.indexOf("collectrip:") === 0) localStorage.removeItem(k); });
+      Object.keys(localStorage).forEach(function(k){ if (k.indexOf("collectrip:") === 0 && k !== "collectrip:theme:v1") localStorage.removeItem(k); });
       location.reload();
     });
   }
