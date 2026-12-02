@@ -137,8 +137,11 @@ Deno.serve(async (req) => {
       const k = Deno.env.get("GEMINI_API_KEY");
       if (!k) return json({ error: "nokey" }, 500);
       const { picks, info } = await pickModels(k);
-      const t = await gen(k, picks[0], 'Return the JSON {"ok":true}', 2000);
-      return json({ ...info, test: { model: picks[0], status: t.status, text: t.text.slice(0, 80), detail: t.detail } });
+      const test = await Promise.all(picks.map(async (m) => {
+        const t = await gen(k, m, 'Return the JSON {"ok":true}', 2000, 20000);
+        return { model: m, status: t.status, text: t.text.slice(0, 40), detail: t.detail.slice(0, 60) };
+      }));
+      return json({ picks, test });
     }
     if (u.user.is_anonymous) return json({ error: "guest" }, 403);
 
