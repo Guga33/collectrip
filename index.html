@@ -433,6 +433,16 @@ h1{font-size:32px;margin-top:4px}
 .panel .stats div{border-radius:16px;border-left:0}
 .acct{margin-top:22px;font-size:13px}
 
+.hbtn{position:relative}
+.ndot{position:absolute;top:8px;right:9px;width:9px;height:9px;border-radius:50%;background:#E5484D;border:2px solid #fff;display:none}
+.hbtn.new .ndot{display:block}
+.nrow{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:16px;padding:12px 14px;margin-top:8px;font-size:14.5px;line-height:1.4}
+.nrow:first-of-type{margin-top:16px}
+.nrow .ic{font-size:18px;line-height:1.3}
+.nrow small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.nrow.unread{background:var(--green-soft)}
+.askbtns .go{background:var(--ink);color:#fff}
+
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -512,7 +522,7 @@ h1{font-size:32px;margin-top:4px}
 </section>
 
 <section class="view" id="v-profile">
-  <header><div><div class="brand"><i></i>Collectrip</div><h1>Profile</h1></div></header>
+  <header><div><div class="brand"><i></i>Collectrip</div><h1>Profile</h1></div><button class="hbtn" id="bell" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 0112 0v5.500l1.500 2h-15zM10 21h4"/></svg><i class="ndot"></i></button></header>
   <div class="pcard">
     <div class="pavatar"><img id="pImg" alt=""></div>
     <div class="pinfo"><div class="pname" id="pNameText"></div><div class="pmail" id="pMail"></div><div class="prank" id="pRank"></div></div>
@@ -727,18 +737,31 @@ function main(CITY, PHOTOS, CATALOG){
   }
 
   /* ----- confirm dialog ----- */
-  var askCb = null;
+  var askCb = null, askNoCb = null;
   function ask(title, text, yes, cb){
     $("askT").textContent = title; $("askP").textContent = text; $("askYes").textContent = yes;
-    askCb = cb; $("ask").classList.add("show");
+    $("askNo").textContent = "Keep it"; $("askYes").className = "danger";
+    askCb = cb; askNoCb = null; $("ask").classList.add("show");
   }
-  function closeAsk(run){ $("ask").classList.remove("show"); var cb = askCb; askCb = null; if (run && cb) cb(); }
-  $("askNo").addEventListener("click", function(){ closeAsk(false); });
+  function choose(title, text, no, yes, noCb, yesCb){
+    ask(title, text, yes, yesCb);
+    $("askNo").textContent = no; $("askYes").className = "go"; askNoCb = noCb;
+  }
+  function closeAsk(run){ $("ask").classList.remove("show"); var cb = askCb; askCb = askNoCb = null; if (run && cb) cb(); }
+  $("askNo").addEventListener("click", function(){ var cb = askNoCb; closeAsk(false); if (cb) cb(); });
   $("askYes").addEventListener("click", function(){ closeAsk(true); });
   $("ask").addEventListener("click", function(e){ if (e.target === $("ask")) closeAsk(false); });
 
   function toggle(id){
     if (done[id]) ask("Remove this check mark?", BYID[id].n + " will go back to your to-go list.", "Remove", function(){ setDone(id, false); });
+    else if (group && session && group.leader === session.uid && group.members.length > 1 && !CATS[BYID[id].c].finder)
+      choose("Collect for everyone?", "Mark " + BYID[id].n + " for the whole group, or only for you.", "Just me", "Whole group",
+        function(){ setDone(id, true); },
+        function(){
+          setDone(id, true);
+          api("POST", "rpc/group_check", { p_group: group.id, p_place: id }).then(function(){ toast("\u2713 Marked for the whole group"); refreshGroup(true); },
+            function(){ toast("Couldn't mark it for the group. Check your connection."); });
+        });
     else setDone(id, true);
   }
   function setDone(id, nowDone){
@@ -1150,7 +1173,7 @@ function main(CITY, PHOTOS, CATALOG){
 
   function loadGroup(){
     if (NOTRIP) { group = null; return Promise.resolve(null); }
-    return api("GET", "groups?select=id,code,city&city=eq." + CITY.id + "&order=created_at.desc&limit=1").then(function(gs){
+    return api("GET", "groups?select=id,code,city,created_by&city=eq." + CITY.id + "&order=created_at.desc&limit=1").then(function(gs){
       if (!gs.length) { group = null; saveGroup(); return null; }
       var g = gs[0];
       return api("GET", "members?select=user_id,joined_at&group_id=eq." + g.id + "&order=joined_at.asc").then(function(ms){
@@ -1162,7 +1185,7 @@ function main(CITY, PHOTOS, CATALOG){
           var pb = {}, cb = {};
           res[0].forEach(function(x){ pb[x.id] = x; });
           res[1].forEach(function(x){ (cb[x.user_id] = cb[x.user_id] || []).push(x.place); });
-          group = { id: g.id, code: g.code, members: ids.map(function(id){
+          group = { id: g.id, code: g.code, leader: g.created_by, members: ids.map(function(id){
             var x = pb[id] || {};
             return { id: id, name: x.name || "", photo: /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(x.photo || "") ? x.photo : "", places: cb[id] || [] };
           }) };
@@ -1219,7 +1242,7 @@ function main(CITY, PHOTOS, CATALOG){
         var mine = m.id === me;
         var n = mine ? count(COLLECT) : m.places.filter(function(x){ return valid[x]; }).length;
         var name = mine ? (profile.name || "You") : (m.name || "Friend");
-        return '<div class="member"><img alt="" src="' + (mine ? avatarUrl() : mAvatar(m)) + '"><div class="mi"><b>' + esc(name) + (mine ? '<em>you</em>' : '') + '</b>' +
+        return '<div class="member"><img alt="" src="' + (mine ? avatarUrl() : mAvatar(m)) + '"><div class="mi"><b>' + esc(name) + (mine ? '<em>you</em>' : '') + (m.id === group.leader ? '<em>leader</em>' : '') + '</b>' +
           '<div class="mbar"><i style="width:' + (total ? n / total * 100 : 0) + '%"></i></div></div>' +
           '<div class="mnum">' + n + '<small> / ' + total + '</small></div></div>';
       }).join("") +
@@ -1249,9 +1272,64 @@ function main(CITY, PHOTOS, CATALOG){
     });
   }
   $("gMenu").addEventListener("click", function(){ if (group) openGroupMenu(); });
+  /* ----- notifications: group news, and check marks the leader made for everyone ----- */
+  var NKEY = "collectrip:notes:v1", notes = [];
+  try { notes = JSON.parse(localStorage.getItem(NKEY)) || []; } catch(e){}
+  function cityName(id){ var c = CATALOG.filter(function(x){ return x.id === id; })[0]; return c ? c.name : "your"; }
+  function paintBell(){ $("bell").classList.toggle("new", notes.some(function(n){ return !n.read; })); }
+  function loadInbox(){
+    if (!session || !session.uid) return Promise.resolve();
+    return api("GET", "notifications?select=id,kind,actor_name,city,place,at,read,applied&order=at.desc&limit=30").then(function(rows){
+      notes = rows; try { localStorage.setItem(NKEY, JSON.stringify(notes)); } catch(e){}
+      paintBell();
+      var todo = rows.filter(function(n){ return n.kind === "check" && !n.applied && n.city && n.place; });
+      if (!todo.length) return;
+      var here = 0, who = "";
+      todo.forEach(function(n){
+        if (n.city === CITY.id) { if (BYID[n.place] && !done[n.place]) { done[n.place] = Date.parse(n.at) || Date.now(); here++; who = n.actor_name; } return; }
+        var key = "collectrip:" + n.city + ":v1", cur = {};
+        try { cur = JSON.parse(localStorage.getItem(key)) || {}; } catch(e){}
+        if (!cur[n.place]) { cur[n.place] = Date.parse(n.at) || Date.now(); try { localStorage.setItem(key, JSON.stringify(cur)); } catch(e){} }
+      });
+      if (here) {
+        try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e){}
+        if (CITY.cc && !been[CITY.cc]) { been[CITY.cc] = Date.now(); saveWorld(); }
+        renderStats(); renderList(); renderProfile();
+        toast((who || "Your group leader") + " marked " + here + (here > 1 ? " places" : " place") + " for the group");
+      }
+      return api("PATCH", "notifications?id=" + inList(todo.map(function(n){ return n.id; })), { applied: true }, "return=minimal");
+    });
+  }
+  function ago(ts){
+    var m = Math.max(0, Math.round((Date.now() - Date.parse(ts)) / 60000));
+    if (m < 1) return "Just now"; if (m < 60) return m + " min ago";
+    var h = Math.round(m / 60); if (h < 24) return h + " h ago";
+    var d = Math.round(h / 24); return d < 7 ? d + (d > 1 ? " days ago" : " day ago") : fmtDate(Date.parse(ts));
+  }
+  function noteText(n){
+    var who = '<b>' + esc(n.actor_name || "Someone") + '</b>', city = esc(cityName(n.city));
+    if (n.kind === "join") return ["\uD83D\uDC4B", who + ' joined your ' + city + ' group'];
+    if (n.kind === "leave") return ["\uD83D\uDEAA", who + ' left your ' + city + ' group'];
+    var pl = n.city === CITY.id && BYID[n.place] ? '<b>' + esc(BYID[n.place].n) + '</b>' : 'a place in ' + city;
+    return ["\u2705", who + ' marked ' + pl + ' for the whole group'];
+  }
+  $("bell").addEventListener("click", function(){
+    openPanel('<div class="sheet-body panel"><h3>Notifications</h3>' +
+      (notes.length ? notes.map(function(n){ var t = noteText(n);
+        return '<div class="nrow' + (n.read ? "" : " unread") + '"><span class="ic">' + t[0] + '</span><div>' + t[1] + '<small>' + ago(n.at) + '</small></div></div>'; }).join("")
+        : '<p class="tip">Nothing yet. Group news shows up here: someone joining, or your group leader marking a place for everyone.</p>') + '</div>');
+    var unread = notes.filter(function(n){ return !n.read; });
+    if (unread.length) {
+      unread.forEach(function(n){ n.read = true; }); paintBell();
+      try { localStorage.setItem(NKEY, JSON.stringify(notes)); } catch(e){}
+      api("PATCH", "notifications?id=" + inList(unread.map(function(n){ return n.id; })), { read: true }, "return=minimal").catch(function(){});
+    }
+  });
+  paintBell();
+
   function groupChanged(){ renderGroup(); paintWho(); renderList(); }
   function refreshGroup(quiet){
-    return runSync().then(loadGroup).then(groupChanged, function(){ if (!quiet) toast("Can't reach the server. Check your connection."); });
+    return loadInbox().catch(function(){}).then(runSync).then(loadGroup).then(groupChanged, function(){ if (!quiet) toast("Can't reach the server. Check your connection."); });
   }
   function groupAction(work){
     if (gbusy) return;
