@@ -173,8 +173,10 @@ footer button{color:var(--muted);text-decoration:underline;font-size:12.5px}
 input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 .me{width:58px;height:58px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 6px 16px -6px rgba(16,16,40,.3);flex-shrink:0}
 .me img{width:100%;height:100%;object-fit:cover;display:block}
-.list.swap{animation:swap .22s ease-out}
-@keyframes swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.list.swap{animation:swap .2s ease}
+@keyframes swap{from{opacity:0}to{opacity:1}}
+.clist.swap{animation:swap .2s ease}
+#ver{margin-top:10px;font-size:11.5px;color:#B4B4BF}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;justify-content:center;padding:8px 18px calc(env(safe-area-inset-bottom) + 10px);pointer-events:none}
 .tabbar nav{pointer-events:auto;display:flex;gap:4px;padding:6px;border-radius:99px;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);box-shadow:0 10px 34px rgba(16,16,40,.18),0 0 0 1px rgba(16,16,40,.05)}
 .tab{display:flex;align-items:center;gap:8px;height:48px;padding:0 18px;border-radius:99px;font-size:14.5px;font-weight:600;color:var(--muted);transition:background .2s,color .2s}
@@ -564,7 +566,7 @@ header{padding-top:24px}
   <div id="tripBody"></div>
   <div class="group" id="acctH"><h2>Account</h2></div>
   <div id="accountBody"></div>
-  <footer><button id="reset"></button></footer>
+  <footer><button id="reset"></button><div id="ver">Collectrip version 22</div></footer>
 </section>
 </div>
 
@@ -859,9 +861,10 @@ function main(CITY, PHOTOS, CATALOG){
   });
   $("seg").addEventListener("click", function(e){
     var b = e.target.closest("[data-f]"); if (!b) return;
-    ui.filter = b.dataset.f; renderList();
+    if (b.dataset.f === ui.filter) return;
+    ui.filter = b.dataset.f; renderList(); swapList();
   });
-  $("star").addEventListener("click", function(){ ui.must = !ui.must; renderList(); });
+  $("star").addEventListener("click", function(){ ui.must = !ui.must; renderList(); swapList(); });
   $("list").addEventListener("click", function(e){
     if (e.target.closest("#pickTrip")) { openTrips(); return; }
     if (e.target.closest("#retryTrip")) { location.reload(); return; }
@@ -969,7 +972,7 @@ function main(CITY, PHOTOS, CATALOG){
   $("q").addEventListener("input", function(){ wui.q = this.value; $("qx").hidden = !this.value; renderWorld(); });
   $("q").addEventListener("keydown", function(e){ if (e.key === "Enter") this.blur(); });
   $("qx").addEventListener("click", function(){ $("q").value = ""; wui.q = ""; this.hidden = true; renderWorld(); $("q").focus(); });
-  $("wseg").addEventListener("click", function(e){ var b = e.target.closest("[data-w]"); if (b) { wui.f = b.dataset.w; renderWorld(); } });
+  $("wseg").addEventListener("click", function(e){ var b = e.target.closest("[data-w]"); if (b && b.dataset.w !== wui.f) { wui.f = b.dataset.w; renderWorld(); var l = $("clist"); l.classList.remove("swap"); void l.offsetWidth; l.classList.add("swap"); } });
 
   /* ----- profile ----- */
   var PKEY = "collectrip:profile:v1", profile = { name: "", photo: "" };

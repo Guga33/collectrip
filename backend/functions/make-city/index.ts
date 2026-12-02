@@ -62,6 +62,44 @@ async function wikiPhotos(titles: string[], size: number) {
   return out;
 }
 
+const GEM = "https://generativelanguage.googleapis.com/v1beta/";
+// Ask Google which models this key can use and prefer the newest Flash, so a renamed model never breaks the app.
+async function pickModels(key: string) {
+  const info: any = {};
+  let names: string[] = [];
+  const r = await fetch(GEM + "models?pageSize=200", { headers: { "x-goog-api-key": key } });
+  info.listStatus = r.status;
+  if (r.ok) {
+    const d = await r.json();
+    names = (d.models ?? []).filter((m: any) => (m.supportedGenerationMethods ?? []).includes("generateContent"))
+      .map((m: any) => String(m.name).replace(/^models\//, ""));
+  } else info.listDetail = (await r.text()).slice(0, 300);
+  const rank = (n: string) => {
+    const m = n.match(/^gemini-(\d+(?:\.\d+)?)-flash(-lite)?$/);
+    return m ? parseFloat(m[1]) - (m[2] ? 100 : 0) : -1000;
+  };
+  const good = names.filter((n) => rank(n) > -1000).sort((a, b) => rank(b) - rank(a));
+  const env = Deno.env.get("GEMINI_MODEL");
+  const picks = [...new Set([...(env ? [env] : []), ...good, "gemini-flash-latest"])].slice(0, 4);
+  info.models = names.filter((n) => /flash|pro/.test(n)).slice(0, 40);
+  info.picks = picks;
+  return { picks, info };
+}
+async function gen(key: string, model: string, prompt: string, maxTokens: number) {
+  const r = await fetch(GEM + "models/" + model + ":generateContent", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+    body: JSON.stringify({
+      contents: [{ role: "user", parts: [{ text: prompt }] }],
+      generationConfig: { responseMimeType: "application/json", temperature: 0.4, maxOutputTokens: maxTokens },
+    }),
+  });
+  if (!r.ok) return { ok: false, status: r.status, text: "", detail: (await r.text()).slice(0, 300) };
+  const d = await r.json();
+  const text = (d?.candidates?.[0]?.content?.parts ?? []).filter((p: any) => !p.thought).map((p: any) => p.text ?? "").join("");
+  return { ok: true, status: 200, text, detail: String(d?.candidates?.[0]?.finishReason ?? "") };
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   try {
@@ -69,9 +107,16 @@ Deno.serve(async (req) => {
     const jwt = (req.headers.get("Authorization") ?? "").replace(/^Bearer /, "");
     const { data: u } = await admin.auth.getUser(jwt);
     if (!u?.user) return json({ error: "signin" }, 401);
+    const body = await req.json().catch(() => ({}));
+    if (body.diag) {   // health check: no guide is written, nothing secret is returned
+      const k = Deno.env.get("GEMINI_API_KEY");
+      if (!k) return json({ error: "nokey" }, 500);
+      const { picks, info } = await pickModels(k);
+      const t = await gen(k, picks[0], 'Return the JSON {"ok":true}', 2000);
+      return json({ ...info, test: { model: picks[0], status: t.status, text: t.text.slice(0, 80), detail: t.detail } });
+    }
     if (u.user.is_anonymous) return json({ error: "guest" }, 403);
 
-    const body = await req.json().catch(() => ({}));
     const q = clean(body.query, 60).replace(/["\\`]/g, "");
     if (q.length < 2) return json({ error: "empty" }, 400);
 
@@ -81,20 +126,16 @@ Deno.serve(async (req) => {
 
     const key = Deno.env.get("GEMINI_API_KEY");
     if (!key) return json({ error: "nokey" }, 500);
-    const model = Deno.env.get("GEMINI_MODEL") || "gemini-3.8-flash";
-    const gr = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-      body: JSON.stringify({
-        contents: [{ role: "user", parts: [{ text: PROMPT(q) }] }],
-        generationConfig: { responseMimeType: "application/json", temperature: 0.4, maxOutputTokens: 20000 },
-      }),
-    });
-    if (!gr.ok) return json({ error: "ai", status: gr.status, detail: (await gr.text()).slice(0, 400) }, 502);
-    const gd = await gr.json();
-    const text = (gd?.candidates?.[0]?.content?.parts ?? []).map((p: any) => p.text ?? "").join("");
+    const { picks, info } = await pickModels(key);
+    let text = "", last: any = null;
+    for (const model of picks) {
+      last = await gen(key, model, PROMPT(q), 40000);
+      if (last.ok && last.text) { text = last.text; break; }
+      console.error("make-city: model failed", model, last.status, last.detail);
+    }
+    if (!text) { console.error("make-city: no model worked", JSON.stringify(info)); return json({ error: "ai", status: last?.status, detail: last?.detail }, 502); }
     let g: any;
-    try { g = JSON.parse(text.replace(/^```(json)?/i, "").replace(/```\s*$/, "")); } catch { return json({ error: "ai", detail: "bad json" }, 502); }
+    try { g = JSON.parse(text.replace(/^```(json)?/i, "").replace(/```\s*$/, "")); } catch { console.error("make-city: bad json", last?.detail, text.length, text.slice(-120)); return json({ error: "ai", detail: "bad json" }, 502); }
     if (!g?.valid) return json({ error: "notfound" }, 404);
 
     const name = clean(g.name, 40), country = clean(g.country, 40), cc = clean(g.cc, 2).toUpperCase();
@@ -115,6 +156,7 @@ Deno.serve(async (req) => {
       const w = clean(p.w, 120).replace(/\|/g, "");
       if (w) wiki[pid] = w;
     }
+    if (places.length < 10) console.error("make-city: too few places", places.length);
     if (places.length < 10) return json({ error: "ai", detail: "too few places" }, 502);
     const used = new Set(places.map((p) => p.c));
     const list = (a: unknown, max: number) => (Array.isArray(a) ? a : []).map((x) => clean(x, 320)).filter(Boolean).slice(0, max);
