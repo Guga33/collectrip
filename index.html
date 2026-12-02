@@ -476,7 +476,7 @@ h1{font-size:32px;margin-top:4px}
    so the layer is laid over the page itself (absolute, as tall as the page) instead of being pinned (fixed).
    An earlier version used a giant shadow on the sheet; that made the background flicker on close. */
 .ask{background:transparent}
-.scrim{position:absolute;inset:auto;top:0;left:0;width:100%;height:100%;background:rgba(10,10,20,.42)}
+.scrim{position:absolute;inset:auto;top:0;left:0;width:100%;height:0;background:rgba(10,10,20,.42)}
 .scrim.dim{opacity:1;visibility:visible;transition:opacity .2s,visibility 0s}
 /* smooth tab switching */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;animation-timing-function:ease}
@@ -656,7 +656,7 @@ html[data-theme=dark]{background:#0F0F12;color-scheme:dark;
   <div id="tripBody"></div>
   <div class="group" id="acctH"><h2>Account</h2></div>
   <div id="accountBody"></div>
-  <footer><button id="reset"></button><div id="ver">Collectrip version 2.8</div></footer>
+  <footer><button id="reset"></button><div id="ver">Collectrip version 2.9</div></footer>
 </section>
 </div>
 
@@ -857,10 +857,12 @@ function main(CITY, PHOTOS, CATALOG){
     $("when").textContent = d ? "Collected " + fmtDate(d) + ". Tap again to undo." : "";
   }
   // The dimming layer is part of the page (not pinned to the screen), sized to the whole page when something opens.
-  function sizeScrim(){ $("scrim").style.height = Math.max(document.documentElement.scrollHeight, window.innerHeight) + "px"; }
+  // It must shrink back to nothing when closed, or it would keep short pages scrollable to its old height.
+  function sizeScrim(){ var sc = $("scrim"); sc.style.height = "0px"; sc.style.height = Math.max(document.documentElement.scrollHeight, window.innerHeight) + "px"; }
+  function restScrim(){ setTimeout(function(){ var sc = $("scrim"); if (!sc.classList.contains("show") && !sc.classList.contains("dim")) sc.style.height = "0px"; }, 260); }
   function closeSheet(){
     ui.sheet = null;
-    $("sheet").classList.remove("show"); $("scrim").classList.remove("show");
+    $("sheet").classList.remove("show"); $("scrim").classList.remove("show"); restScrim();
     $("sheet").setAttribute("aria-hidden", "true");
     document.body.classList.remove("locked");
   }
@@ -905,7 +907,7 @@ function main(CITY, PHOTOS, CATALOG){
     ask(title, text, yes, yesCb);
     $("askNo").textContent = no; $("askYes").className = "go"; askNoCb = noCb;
   }
-  function closeAsk(run){ $("ask").classList.remove("show"); $("scrim").classList.remove("dim"); var cb = askCb; askCb = askNoCb = null; if (run && cb) cb(); }
+  function closeAsk(run){ $("ask").classList.remove("show"); $("scrim").classList.remove("dim"); restScrim(); var cb = askCb; askCb = askNoCb = null; if (run && cb) cb(); }
   $("askNo").addEventListener("click", function(){ var cb = askNoCb; closeAsk(false); if (cb) cb(); });
   $("askYes").addEventListener("click", function(){ closeAsk(true); });
   $("ask").addEventListener("click", function(e){ if (e.target === $("ask")) closeAsk(false); });
