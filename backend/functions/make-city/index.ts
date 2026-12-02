@@ -41,10 +41,14 @@ List 22 to 30 places for a big city, 10 to 18 for a small one. "c" must be one o
 ${RULES}`;
 // Part B: food and drink, plus the Good to know page.
 const PROMPT_B = (q: string) => `You are writing the food and drink part of a travel guide for the place: "${q}".
-Return JSON: {"places":[${PLACE}],"good":{"facts":["..."],"tips":["..."],"basics":["..."]}}
+Return JSON: {"places":[${PLACE}],"good":{"quick":[{"e":"one emoji","k":"Label","v":"Short value"}],"facts":[{"e":"one emoji","t":"Fact"}],"say":[{"k":"English meaning","v":"Local phrase","p":"how to pronounce it"}],"tips":[{"e":"one emoji","t":"Tip"}]}}
 List 20 to 28 places for a big city, 8 to 15 for a small one. "c" must be one of: eat, street, sweet, drink.
 "eat" = restaurants, "street" = street food and cheap local bites, "sweet" = cafes, bakeries, desserts, "drink" = bars and pubs.
-"good": 6 to 8 surprising, true fun facts about the place; 7 to 10 practical tips (money, transport, scams, customs, tipping, safety); 3 to 4 basics (hello / thank you in the local language, emergency number, plug type). Plain English, one or two sentences each.
+"good.quick": exactly these 6 labels in this order, each value at most 30 characters: Money (currency and code), Language, Tap water (safe or not), Tipping (the usual amount), Plugs (type and voltage), Emergency (the number).
+"good.facts": 6 to 8 surprising, true fun facts about the place, one or two sentences each, each with a fitting emoji.
+"good.say": 4 useful phrases in the main local language (hello, thank you, cheers, and one more that fits the place), with a simple English pronunciation like "DOH-bree den". If the local language is English, give 4 local slang words or sayings instead.
+"good.tips": 6 to 9 practical tips (money, transport, scams, customs, safety, food habits), one or two sentences each, each with a fitting emoji.
+Plain English.
 ${RULES}`;
 
 async function wikiPhotos(titles: string[], size: number) {
@@ -222,10 +226,18 @@ Deno.serve(async (req) => {
     if (places.length < 10) console.error("make-city: too few places", places.length);
     if (places.length < 10) return json({ error: "ai", detail: "too few places" }, 502);
     const used = new Set(places.map((p) => p.c));
+    const arr = (a: unknown) => (Array.isArray(a) ? a : []);
+    const items = (a: unknown, max: number) => arr(a).map((x: any) => (typeof x === "string" ? { e: "", t: clean(x, 320) } : { e: clean(x?.e, 8), t: clean(x?.t, 320) })).filter((x) => x.t).slice(0, max);
     const list = (a: unknown, max: number) => (Array.isArray(a) ? a : []).map((x) => clean(x, 320)).filter(Boolean).slice(0, max);
     const city = {
       id, name, country, cc, gen: true,
-      good: !B.g?.good ? undefined : { facts: list(B.g?.good?.facts, 8), tips: list(B.g?.good?.tips, 10), basics: list(B.g?.good?.basics, 5) },
+      good: !B.g?.good ? undefined : {
+        quick: arr(B.g.good.quick).map((x: any) => ({ e: clean(x?.e, 8), k: clean(x?.k, 20), v: clean(x?.v, 40) })).filter((x: any) => x.k && x.v).slice(0, 6),
+        facts: items(B.g.good.facts, 8),
+        say: arr(B.g.good.say).map((x: any) => ({ k: clean(x?.k, 30), v: clean(x?.v, 50), p: clean(x?.p, 60) })).filter((x: any) => x.k && x.v).slice(0, 4),
+        tips: items(B.g.good.tips, 10),
+        basics: list(B.g.good.basics, 5),
+      },
       categories: CATS.filter((c) => used.has(c.id)),
       places,
     };
