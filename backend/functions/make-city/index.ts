@@ -110,7 +110,12 @@ async function gen(key: string, model: string, prompt: string, maxTokens: number
   return { ok: true, status: 200, text, detail: String(d?.candidates?.[0]?.finishReason ?? "") };
 }
 
-const parse = (t: string) => { try { return JSON.parse(t.replace(/^```(json)?/i, "").replace(/```\s*$/, "")); } catch { return null; } };
+// Models sometimes wrap the JSON in a code fence, an array, or add a stray word: take the outermost {...}.
+const parse = (t: string) => {
+  const i = t.indexOf("{"), j = t.lastIndexOf("}");
+  if (i < 0 || j <= i) return null;
+  try { const v = JSON.parse(t.slice(i, j + 1)); return v && typeof v === "object" ? v : null; } catch { return null; }
+};
 // Try the models in order until one answers with usable JSON, inside a time budget (the server stops us at about 150 s).
 async function ask(key: string, picks: string[], prompt: string, t0: number, tag: string) {
   let last: any = null;
@@ -120,7 +125,7 @@ async function ask(key: string, picks: string[], prompt: string, t0: number, tag
     last = await gen(key, model, prompt, 30000, Math.min(55000, left));
     const g = last.ok ? parse(last.text) : null;
     if (g) return { g, last };
-    console.error("make-city:", tag, "failed on", model, last.status, last.ok ? "bad json " + last.detail : last.detail);
+    console.error("make-city:", tag, "failed on", model, last.status, last.ok ? "bad json " + last.detail + " len " + last.text.length + " start " + last.text.slice(0, 80) + " end " + last.text.slice(-80) : last.detail);
   }
   return { g: null, last };
 }
@@ -202,9 +207,11 @@ Deno.serve(async (req) => {
 
     const data = { city, photos };
     const ins = await admin.from("cities").insert({ id, name, country, cc, n: places.length, data, created_by: u.user.id });
+    if (ins.error && ins.error.code !== "23505") console.error("make-city: save failed", ins.error.code, ins.error.message);
     if (ins.error && ins.error.code !== "23505") return json({ error: "save", detail: ins.error.message }, 500);
     return json({ id, data });
   } catch (e) {
+    console.error("make-city: crashed", String(e));
     return json({ error: "server", detail: String(e).slice(0, 300) }, 500);
   }
 });
