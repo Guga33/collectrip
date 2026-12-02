@@ -656,7 +656,7 @@ html[data-theme=dark]{background:#0F0F12;color-scheme:dark;
   <div id="tripBody"></div>
   <div class="group" id="acctH"><h2>Account</h2></div>
   <div id="accountBody"></div>
-  <footer><button id="reset"></button><div id="ver">Collectrip version 2.9</div></footer>
+  <footer><button id="reset"></button><div id="ver">Collectrip version 3.0</div></footer>
 </section>
 </div>
 
@@ -1733,6 +1733,15 @@ function main(CITY, PHOTOS, CATALOG){
 
   renderStats(); renderList(); renderProfile();
   checkProviders();
+  // A guide made before the newer format (no quick-fact tiles) is rewritten once in the background.
+  if (CITY.gen && session && session.anon === false && !(CITY.good && CITY.good.quick && CITY.good.quick.length) && !sessionStorage.getItem("collectrip:fix:" + CITY.id)) {
+    sessionStorage.setItem("collectrip:fix:" + CITY.id, "1");
+    ensureSession().then(function(se){
+      return fetch(SB + "/functions/v1/make-city", { method: "POST", headers: { apikey: SBKEY, Authorization: "Bearer " + se.at, "Content-Type": "application/json" }, body: JSON.stringify({ fix: CITY.id }) });
+    }).then(function(r){ return r.json(); }).then(function(d){
+      if (d && d.id && d.data && d.data.city && d.data.city.good && d.data.city.good.quick && d.data.city.good.quick.length) { storeCity(d.id, d.data); toast(CITY.name + " guide updated. Reopen the app to see it."); }
+    }).catch(function(){});
+  }
   if (CITY.missing && !sessionStorage.getItem("collectrip:fetched")) {   // a city made on another phone: fetch its guide once, then start again
     sessionStorage.setItem("collectrip:fetched", "1");
     fetchCity(CITY.missing).then(function(){ location.reload(); }, function(){});

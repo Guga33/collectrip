@@ -136,7 +136,9 @@ const cat = (v: unknown) => CMAP[String(v ?? "").toLowerCase().trim()] ?? "";
 const SEE = ["sights", "museums", "views", "do"], FOOD = ["eat", "street", "sweet", "drink"];
 const countIn = (places: unknown, set: string[]) => (Array.isArray(places) ? places : []).filter((p: any) => set.includes(cat(p?.c) || p?.c)).length;
 // A saved guide counts as complete when it has both things to see and places to eat.
-const complete = (d: any) => countIn(d?.city?.places, SEE) >= 5 && countIn(d?.city?.places, FOOD) >= 5;
+// It must also have the newer Good to know format (quick-fact tiles); older guides are written again.
+const complete = (d: any) => countIn(d?.city?.places, SEE) >= 5 && countIn(d?.city?.places, FOOD) >= 5 &&
+  Array.isArray(d?.city?.good?.quick) && d.city.good.quick.length >= 4;
 
 // Find a Wikipedia article for a place the model gave no title for. Only accepted when the title really matches the name.
 const words = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 4);
@@ -185,12 +187,20 @@ Deno.serve(async (req) => {
     }
     if (u.user.is_anonymous) return json({ error: "guest" }, 403);
 
-    const q = clean(body.query, 60).replace(/["\\`]/g, "");
+    // "fix": bring an existing older guide up to date, keeping its id so everyone's phones keep pointing at it.
+    let forced: any = null;
+    if (body.fix) {
+      const r = await admin.from("cities").select("id,name,country,cc,data").eq("id", clean(body.fix, 60)).maybeSingle();
+      if (!r.data) return json({ error: "notfound" }, 404);
+      if (complete(r.data.data)) return json({ id: r.data.id, data: r.data.data });
+      forced = r.data;
+    }
+    const q = (forced ? forced.name + ", " + forced.country : clean(body.query, 60)).replace(/["\\`]/g, "");
     if (q.length < 2) return json({ error: "empty" }, 400);
 
     const since = new Date(Date.now() - 864e5).toISOString();
     const { count } = await admin.from("cities").select("id", { count: "exact", head: true }).eq("created_by", u.user.id).gte("created_at", since);
-    if ((count ?? 0) >= 3) return json({ error: "limit" }, 429);
+    if (!forced && (count ?? 0) >= 3) return json({ error: "limit" }, 429);
 
     const key = Deno.env.get("GEMINI_API_KEY");
     if (!key) return json({ error: "nokey" }, 500);
@@ -203,9 +213,9 @@ Deno.serve(async (req) => {
     if (!g?.valid) return json({ error: "notfound" }, 404);
     if (!B.g) { console.error("make-city: food half failed"); return json({ error: "busy", status: B.last?.status, detail: B.last?.detail }, 502); }
 
-    const name = clean(g.name, 40), country = clean(g.country, 40), cc = clean(g.cc, 2).toUpperCase();
+    const name = forced ? forced.name : clean(g.name, 40), country = forced ? forced.country : clean(g.country, 40), cc = forced ? forced.cc : clean(g.cc, 2).toUpperCase();
     if (!name || !country || !/^[A-Z]{2}$/.test(cc)) return json({ error: "ai", detail: "bad city" }, 502);
-    const id = slug(name) + "-" + cc.toLowerCase();
+    const id = forced ? forced.id : slug(name) + "-" + cc.toLowerCase();
 
     const existing = await admin.from("cities").select("id,data").eq("id", id).maybeSingle();
     if (existing.data && complete(existing.data.data)) return json({ id, data: existing.data.data });   // an incomplete older guide is written again
