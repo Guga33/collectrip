@@ -573,7 +573,7 @@ header{padding-top:24px}
   <div id="tripBody"></div>
   <div class="group" id="acctH"><h2>Account</h2></div>
   <div id="accountBody"></div>
-  <footer><button id="reset"></button><div id="ver">Collectrip version 2.4</div></footer>
+  <footer><button id="reset"></button><div id="ver">Collectrip version 2.5</div></footer>
 </section>
 </div>
 
@@ -683,6 +683,7 @@ function main(CITY, PHOTOS, CATALOG){
       '<span class="go">Map ↗</span></a>';
   }
 
+  var lastListHtml = "";
   function renderList(){
     if (NOTRIP) {
       $("list").innerHTML = CITY.failed
@@ -715,7 +716,8 @@ function main(CITY, PHOTOS, CATALOG){
         ? '<div class="empty"><b>🧳</b>Nothing collected here yet.<br>Go explore, then tap the circle.</div>'
         : '<div class="empty"><b>🎉</b>Nothing left to collect here.</div>';
     }
-    $("list").innerHTML = html;
+    // nothing changed: leave the photos alone instead of reloading them (that was the flicker on opening the app)
+    if (html !== lastListHtml || !$("list").firstChild) { lastListHtml = html; $("list").innerHTML = html; }
     $("list").classList.toggle("tight", onlyFinder);
     $("filters").style.display = onlyFinder ? "none" : "";
     [].forEach.call(document.querySelectorAll("#seg button"), function(b){ b.classList.toggle("on", b.dataset.f === ui.filter); });
