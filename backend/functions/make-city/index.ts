@@ -238,7 +238,8 @@ const countIn = (places: unknown, set: string[]) => (Array.isArray(places) ? pla
 // It must also have the newer Good to know format (quick-fact tiles); older guides are written again.
 const complete = (d: any) => countIn(d?.city?.places, SEE) >= 5 && countIn(d?.city?.places, FOOD) >= 5 &&
   (d.city.places as any[]).some((p) => Array.isArray(p?.g)) &&      // has coordinates, so the "be there to collect" rule works
-  Array.isArray(d?.city?.good?.quick) && d.city.good.quick.length >= 4;
+  Array.isArray(d?.city?.good?.quick) && d.city.good.quick.length >= 4 &&
+  (d.city.v >= 3 || (d.city.places as any[]).filter((p) => p?.k).length >= 3);
 
 // Find a Wikipedia article for a place the model gave no title for. Only accepted when the title really matches the name.
 const words = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 4);
@@ -362,7 +363,7 @@ Deno.serve(async (req) => {
     const items = (a: unknown, max: number) => arr(a).map((x: any) => (typeof x === "string" ? { e: "", t: clean(x, 320) } : { e: clean(x?.e, 8), t: clean(x?.t, 320) })).filter((x) => x.t).slice(0, max);
     const list = (a: unknown, max: number) => (Array.isArray(a) ? a : []).map((x) => clean(x, 320)).filter(Boolean).slice(0, max);
     const city: any = {
-      id, name, country, cc, gen: true, v: 2,
+      id, name, country, cc, gen: true, v: 3,
       good: !B.g?.good ? undefined : {
         quick: arr(B.g.good.quick).map((x: any) => ({ e: clean(x?.e, 8), k: clean(x?.k, 20), v: clean(x?.v, 40) })).filter((x: any) => x.k && x.v).slice(0, 6),
         facts: items(B.g.good.facts, 8),
@@ -374,6 +375,7 @@ Deno.serve(async (req) => {
       places,
     };
 
+    let ctr: number[] | null = null;
     const photos: Record<string, unknown[]> = {};
     try {
       const missing = places.filter((p) => !wiki[p.id]);
@@ -392,10 +394,18 @@ Deno.serve(async (req) => {
         const g = wiki[p.id] ? coords[wiki[p.id]] : undefined;
         if (g) { p.g = g; p.r = /^day trip/i.test(p.n) ? 3000 : SIZE[p._size] ?? (p.c === "views" ? 600 : 300); if (p._k) p.k = 1; }
       }
+      // collectibles Wikipedia could not place: look them up on OpenStreetMap by name, one a second
+      ctr = centre(places) ?? await geocode(name + ", " + country);
+      for (const p of places) {
+        if (p.g || !p._k || Date.now() - t0 > 128000) continue;
+        const g = await geocode(p.n + ", " + name + ", " + country);
+        if (g && (!ctr || km(ctr, g) < (p.z === "out" ? 150 : 60))) { p.g = g; p.r = /^day trip/i.test(p.n) ? 3000 : SIZE[p._size] ?? (p.c === "views" ? 600 : 300); p.k = 1; }
+        await new Promise((ok) => setTimeout(ok, 1050));
+      }
     } catch (e) { console.error("make-city: photo or coordinate lookup failed", String(e)); }
     for (const p of places) { delete p._k; delete p._size; }
     const fwiki: Record<string, string> = {}, films = filmRows(C.g?.films, seen, fwiki);
-    Object.assign(photos, await locateFilms(films, fwiki, name, country, centre(places), t0));
+    Object.assign(photos, await locateFilms(films, fwiki, name, country, ctr ?? centre(places), t0));
     console.log("make-city: film locations found", films.filter((p) => p.g).length, "of", films.length);
     city.places = [...places, ...films.filter((p) => p.g)];             // a film location without a known position is dropped
     if (city.places.some((p: any) => p.c === "film")) city.categories = [...city.categories, FILMCAT];

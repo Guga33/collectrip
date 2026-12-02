@@ -17,13 +17,18 @@
   window.applyTheme = function(mode){
     var dark = mode === "dark" || (mode === "auto" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
     document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
-    [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function(m){ m.setAttribute("content", dark ? "#0F0F12" : "#F4F4F7"); });
+    [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function(m){ m.setAttribute("content", /\bwel\b/.test(document.documentElement.className) ? (dark ? "#2A1E1E" : "#FFEBDD") : dark ? "#0F0F12" : "#F4F4F7"); });
   };
+  document.documentElement.className += " wel";
   window.applyTheme(t);
+  window.endWelcome = function(){
+    document.documentElement.className = document.documentElement.className.replace(/\s*\bwel\b/g, "");
+    var m = "light"; try { m = localStorage.getItem("collectrip:theme:v1") || "light"; } catch(e){} window.applyTheme(m);
+  };
   if (window.matchMedia) { var mq = matchMedia("(prefers-color-scheme: dark)"), re = function(){ var m = "light"; try { m = localStorage.getItem("collectrip:theme:v1") || "light"; } catch(e){} window.applyTheme(m); }; if (mq.addEventListener) mq.addEventListener("change", re); }
 })();
 </script>
-<script>setTimeout(function(){ var sp = document.getElementById("splash"); if (sp) sp.className = "gone"; }, 6000);</script>
+<script>setTimeout(function(){ var sp = document.getElementById("splash"); if (sp) sp.className = "gone"; if (!/\bshow\b/.test((document.getElementById("gate") || {}).className || "")) window.endWelcome(); }, 6000);</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png?v=2">
 <!-- Launch screens (iPhone shows one while the app starts). Made by the splash script; one per screen size, light and dark. -->
@@ -54,6 +59,8 @@ html,body{touch-action:manipulation}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .tip,.sheet-body h3{-webkit-user-select:text;user-select:text}
 html{-webkit-text-size-adjust:100%;background:#F4F4F7}
+html.wel,html.wel body{background:#FFEBDD}
+html[data-theme=dark].wel,html[data-theme=dark].wel body{background:#2A1E1E}
 body{
   margin:0;background:var(--bg);color:var(--ink);
   font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;
@@ -597,11 +604,11 @@ header{padding-top:24px}
 
 /* ---------- launch screen drawn by the app itself, in the look chosen in Edit profile ---------- */
 #splash,#gate{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:radial-gradient(120% 140% at 100% 0%,#FFD9C2 0%,rgba(255,217,194,0) 55%),radial-gradient(120% 140% at 0% 100%,#D6DCFF 0%,rgba(214,220,255,0) 60%),linear-gradient(135deg,#FFF1E6,#F3EEFF)}
+  background:linear-gradient(#FFEBDD,rgba(255,235,221,0) 130px),radial-gradient(120% 140% at 100% 0%,#FFD9C2 0%,rgba(255,217,194,0) 55%),radial-gradient(120% 140% at 0% 100%,#D6DCFF 0%,rgba(214,220,255,0) 60%),linear-gradient(135deg,#FFF1E6,#F3EEFF)}
 #splash{z-index:100;transition:opacity .3s}
 #splash img{width:25vw;max-width:130px;height:auto;display:block}
 #splash.gone{opacity:0;pointer-events:none}
-[data-theme=dark] #splash,[data-theme=dark] #gate{background:radial-gradient(120% 140% at 100% 0%,rgba(255,150,105,.26) 0%,rgba(255,150,105,0) 55%),radial-gradient(120% 140% at 0% 100%,rgba(120,130,255,.28) 0%,rgba(120,130,255,0) 60%),linear-gradient(135deg,#1B1719,#171629)}
+[data-theme=dark] #splash,[data-theme=dark] #gate{background:linear-gradient(#2A1E1E,rgba(42,30,30,0) 130px),radial-gradient(120% 140% at 100% 0%,rgba(255,150,105,.26) 0%,rgba(255,150,105,0) 55%),radial-gradient(120% 140% at 0% 100%,rgba(120,130,255,.28) 0%,rgba(120,130,255,0) 60%),linear-gradient(135deg,#1B1719,#171629)}
 [data-theme=dark] #splash img,[data-theme=dark] #gate .glogo{filter:brightness(0) invert(1)}
 
 /* ---------- welcome: the first screen, until you have an account ---------- */
@@ -858,7 +865,7 @@ html[data-theme=dark]{background:#0F0F12;color-scheme:dark;
   <div id="tripBody"></div>
   <div class="group" id="acctH"><h2>Account</h2></div>
   <div id="accountBody"></div>
-  <footer><button id="reset"></button><div id="ver">Collectrip version 3.7</div></footer>
+  <footer><button id="reset"></button><div id="ver">Collectrip version 3.8</div></footer>
 </section>
 </div>
 
@@ -2090,7 +2097,7 @@ function main(CITY, PHOTOS, CATALOG){
   renderStats(); renderList(); renderProfile();
   syncCol();
   checkProviders();
-  setTimeout(function(){ var sp = $("splash"); if (sp) { sp.classList.add("gone"); setTimeout(function(){ if (sp.parentNode) sp.parentNode.removeChild(sp); }, 400); } }, 350);
+  setTimeout(function(){ if (!GATED) window.endWelcome(); var sp = $("splash"); if (sp) { sp.classList.add("gone"); setTimeout(function(){ if (sp.parentNode) sp.parentNode.removeChild(sp); }, 400); } }, 350);
 
   /* ----- welcome screen: register, log in, or continue with Google ----- */
   var gmode = "home", gbusyAuth = false;
@@ -2206,12 +2213,13 @@ function main(CITY, PHOTOS, CATALOG){
     $("gate").classList.add("show"); document.body.classList.add("locked");
   }
   // A guide made before the newer format (no quick-fact tiles) is rewritten once in the background.
-  if (CITY.gen && session && session.anon === false && (!(CITY.good && CITY.good.quick && CITY.good.quick.length) || !CITY.places.some(function(p){ return p.g; }) || !(CITY.v >= 2)) && !sessionStorage.getItem("collectrip:fix:" + CITY.id)) {
+  if (CITY.gen && session && session.anon === false && (!(CITY.good && CITY.good.quick && CITY.good.quick.length) || !CITY.places.some(function(p){ return p.g; }) || !(CITY.v >= 2) || (!(CITY.v >= 3) && CITY.places.filter(function(p){ return p.k; }).length < 3)) && !sessionStorage.getItem("collectrip:fix:" + CITY.id)) {
     sessionStorage.setItem("collectrip:fix:" + CITY.id, "1");
     ensureSession().then(function(se){
       return fetch(SB + "/functions/v1/make-city", { method: "POST", headers: { apikey: SBKEY, Authorization: "Bearer " + se.at, "Content-Type": "application/json" }, body: JSON.stringify({ fix: CITY.id }) });
     }).then(function(r){ return r.json(); }).then(function(d){
-      if (d && d.id && d.data && d.data.city && d.data.city.places && d.data.city.places.some(function(p){ return p.g; })) { storeCity(d.id, d.data); if (d.changed !== false) toast(CITY.name + " guide updated. Reopen the app to see it."); }
+      if (d && d.id && d.data && d.data.city && d.data.city.places && d.data.city.places.some(function(p){ return p.g; })) { var was = JSON.stringify(CITY.places.map(function(p){ return [p.id, p.k, p.g]; })), now = JSON.stringify(d.data.city.places.map(function(p){ return [p.id, p.k, p.g]; }));
+        storeCity(d.id, d.data); if (was !== now || d.changed === true) location.reload(); }
     }).catch(function(){});
   }
   if (CITY.missing && !sessionStorage.getItem("collectrip:fetched")) {   // a city made on another phone: fetch its guide once, then start again
