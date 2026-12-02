@@ -759,6 +759,35 @@ function main(CITY, PHOTOS, CATALOG){
     document.body.classList.remove("locked");
   }
 
+  /* ----- swipe a sheet down to close it ----- */
+  (function(){
+    var sh = $("sheet"), sc = $("sheetScroll"), y0 = 0, x0 = 0, t0 = 0, dy = 0, mode = "";   // mode: "" undecided, "drag", "no"
+    sh.addEventListener("touchstart", function(e){
+      if (e.touches.length !== 1) { mode = "no"; return; }
+      y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; t0 = Date.now(); dy = 0;
+      mode = sc.scrollTop > 0 ? "no" : "";          // only when the sheet is scrolled to its top
+    }, { passive: true });
+    sh.addEventListener("touchmove", function(e){
+      if (mode === "no") return;
+      var y = e.touches[0].clientY - y0, x = e.touches[0].clientX - x0;
+      if (!mode) {
+        if (Math.abs(x) < 8 && Math.abs(y) < 8) return;
+        if (Math.abs(x) > Math.abs(y) || y < 0) { mode = "no"; return; }   // sideways = photo gallery, up = scrolling
+        mode = "drag"; sh.style.transition = "none";
+      }
+      dy = Math.max(0, y); e.preventDefault();
+      sh.style.transform = "translateY(" + dy + "px)";
+    }, { passive: false });
+    function end(){
+      if (mode !== "drag") { mode = ""; return; }
+      mode = ""; sh.style.transition = "";
+      var fast = dy > 40 && dy / Math.max(1, Date.now() - t0) > 0.5;
+      sh.style.transform = "";
+      if (dy > 120 || fast) closeSheet();
+    }
+    sh.addEventListener("touchend", end); sh.addEventListener("touchcancel", end);
+  })();
+
   /* ----- confirm dialog ----- */
   var askCb = null, askNoCb = null;
   function ask(title, text, yes, cb){
