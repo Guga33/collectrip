@@ -332,7 +332,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 .pavatar img{width:100%;height:100%;object-fit:cover;display:block}
 .pinfo{flex:1;min-width:0}
 .pname{font-size:24px;font-weight:800;letter-spacing:-.03em;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pname.empty{color:rgba(14,14,18,.4)}
+.pname.noname{color:rgba(14,14,18,.4)}
 .prank{display:inline-block;margin-top:7px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.75)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 .stats div{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:16px 8px;text-align:center}
@@ -737,7 +737,7 @@ html[data-theme=dark]{background:#0F0F12;color-scheme:dark;
 [data-theme=dark] .rank,[data-theme=dark] .prank,[data-theme=dark] .pedit{background:rgba(255,255,255,.12)}
 [data-theme=dark] .bar{background:rgba(255,255,255,.14)}
 [data-theme=dark] .who,[data-theme=dark] .big span,[data-theme=dark] .hero-foot,[data-theme=dark] .codecard small,[data-theme=dark] .pmail,[data-theme=dark] .nophoto small{color:rgba(255,255,255,.6)}
-[data-theme=dark] .pname.empty{color:rgba(255,255,255,.4)}
+[data-theme=dark] .pname.noname{color:rgba(255,255,255,.4)}
 [data-theme=dark] .controls{background:rgba(15,15,18,.82)}
 [data-theme=dark] .ph,[data-theme=dark] .nophoto{background:linear-gradient(135deg,#34292B,#2A2941)}
 [data-theme=dark] .badge,[data-theme=dark] .pill{color:#C4C4CE}
@@ -865,7 +865,7 @@ html[data-theme=dark]{background:#0F0F12;color-scheme:dark;
   <div id="tripBody"></div>
   <div class="group" id="acctH"><h2>Account</h2></div>
   <div id="accountBody"></div>
-  <footer><button id="reset"></button><div id="ver">Collectrip version 3.8</div></footer>
+  <footer><button id="reset"></button><div id="ver">Collectrip version 3.9</div></footer>
 </section>
 </div>
 
@@ -1448,7 +1448,7 @@ function main(CITY, PHOTOS, CATALOG){
   function renderProfile(){
     $("meImg").src = $("pImg").src = avatarUrl();
     $("pNameText").textContent = profile.name || "Add your name";
-    $("pNameText").classList.toggle("empty", !profile.name);
+    $("pNameText").classList.toggle("noname", !profile.name);
     $("sPlaces").textContent = totalCollected();
     $("sCountries").textContent = beenCount();
     $("sWorld").textContent = worldPct();
@@ -1583,7 +1583,7 @@ function main(CITY, PHOTOS, CATALOG){
     openPanel('<div class="sheet-body panel"><h3>Edit profile</h3>' +
       '<div class="eavatar"><img id="eImg" alt=""></div>' +
       '<label class="flabel" for="eName">Name</label>' +
-      '<input class="field" id="eName" maxlength="20" placeholder="Your name" autocomplete="off" autocorrect="off" spellcheck="false" value="' + esc(profile.name) + '">' +
+      '<input class="field" id="eName" maxlength="20" placeholder="Your name" autocomplete="off" autocorrect="off" spellcheck="false" value="' + esc(profile.name || (session && session.gname) || "") + '">' +
       '<div class="acts"><button class="act" id="eChange">Change photo</button><button class="act" id="eRemove">Remove photo</button></div>' +
       '<label class="flabel">Appearance</label><div class="eapp"><div class="seg" id="themeSeg"><button data-theme-set="light">Light</button><button data-theme-set="dark">Dark</button><button data-theme-set="auto">Auto</button></div></div>' +
       '<button class="collect" id="eDone">Done</button>' +
@@ -1723,7 +1723,7 @@ function main(CITY, PHOTOS, CATALOG){
   }
   $("accountBody").addEventListener("click", function(e){
     if (e.target.closest("#signGoogle")) {
-      location.href = SB + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(location.origin + location.pathname);
+      location.href = SB + "/auth/v1/authorize?provider=google&prompt=select_account&redirect_to=" + encodeURIComponent(location.origin + location.pathname);
     }
   });
   function signOut(){
@@ -1735,7 +1735,8 @@ function main(CITY, PHOTOS, CATALOG){
   function esc(v){ return String(v == null ? "" : v).replace(/[&<>"']/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function saveGroup(){ try { if (group) localStorage.setItem(GKEY, JSON.stringify(group)); else localStorage.removeItem(GKEY); } catch(e){} }
   function setSession(d){
-    session = { at: d.access_token, rt: d.refresh_token, exp: Date.now() + (d.expires_in || 3600) * 1000, uid: d.user.id, anon: !!d.user.is_anonymous, email: d.user.email || "" };
+    session = { at: d.access_token, rt: d.refresh_token, exp: Date.now() + (d.expires_in || 3600) * 1000, uid: d.user.id, anon: !!d.user.is_anonymous, email: d.user.email || "",
+      gname: String((d.user.user_metadata || {}).full_name || (d.user.user_metadata || {}).name || (session && session.gname) || "").trim().split(/\s+/)[0].slice(0, 20) };
     try { localStorage.setItem(SKEY, JSON.stringify(session)); } catch(e){}
   }
   function authCall(path, body){
@@ -2150,7 +2151,7 @@ function main(CITY, PHOTOS, CATALOG){
   }
   $("gate").addEventListener("click", function(e){
     var t = e.target;
-    if (t.closest("#gGoogle")) location.href = SB + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(location.origin + location.pathname);
+    if (t.closest("#gGoogle")) location.href = SB + "/auth/v1/authorize?provider=google&prompt=select_account&redirect_to=" + encodeURIComponent(location.origin + location.pathname);
     else if (t.closest("#gToUp")) { gmode = "up"; paintGate(); }
     else if (t.closest("#gToIn")) { gmode = "in"; paintGate(); }
     else if (t.closest("#gBack")) { gmode = "home"; paintGate(); }
