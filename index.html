@@ -489,6 +489,33 @@ h1{font-size:32px;margin-top:4px}
 /* keep the header clear of the iPhone's blurred strip under the status bar */
 header{padding-top:24px}
 
+/* ---------- Good to know ---------- */
+.good h4{display:flex;align-items:baseline;justify-content:space-between}
+.good h4 em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;font-size:12px;color:var(--muted);opacity:.8}
+.gq{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.gq div{background:var(--soft);border-radius:16px;padding:12px 13px}
+.gq span{display:block;font-size:20px;line-height:1}
+.gq small{display:block;margin-top:8px;font-size:12px;font-weight:600;color:var(--muted)}
+.gq b{display:block;margin-top:1px;font-size:14.5px;line-height:1.25}
+.gfacts{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:10px -22px 0;padding:0 22px 4px;-webkit-overflow-scrolling:touch}
+.gfacts::-webkit-scrollbar{display:none}
+.gfact{flex:0 0 78%;scroll-snap-align:center;border-radius:22px;padding:18px 18px 14px;display:flex;flex-direction:column;min-height:190px;
+  background:radial-gradient(120% 140% at 100% 0%,#FFD9C2 0%,rgba(255,217,194,0) 55%),radial-gradient(120% 140% at 0% 100%,#D6DCFF 0%,rgba(214,220,255,0) 60%),linear-gradient(135deg,#FFF1E6,#F3EEFF)}
+.gfact span{font-size:38px;line-height:1}
+.gfact p{margin:12px 0 0;font-size:16px;line-height:1.4;font-weight:600;flex:1}
+.gfact small{margin-top:10px;font-size:12px;font-weight:700;color:rgba(14,14,18,.45)}
+.gsay{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.gsay div{background:var(--soft);border-radius:16px;padding:12px 13px}
+.gsay small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+.gsay b{display:block;margin-top:3px;font-size:17px;letter-spacing:-.01em;line-height:1.2}
+.gsay i{display:block;margin-top:3px;font-style:normal;font-size:12px;color:var(--muted)}
+.gtips div{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.gtips div:last-child{border-bottom:0}
+.gtips span{flex-shrink:0;width:36px;height:36px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:17px}
+.gtips p{margin:0;font-size:15px;line-height:1.45;padding-top:1px}
+[data-theme=dark] .gfact{background:radial-gradient(120% 140% at 100% 0%,rgba(255,150,105,.26) 0%,rgba(255,150,105,0) 55%),radial-gradient(120% 140% at 0% 100%,rgba(120,130,255,.28) 0%,rgba(120,130,255,0) 60%),linear-gradient(135deg,#2B2326,#252338)}
+[data-theme=dark] .gfact small{color:rgba(255,255,255,.5)}
+
 /* ---------- dark theme ---------- */
 html[data-theme=dark]{background:#0F0F12;color-scheme:dark;
   --bg:#0F0F12; --card:#1C1C21; --ink:#F4F4F7; --muted:#9A9AA6; --line:#2C2C33; --soft:#27272E;
@@ -673,9 +700,19 @@ function main(CITY, PHOTOS, CATALOG){
   if (CITY.good) $("gtkSub").textContent = "Fun facts and tips for " + CITY.name; else $("gtk").style.display = "none";
   $("fbtn").addEventListener("click", function(){ var o = $("fbox").classList.toggle("open"); this.classList.toggle("on", o); this.setAttribute("aria-expanded", o); });
   $("gtk").addEventListener("click", function(){
-    var g = CITY.good, li = function(a){ return '<ul>' + a.map(function(x){ return '<li>' + x + '</li>'; }).join("") + '</ul>'; };
-    openPanel('<div class="sheet-body panel good"><h3>Good to know</h3><p class="tip">' + CITY.name + ' in two minutes.</p>' +
-      '<h4>Fun facts</h4>' + li(g.facts) + '<h4>Tips</h4>' + li(g.tips) + '<h4>Basics</h4>' + li(g.basics) + '</div>');
+    var g = CITY.good, txt = function(x){ return typeof x === "string" ? x : x.t; }, emo = function(x, d){ return typeof x === "string" || !x.e ? d : x.e; };
+    var h = '<div class="sheet-body panel good"><h3>Good to know</h3><p class="tip">' + CITY.name + ' in two minutes.</p>';
+    if (g.quick && g.quick.length) h += '<div class="gq">' + g.quick.map(function(q){
+      return '<div><span>' + q.e + '</span><small>' + q.k + '</small><b>' + q.v + '</b></div>'; }).join("") + '</div>';
+    if (g.facts && g.facts.length) h += '<h4>Fun facts <em>swipe</em></h4><div class="gfacts">' + g.facts.map(function(f, i){
+      return '<div class="gfact"><span>' + emo(f, "\u2728") + '</span><p>' + txt(f) + '</p><small>' + (i + 1) + ' / ' + g.facts.length + '</small></div>'; }).join("") + '</div>';
+    if (g.say && g.say.length) h += '<h4>Say it</h4><div class="gsay">' + g.say.map(function(x){
+      return '<div><small>' + x.k + '</small><b>' + x.v + '</b>' + (x.p ? '<i>' + x.p + '</i>' : '') + '</div>'; }).join("") + '</div>';
+    if (g.tips && g.tips.length) h += '<h4>Tips</h4><div class="gtips">' + g.tips.map(function(x){
+      return '<div><span>' + emo(x, "\uD83D\uDCA1") + '</span><p>' + txt(x) + '</p></div>'; }).join("") + '</div>';
+    if (!(g.quick && g.quick.length) && g.basics && g.basics.length) h += '<h4>Basics</h4><div class="gtips">' + g.basics.map(function(x){
+      return '<div><span>\u2139\uFE0F</span><p>' + txt(x) + '</p></div>'; }).join("") + '</div>';
+    openPanel(h + '</div>');
   });
   if (NOTRIP) $("v-explore").classList.add("notrip");
   [].forEach.call(document.querySelectorAll(".brand"), function(b){ b.classList.toggle("on", !NOTRIP); });   // green = on a trip, gray = not travelling

@@ -8,33 +8,131 @@
   cc: "IT",
   flag: "🇮🇹",
   good: {
+    "quick": [
+      {
+        "e": "💰",
+        "k": "Money",
+        "v": "Euro (€)"
+      },
+      {
+        "e": "🗣️",
+        "k": "Language",
+        "v": "Italian"
+      },
+      {
+        "e": "🚰",
+        "k": "Tap water",
+        "v": "Safe, free at street fountains"
+      },
+      {
+        "e": "💁",
+        "k": "Tipping",
+        "v": "Not expected"
+      },
+      {
+        "e": "🔌",
+        "k": "Plugs",
+        "v": "Types C, F, L, 230 V"
+      },
+      {
+        "e": "🚨",
+        "k": "Emergency",
+        "v": "112"
+      }
+    ],
+    "say": [
+      {
+        "k": "Hello",
+        "v": "Buongiorno",
+        "p": "bwon-JOR-no"
+      },
+      {
+        "k": "Thank you",
+        "v": "Grazie",
+        "p": "GRAHT-syeh"
+      },
+      {
+        "k": "The bill, please",
+        "v": "Il conto, per favore",
+        "p": "eel KON-toh pehr fah-VOH-reh"
+      },
+      {
+        "k": "Cheers",
+        "v": "Salute",
+        "p": "sah-LOO-teh"
+      }
+    ],
     "facts": [
-      "Tradition says Rome was founded in 753 BC. That is why it is called the Eternal City.",
-      "The dome of the Pantheon is almost 2,000 years old and is still the largest concrete dome in the world built without steel inside.",
-      "Tourists throw around 3,000 euros into the Trevi Fountain every day. The coins are collected and given to charity.",
-      "Vatican City, inside Rome, is the smallest country in the world.",
-      "The Colosseum held about 50,000 people, and the crowd could leave in minutes through 80 entrances.",
-      "Rome has about 2,500 small street fountains called nasoni (“big noses”). The water is cold, free and good to drink.",
-      "The letters SPQR on manhole covers and bins stand for “the Senate and People of Rome”, the same motto the ancient Romans used.",
-      "Cats live among the ruins at Largo di Torre Argentina, the place where Julius Caesar was killed."
+      {
+        "e": "🐺",
+        "t": "Tradition says Rome was founded in 753 BC. That is why it is called the Eternal City."
+      },
+      {
+        "e": "🏛️",
+        "t": "The dome of the Pantheon is almost 2,000 years old and is still the largest concrete dome in the world built without steel inside."
+      },
+      {
+        "e": "⛲",
+        "t": "Tourists throw around 3,000 euros into the Trevi Fountain every day. The coins are collected and given to charity."
+      },
+      {
+        "e": "🇻🇦",
+        "t": "Vatican City, inside Rome, is the smallest country in the world."
+      },
+      {
+        "e": "🏟️",
+        "t": "The Colosseum held about 50,000 people, and the crowd could leave in minutes through 80 entrances."
+      },
+      {
+        "e": "🚰",
+        "t": "Rome has about 2,500 small street fountains called nasoni (“big noses”). The water is cold, free and good to drink."
+      },
+      {
+        "e": "🔤",
+        "t": "The letters SPQR on manhole covers and bins stand for “the Senate and People of Rome”, the same motto the ancient Romans used."
+      },
+      {
+        "e": "🐈",
+        "t": "Cats live among the ruins at Largo di Torre Argentina, the place where Julius Caesar was killed."
+      }
     ],
     "tips": [
-      "Book the Colosseum and the Vatican Museums online before you go. Tickets on the day often sell out.",
-      "Cover shoulders and knees for St Peter's and other churches, or you can be turned away at the door.",
-      "Coffee costs less standing at the bar than sitting at a table. Cappuccino is a morning drink for Italians.",
-      "Carry a bottle and refill it at the street fountains.",
-      "Dinner starts around 8 pm. Many good restaurants close between lunch and dinner.",
-      "The bill often has a small cover charge called coperto. Tipping is not expected; rounding up is kind.",
-      "Watch your pockets on the metro, on bus 64 and around Termini station.",
-      "You can tap a bank card to pay on the metro and buses. Paper tickets must be stamped in the machine.",
-      "The Vatican Museums are closed on most Sundays, and many other museums on Mondays.",
-      "Sitting on the Spanish Steps or stepping into a fountain can get you a fine."
-    ],
-    "basics": [
-      "Hello: Buongiorno. Thank you: Grazie. The bill, please: Il conto, per favore.",
-      "Money: euro. Cards work almost everywhere; keep some coins for small bars.",
-      "Emergency number: 112.",
-      "Plugs: two or three round pins in a row (types C, F and L), 230 V."
+      {
+        "e": "🎟️",
+        "t": "Book the Colosseum and the Vatican Museums online before you go. Tickets on the day often sell out."
+      },
+      {
+        "e": "👕",
+        "t": "Cover shoulders and knees for St Peter's and other churches, or you can be turned away at the door."
+      },
+      {
+        "e": "☕",
+        "t": "Coffee costs less standing at the bar than sitting at a table. Cappuccino is a morning drink for Italians."
+      },
+      {
+        "e": "🍝",
+        "t": "Dinner starts around 8 pm. Many good restaurants close between lunch and dinner."
+      },
+      {
+        "e": "🧾",
+        "t": "The bill often has a small cover charge called coperto. Rounding up is kind, a tip is not expected."
+      },
+      {
+        "e": "🎒",
+        "t": "Watch your pockets on the metro, on bus 64 and around Termini station."
+      },
+      {
+        "e": "💳",
+        "t": "You can tap a bank card to pay on the metro and buses. Paper tickets must be stamped in the machine."
+      },
+      {
+        "e": "📅",
+        "t": "The Vatican Museums are closed on most Sundays, and many other museums on Mondays."
+      },
+      {
+        "e": "🚫",
+        "t": "Sitting on the Spanish Steps or stepping into a fountain can get you a fine."
+      }
     ]
   },
   categories: [

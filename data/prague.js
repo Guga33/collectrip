@@ -9,29 +9,115 @@
   cc: "CZ",
   flag: "🇨🇿",
   good: {
+    "quick": [
+      {
+        "e": "💰",
+        "k": "Money",
+        "v": "Czech koruna (CZK)"
+      },
+      {
+        "e": "🗣️",
+        "k": "Language",
+        "v": "Czech"
+      },
+      {
+        "e": "🚰",
+        "k": "Tap water",
+        "v": "Safe to drink"
+      },
+      {
+        "e": "💁",
+        "k": "Tipping",
+        "v": "About 10%"
+      },
+      {
+        "e": "🔌",
+        "k": "Plugs",
+        "v": "Type E, 230 V"
+      },
+      {
+        "e": "🚨",
+        "k": "Emergency",
+        "v": "112"
+      }
+    ],
+    "say": [
+      {
+        "k": "Hello",
+        "v": "Dobrý den",
+        "p": "DOH-bree den"
+      },
+      {
+        "k": "Thank you",
+        "v": "Děkuji",
+        "p": "DYEH-koo-yi"
+      },
+      {
+        "k": "Cheers",
+        "v": "Na zdraví",
+        "p": "nah ZDRAH-vee"
+      },
+      {
+        "k": "A beer, please",
+        "v": "Pivo, prosím",
+        "p": "PIH-voh PRO-seem"
+      }
+    ],
     "facts": [
-      "Prague Castle is the largest ancient castle complex in the world. It is closer to a small town than a single building.",
-      "The Astronomical Clock has been running since 1410. It is the oldest one in the world that still works.",
-      "Czechs drink more beer per person than any other country. A beer often costs less than a bottle of water.",
-      "Tradition says the first stone of Charles Bridge was laid in 1357, on 9 July at 5:31 in the morning. Written out, 1-3-5-7-9-7-5-3-1 reads the same both ways.",
-      "Prague is called the City of a Hundred Spires. People who counted found more than 500.",
-      "The narrowest street in Prague is about 50 cm wide and has its own traffic light, so two people do not get stuck in the middle.",
-      "The Dancing House is nicknamed Fred and Ginger, after the dancers Fred Astaire and Ginger Rogers."
+      {
+        "e": "🏰",
+        "t": "Prague Castle is the largest ancient castle complex in the world. It is closer to a small town than a single building."
+      },
+      {
+        "e": "🕰️",
+        "t": "The Astronomical Clock has been running since 1410. It is the oldest one in the world that still works."
+      },
+      {
+        "e": "🍺",
+        "t": "Czechs drink more beer per person than any other country. A beer often costs less than a bottle of water."
+      },
+      {
+        "e": "🌉",
+        "t": "Tradition says the first stone of Charles Bridge was laid in 1357, on 9 July at 5:31. Written out, 1-3-5-7-9-7-5-3-1 reads the same both ways."
+      },
+      {
+        "e": "⛪",
+        "t": "Prague is called the City of a Hundred Spires. People who counted found more than 500."
+      },
+      {
+        "e": "🚦",
+        "t": "The narrowest street in Prague is about 50 cm wide and has its own traffic light, so two people do not get stuck in the middle."
+      },
+      {
+        "e": "💃",
+        "t": "The Dancing House is nicknamed Fred and Ginger, after the dancers Fred Astaire and Ginger Rogers."
+      }
     ],
     "tips": [
-      "The money is the Czech koruna (CZK), not the euro. Cards work almost everywhere.",
-      "Never change money on the street, and skip the exchange offices around Old Town Square. If a card machine asks, choose to pay in CZK.",
-      "Trams and metro use one ticket, sold by time: 30 minutes, 90 minutes, 24 hours or 72 hours. You can pay by card on the tram.",
-      "Use Bolt or Uber instead of taxis waiting on the street.",
-      "Tap water is safe to drink.",
-      "Tip about 10% in restaurants if the service was good. In pubs, rounding up is enough.",
-      "Restaurants right on Old Town Square charge a lot for the view. Two streets away the prices drop.",
-      "Trdelník, the chimney cake sold everywhere, is tasty but not an old Czech tradition. Try it once and move on to the real pastries."
-    ],
-    "basics": [
-      "Hello: Dobrý den. Thank you: Děkuji. Cheers: Na zdraví. A beer, please: Pivo, prosím.",
-      "Emergency number: 112.",
-      "Plugs: type E, 230 V. The usual two round pins used in most of Europe."
+      {
+        "e": "💳",
+        "t": "Cards work almost everywhere. If a card machine asks, choose to pay in CZK."
+      },
+      {
+        "e": "🚫",
+        "t": "Never change money on the street, and skip the exchange offices around Old Town Square."
+      },
+      {
+        "e": "🚋",
+        "t": "Trams and metro use one ticket, sold by time: 30 or 90 minutes, 24 or 72 hours. You can pay by card on the tram."
+      },
+      {
+        "e": "🚕",
+        "t": "Use Bolt or Uber instead of taxis waiting on the street."
+      },
+      {
+        "e": "🍽️",
+        "t": "Restaurants right on Old Town Square charge a lot for the view. Two streets away the prices drop."
+      },
+      {
+        "e": "🥐",
+        "t": "Trdelník, the chimney cake sold everywhere, is tasty but not an old Czech tradition. Try it once, then move on to the real pastries."
+      }
     ]
   },
   categories: [
