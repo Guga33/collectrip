@@ -16,10 +16,12 @@ It is a home-screen web app, not an App Store app. On an iPhone: open the link i
 
 ## Where things stand
 
-**Live: version 3.8** (the number at the bottom of Profile), published 2 December 2026. Nothing is waiting to be published; `main` and the local branch `round` are the same. Guga is in Prague for about a week from 3 December and will not be in touch.
+**Live: version 3.9** (the number at the bottom of Profile), published 2 December 2026. Nothing is waiting to be published; `main` and the local branch `round` are the same. Guga is in Prague for about a week from 3 December and will not be in touch.
 
 - 3.7: rounded rank badges, five redesigned intro cards (small scenes built from real pieces of the app), drawn green diamond on "Collectible" tags.
 - 3.8: the strip behind the iPhone clock takes the welcome colour while the launch, intro or welcome screen is up (`html.wel`, theme-color and html background set together; removed when the app starts). NOT confirmed on a real iPhone. An upgraded guide now reloads the app by itself instead of asking to reopen.
+
+- 3.9: the Profile header was broken for anyone without a name (the "empty" class clashed with the centred empty-list style; now "noname"). Google sign-in passes `prompt=select_account`, so it asks which account instead of silently reusing the last one; NOT confirmed on a phone. The Google first name is offered in Edit profile. Guga's own Google account was being asked for a passkey: that is Google's security check, not the app ("Try another way" on Google's screen).
 
 **Generator (deployment 13):**
 - Film search includes TV series; a location no longer needs its own Wikipedia page (position from Wikipedia, then OpenStreetMap by name, then the AI's coordinates with a 500 m circle; over 80 km from the city is dropped).
@@ -103,7 +105,7 @@ Get Guga's report on Covington after he reopens it (it should say "guide updated
 ## How to ship an update
 
 1. Edit files in `C:\Claude code\collectrip`. Do visual work on a local branch.
-2. Bump the version text in `index.html` ("Collectrip version X.Y") and `VERSION` in `sw.js` (currently `collectrip-v39`).
+2. Bump the version text in `index.html` ("Collectrip version X.Y") and `VERSION` in `sw.js` (currently `collectrip-v40`).
 3. Show Guga a screenshot, wait for yes, then merge to `main` and `git push`. Live in about a minute.
 4. The app always checks the server for a new copy, so reopening picks it up.
 
