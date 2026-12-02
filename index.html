@@ -582,7 +582,7 @@ function main(CITY, PHOTOS, CATALOG){
 
   $("city").textContent = NOTRIP ? "Explore" : CITY.name;
   if (CITY.good) $("gtkSub").textContent = "Fun facts and tips for " + CITY.name; else $("gtk").style.display = "none";
-  $("fbtn").addEventListener("click", function(){ var o = $("fbox").classList.toggle("open"); this.setAttribute("aria-expanded", o); });
+  $("fbtn").addEventListener("click", function(){ var o = $("fbox").classList.toggle("open"); this.classList.toggle("on", o); this.setAttribute("aria-expanded", o); });
   $("gtk").addEventListener("click", function(){
     var g = CITY.good, li = function(a){ return '<ul>' + a.map(function(x){ return '<li>' + x + '</li>'; }).join("") + '</ul>'; };
     openPanel('<div class="sheet-body panel good"><h3>Good to know</h3><p class="tip">' + CITY.name + ' in two minutes.</p>' +
@@ -688,7 +688,6 @@ function main(CITY, PHOTOS, CATALOG){
     [].forEach.call(document.querySelectorAll("#seg button"), function(b){ b.classList.toggle("on", b.dataset.f === ui.filter); });
     [].forEach.call(document.querySelectorAll("#zone button"), function(b){ b.classList.toggle("on", b.dataset.z === ui.zone); });
     $("star").classList.toggle("on", ui.must);
-    $("fbtn").classList.toggle("on", ui.filter !== "all" || ui.must || ui.zone !== "center");
   }
 
   /* ----- detail sheet ----- */
