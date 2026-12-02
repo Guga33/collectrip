@@ -451,6 +451,23 @@ h1{font-size:32px;margin-top:4px}
 .panel .gcard .field{background:#fff;margin-top:12px}
 .sub{margin:18px 2px 0;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 
+/* The dimming behind sheets and dialogs is drawn as a huge shadow of the sheet itself, not as a dark layer touching
+   the top of the screen: iOS tints the status bar from any dark full-screen layer, which flashed gray on open. */
+.scrim,.ask{background:transparent}
+.sheet{box-shadow:0 0 0 100vmax rgba(10,10,20,0);transition:transform .34s cubic-bezier(.2,.9,.25,1),box-shadow .25s}
+.sheet.show{box-shadow:0 0 0 100vmax rgba(10,10,20,.42)}
+.askbox{box-shadow:0 20px 60px rgba(10,10,30,.3),0 0 0 100vmax rgba(10,10,20,.45)}
+/* smooth tab switching */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;animation-timing-function:ease}
+.tabbar{view-transition-name:tabbar}
+::view-transition-group(tabbar){animation-duration:.2s}
+.view.fadein{animation:viewIn .2s ease}
+@keyframes viewIn{from{opacity:0}to{opacity:1}}
+.tab:active{transform:scale(.94)}
+.tab{transition:background .2s,color .2s,transform .15s}
+/* keep the header clear of the iPhone's blurred strip under the status bar */
+header{padding-top:24px}
+
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -1055,12 +1072,19 @@ function main(CITY, PHOTOS, CATALOG){
   function showTab(t){
     if (t === ui.tab) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     ui.tab = t;
-    [].forEach.call(document.querySelectorAll(".view"), function(v){ v.classList.toggle("on", v.id === "v-" + t); });
-    [].forEach.call(document.querySelectorAll(".tab"), function(b){ b.classList.toggle("on", b.dataset.tab === t); });
-    if (t === "map") renderWorld();
-    if (t === "profile") { renderProfile(); refreshFriends(true); }
-    if (t === "group") { renderGroup(); refreshGroup(); }
-    window.scrollTo(0, 0);
+    function swap(){
+      [].forEach.call(document.querySelectorAll(".view"), function(v){ v.classList.toggle("on", v.id === "v-" + t); });
+      [].forEach.call(document.querySelectorAll(".tab"), function(b){ b.classList.toggle("on", b.dataset.tab === t); });
+      if (t === "map") renderWorld();
+      if (t === "profile") renderProfile();
+      if (t === "group") renderGroup();
+      window.scrollTo(0, 0);
+    }
+    // The old page melts into the new one (a short cross-fade) where the phone supports it; otherwise the new page fades in.
+    if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) { var vt = document.startViewTransition(swap), quiet = function(){}; vt.ready.catch(quiet); vt.finished.catch(quiet); }
+    else { swap(); var v = $("v-" + t); v.classList.remove("fadein"); void v.offsetWidth; v.classList.add("fadein"); }
+    if (t === "profile") refreshFriends(true);
+    if (t === "group") refreshGroup();
   }
   $("tabs").addEventListener("click", function(e){ var b = e.target.closest("[data-tab]"); if (b) showTab(b.dataset.tab); });
   $("meBtn").addEventListener("click", function(){ showTab("profile"); });
