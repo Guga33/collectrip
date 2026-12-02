@@ -16,11 +16,17 @@ It is a home-screen web app, not an App Store app. On an iPhone: open the link i
 
 ## Where things stand
 
-**Live: version 3.7** (the number at the bottom of Profile), published 2 December 2026. Nothing is waiting to be published; `main` and the local branch `round` are the same.
+**Live: version 3.8** (the number at the bottom of Profile), published 2 December 2026. Nothing is waiting to be published; `main` and the local branch `round` are the same. Guga is in Prague for about a week from 3 December and will not be in touch.
 
-3.7 brought rounded rank badges, five redesigned intro cards (small scenes built from real pieces of the app, no white circles), and a drawn green diamond on "Collectible" tags.
+- 3.7: rounded rank badges, five redesigned intro cards (small scenes built from real pieces of the app), drawn green diamond on "Collectible" tags.
+- 3.8: the strip behind the iPhone clock takes the welcome colour while the launch, intro or welcome screen is up (`html.wel`, theme-color and html background set together; removed when the app starts). NOT confirmed on a real iPhone. An upgraded guide now reloads the app by itself instead of asking to reopen.
 
-**Generator updated the same day (deployment 12):** film search now includes TV series, a location no longer needs its own Wikipedia page (position comes from Wikipedia, then OpenStreetMap by name, then the AI's own coordinates with a 500 m circle; anything over 80 km from the city is dropped), and "Say it" is left empty where English is the everyday language (it used to invent slang). Existing generated guides get the film search once, on first open by a signed-in user (`city.v` becomes 2); other places and check marks are untouched. Guga reported Covington, Georgia had no film locations; whether the fix gives it some is NOT yet confirmed.
+**Generator (deployment 13):**
+- Film search includes TV series; a location no longer needs its own Wikipedia page (position from Wikipedia, then OpenStreetMap by name, then the AI's coordinates with a 500 m circle; over 80 km from the city is dropped).
+- "Say it" is empty where English is the everyday language (it used to invent slang).
+- Collectibles Wikipedia cannot place are looked up on OpenStreetMap by name, so small towns get more than one or two collectibles.
+- Existing guides: one with `v` below 2 gets the film search added once (other places untouched). One with fewer than 3 collectibles and `v` below 3 is written again from scratch, keeping its id. Both happen on first open by a signed-in user.
+- Covington, Georgia: the server log showed "upgraded covington-us new film locations 5 of 5", but Guga's phone had not picked it up (the old app needed a second reopen and showed no message). Its guide had only 1 collectible, so 3.8 will rewrite it. Result NOT confirmed by Guga.
 
 What the live app does:
 
@@ -97,7 +103,7 @@ Get Guga's report on Covington after he reopens it (it should say "guide updated
 ## How to ship an update
 
 1. Edit files in `C:\Claude code\collectrip`. Do visual work on a local branch.
-2. Bump the version text in `index.html` ("Collectrip version X.Y") and `VERSION` in `sw.js` (currently `collectrip-v38`).
+2. Bump the version text in `index.html` ("Collectrip version X.Y") and `VERSION` in `sw.js` (currently `collectrip-v39`).
 3. Show Guga a screenshot, wait for yes, then merge to `main` and `git push`. Live in about a minute.
 4. The app always checks the server for a new copy, so reopening picks it up.
 
