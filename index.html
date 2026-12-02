@@ -447,6 +447,10 @@ h1{font-size:32px;margin-top:4px}
 .ask,.scrim{visibility:hidden;transition:opacity .2s,visibility 0s .2s}
 .ask.show,.scrim.show{visibility:visible;transition:opacity .2s,visibility 0s}
 
+.panel .gcard{box-shadow:none;background:var(--soft);margin-top:16px;padding:16px}
+.panel .gcard .field{background:#fff;margin-top:12px}
+.sub{margin:18px 2px 0;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -830,6 +834,8 @@ function main(CITY, PHOTOS, CATALOG){
     else if (t.closest("#fShare")) shareMyCode();
     else if (t.closest("#fAdd")) addFriend();
     else if (t.closest("[data-rm]")) removeFriend(t.closest("[data-rm]").getAttribute("data-rm"));
+    else if (t.closest("#cityGo")) makeCity();
+    else if (t.closest("[data-dbcity]")) { var did = t.closest("[data-dbcity]").getAttribute("data-dbcity"); fetchCity(did).then(function(){ setTrip(did); }, function(){ toast("Couldn't load that city. Check your connection."); }); }
     else if (t.closest("[data-trip]")) { var tid = t.closest("[data-trip]").getAttribute("data-trip"); if (tid === CITY.id) closeSheet(); else setTrip(tid); }
   });
   $("sheetScroll").addEventListener("input", function(e){
@@ -839,6 +845,7 @@ function main(CITY, PHOTOS, CATALOG){
   $("sheetScroll").addEventListener("keydown", function(e){
     if (e.key !== "Enter") return;
     if (e.target.id === "eName") e.target.blur();
+    if (e.target.id === "cityQ") { e.target.blur(); makeCity(); }
     if (e.target.id === "fCode") { e.target.blur(); addFriend(); }
   });
   $("scrim").addEventListener("click", closeSheet);
@@ -954,7 +961,51 @@ function main(CITY, PHOTOS, CATALOG){
         return '<button class="member frow trip' + (cur ? " cur" : "") + '" data-trip="' + c.id + '"><span class="tflag">' + flag(c.cc) + '</span><div class="mi"><b>' + c.name + '</b>' +
           '<small>' + c.country + ' \u00B7 ' + c.n + ' places' + (n ? ' \u00B7 ' + n + ' collected' : '') + '</small></div>' +
           (cur ? '<em class="curtag">Current</em>' : '<span class="chev">\u203A</span>') + '</button>';
-      }).join("") + '<p class="gnote">More cities are on the way.</p></div>');
+      }).join("") + '<div id="dbCities"></div>' +
+      '<div class="gcard"><h3>Somewhere else?</h3>' +
+      (session && session.anon === false
+        ? '<p>Type any city and Collectrip writes a guide for it. It takes about a minute.</p>' +
+          '<input class="field" id="cityQ" maxlength="60" placeholder="City, country" autocomplete="off" autocorrect="off" spellcheck="false">' +
+          '<button class="gbtn" id="cityGo">Create guide</button>' +
+          '<p class="gnote" style="text-align:left;margin:10px 0 0">New guides are written by AI. Double-check opening hours before you go.</p>'
+        : '<p>Sign in with Google (Profile, bottom of the page) and you can create a guide for any city.</p>') + '</div></div>');
+    paintMake();
+    api("GET", "cities?select=id,name,country,cc,n&order=name&limit=200").then(function(rows){
+      var el = $("dbCities"); if (!el) return;
+      rows = rows.filter(function(r){ return !CATALOG.some(function(c){ return c.id === r.id; }); });
+      if (rows.length) el.innerHTML = '<div class="sub">Made by travellers</div>' + rows.map(function(r){
+        return '<button class="member frow trip" data-dbcity="' + esc(r.id) + '"><span class="tflag">' + (/^[A-Z]{2}$/.test(r.cc) ? flag(r.cc) : "") + '</span><div class="mi"><b>' + esc(r.name) + '</b>' +
+          '<small>' + esc(r.country) + ' · ' + r.n + ' places</small></div><span class="chev">›</span></button>'; }).join("");
+    }).catch(function(){});
+  }
+  /* ----- any city: guides made on demand and kept on the phone ----- */
+  var MCKEY = "collectrip:mycities:v1", making = false;
+  var MAKEMSG = { guest: "Sign in with Google first", limit: "You can create 3 guides a day. Try again tomorrow.", notfound: "Couldn't find that place. Try \"City, country\".",
+                  nokey: "City creation isn't switched on yet", empty: "Type a city name" };
+  function storeCity(id, data){
+    localStorage.setItem("collectrip:gen:" + id, JSON.stringify(data));
+    var mine = []; try { mine = JSON.parse(localStorage.getItem(MCKEY)) || []; } catch(e){}
+    mine = mine.filter(function(c){ return c.id !== id; });
+    mine.push({ id: id, name: data.city.name, country: data.city.country, cc: data.city.cc, n: data.city.places.length, gen: true });
+    localStorage.setItem(MCKEY, JSON.stringify(mine));
+  }
+  function fetchCity(id){
+    return api("GET", "cities?select=data&id=eq." + encodeURIComponent(id)).then(function(r){ if (!r.length) throw new Error("none"); storeCity(id, r[0].data); });
+  }
+  function paintMake(){ var b = $("cityGo"); if (b) { b.disabled = making; b.textContent = making ? "Writing your guide… about a minute" : "Create guide"; } }
+  function makeCity(){
+    var q = (($("cityQ") || {}).value || "").trim();
+    if (q.length < 2) { toast("Type a city name"); return; }
+    if (making) return;
+    making = true; paintMake();
+    ensureSession().then(function(se){
+      return fetch(SB + "/functions/v1/make-city", { method: "POST", headers: { apikey: SBKEY, Authorization: "Bearer " + se.at, "Content-Type": "application/json" }, body: JSON.stringify({ query: q }) });
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d || {} }; }); })
+      .then(function(x){
+        making = false;
+        if (!x.ok || !x.d.id) { paintMake(); toast(MAKEMSG[x.d.error] || "That didn't work. Please try again in a moment."); return; }
+        storeCity(x.d.id, x.d.data); setTrip(x.d.id);
+      }, function(){ making = false; paintMake(); toast("Couldn't reach the server. Check your connection."); });
   }
   function renderTrip(){
     var el = $("tripBody");
@@ -1387,7 +1438,7 @@ function main(CITY, PHOTOS, CATALOG){
   function fCountries(f){ return f.countries.filter(function(x){ return CBY[x]; }); }
   function tripLabel(f){
     var c = CATALOG.filter(function(x){ return x.id === f.trip; })[0];
-    return '<span class="dot' + (c ? " on" : "") + '"></span>' + (c ? "In " + c.name : "Not travelling");
+    return '<span class="dot' + (c || f.trip ? " on" : "") + '"></span>' + (c ? "In " + c.name : f.trip ? "Travelling" : "Not travelling");
   }
   function renderFriends(){
     $("fCount").textContent = friends.length ? friends.length : "";
@@ -1466,6 +1517,10 @@ function main(CITY, PHOTOS, CATALOG){
 
   renderStats(); renderList(); renderProfile();
   checkProviders();
+  if (CITY.missing && !sessionStorage.getItem("collectrip:fetched")) {   // a city made on another phone: fetch its guide once, then start again
+    sessionStorage.setItem("collectrip:fetched", "1");
+    fetchCity(CITY.missing).then(function(){ location.reload(); }, function(){});
+  }
   if (merging) startMerge(); else { refreshGroup(true); refreshFriends(true); }
 
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
@@ -1480,6 +1535,7 @@ function main(CITY, PHOTOS, CATALOG){
     trip = localStorage.getItem("collectrip:trip:v1");
     if (trip === null && localStorage.getItem("collectrip:prague:v1")) trip = "prague";   // people who used the Prague-only version
   } catch(e){}
+  try { (JSON.parse(localStorage.getItem("collectrip:mycities:v1")) || []).forEach(function(c){ if (!CATALOG.some(function(x){ return x.id === c.id; })) CATALOG.push(c); }); } catch(e){}
   var entry = CATALOG.filter(function(c){ return c.id === trip; })[0];
   function load(src, next){ var el = document.createElement("script"); el.src = src; el.onload = el.onerror = next; document.head.appendChild(el); }
   function start(){
@@ -1487,7 +1543,12 @@ function main(CITY, PHOTOS, CATALOG){
     main(city || { id: "none", name: "", country: "", categories: [], places: [], failed: !!entry },
          (city && (window.CITY_PHOTOS || {})[entry.id]) || {}, CATALOG);
   }
-  if (entry) load(entry.file, function(){ load(entry.photos, start); }); else start();
+  var none = { id: "none", name: "", country: "", categories: [], places: [] };
+  if (entry && entry.gen) {
+    var g = null; try { g = JSON.parse(localStorage.getItem("collectrip:gen:" + entry.id)); } catch(e){}
+    if (g && g.city) main(g.city, g.photos || {}, CATALOG); else { none.failed = true; none.missing = trip; main(none, {}, CATALOG); }
+  } else if (!entry && trip) { none.failed = true; none.missing = trip; main(none, {}, CATALOG); }
+  else if (entry) load(entry.file, function(){ load(entry.photos, start); }); else start();
 })();
 </script>
 </body>
