@@ -627,6 +627,25 @@ header{padding-top:24px}
 #gate .gfine a{text-decoration:underline}
 [data-theme=dark] #gate .gfine{color:rgba(255,255,255,.5)}
 
+/* ---------- intro cards: shown once, the first time the app is opened ---------- */
+#gate.intro{padding-left:0;padding-right:0}
+#gate.intro .gtop{display:none}
+#gate.intro .gbox{max-width:none;flex:1;display:flex;flex-direction:column}
+.iskip{align-self:flex-end;margin:0 22px;padding:8px 6px;font-size:15px;font-weight:600;color:rgba(14,14,18,.55)}
+.itrack{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.itrack::-webkit-scrollbar{display:none}
+.icard{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 34px 20px}
+.iart{width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.7);box-shadow:0 20px 50px -18px rgba(16,16,40,.25);display:flex;align-items:center;justify-content:center;font-size:88px;line-height:1}
+.iart img{width:96px;height:auto}
+.iart .rbadge{width:64px;height:64px;margin:0 -7px}
+.iart .rbadge.mid{width:88px;height:88px;position:relative;z-index:1}
+.icard h3{margin:34px 0 0;font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.03em}
+.icard p{margin:12px 0 0;font-size:16.5px;line-height:1.5;color:rgba(14,14,18,.62);max-width:300px}
+.idots{display:flex;justify-content:center;gap:7px;margin:4px 0 18px}
+.idots i{width:7px;height:7px;border-radius:99px;background:rgba(14,14,18,.18);transition:width .2s,background .2s}
+.idots i.on{width:22px;background:var(--ink)}
+.inext{margin:0 26px;width:auto}
+
 /* ---------- dark theme ---------- */
 html[data-theme=dark]{background:#0F0F12;color-scheme:dark;
   --bg:#0F0F12; --card:#1C1C21; --ink:#F4F4F7; --muted:#9A9AA6; --line:#2C2C33; --soft:#27272E;
@@ -1627,7 +1646,7 @@ function main(CITY, PHOTOS, CATALOG){
   });
   function signOut(){
     ask("Sign out?", "This phone is cleared. Everything stays in your account and comes back when you sign in again.", "Sign out", function(){
-      Object.keys(localStorage).forEach(function(k){ if (k.indexOf("collectrip:") === 0 && k !== "collectrip:theme:v1") localStorage.removeItem(k); });
+      Object.keys(localStorage).forEach(function(k){ if (k.indexOf("collectrip:") === 0 && k !== "collectrip:theme:v1" && k !== "collectrip:intro:v1") localStorage.removeItem(k); });
       location.reload();
     });
   }
@@ -2020,6 +2039,7 @@ function main(CITY, PHOTOS, CATALOG){
       localStorage.setItem(MKEY, "1");
       Object.keys(localStorage).forEach(function(k){ if (k.indexOf("collectrip:group:") === 0 || k === "collectrip:friends:v1" || k === "collectrip:code:v1") localStorage.removeItem(k); });
     } catch(e){}
+    try { localStorage.setItem("collectrip:intro:v1", "1"); } catch(e){}
     location.reload();
   }
   function gateSubmit(){
@@ -2055,7 +2075,39 @@ function main(CITY, PHOTOS, CATALOG){
     else if (t.closest("#gSubmit")) gateSubmit();
   });
   $("gate").addEventListener("keydown", function(e){ if (e.key === "Enter" && /^g(Email|Pass|Name)$/.test(e.target.id)) { e.target.blur(); gateSubmit(); } });
-  if (GATED) { paintGate(); $("gate").classList.add("show"); document.body.classList.add("locked"); }
+  /* intro cards, once per phone */
+  var IKEY = "collectrip:intro:v1", INTRO = [
+    ['<img alt="" src="' + document.querySelector("#splash img, #gate .glogo").src + '">', "Travel, but make it a collection", "Collectrip is the companion for people who love to travel and love to collect."],
+    ["\u25C6", "Find what's worth collecting", "In every city we show you the places with real history and impact. Those are your collectibles."],
+    ["\uD83D\uDCCD", "Be there to collect it", "You can only collect a place when you are standing right there. No shortcuts, so every one is earned."],
+    [badgeSvg(4) + badgeSvg(9).replace('class="rbadge"', 'class="rbadge mid"') + badgeSvg(7), "Climb the ranks", "From Newcomer to Grand Collector. Every collectible moves you up."],
+    ["\uD83C\uDF0D", "Fill the map, bring your friends", "Watch the world turn green as you go, and see what your friends have collected."]
+  ];
+  function paintIntro(){
+    $("gate").classList.add("intro");
+    $("gateBox").innerHTML = '<button class="iskip" id="iSkip">Skip</button><div class="itrack" id="iTrack">' +
+      INTRO.map(function(c, i){ return '<div class="icard"><div class="iart"' + (i === 1 ? ' style="color:var(--green);font-size:96px"' : '') + '>' + c[0] + '</div><h3>' + c[1] + '</h3><p>' + c[2] + '</p></div>'; }).join("") +
+      '</div><div class="idots" id="iDots">' + INTRO.map(function(c, i){ return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join("") + '</div>' +
+      '<button class="gbtn inext" id="iNext">Next</button>';
+    $("iTrack").addEventListener("scroll", function(){
+      var n = Math.round(this.scrollLeft / this.clientWidth);
+      [].forEach.call($("iDots").children, function(d, i){ d.classList.toggle("on", i === n); });
+      $("iNext").textContent = n === INTRO.length - 1 ? "Get started" : "Next";
+    });
+  }
+  function endIntro(){ try { localStorage.setItem(IKEY, "1"); } catch(e){} $("gate").classList.remove("intro"); gmode = "home"; paintGate(); }
+  $("gate").addEventListener("click", function(e){
+    if (e.target.closest("#iSkip")) endIntro();
+    else if (e.target.closest("#iNext")) {
+      var tr = $("iTrack"), n = Math.round(tr.scrollLeft / tr.clientWidth);
+      if (n >= INTRO.length - 1) endIntro(); else tr.scrollTo({ left: (n + 1) * tr.clientWidth, behavior: "smooth" });
+    }
+  });
+  if (GATED) {
+    var seenIntro = false; try { seenIntro = localStorage.getItem(IKEY) === "1"; } catch(e){}
+    if (seenIntro) paintGate(); else paintIntro();
+    $("gate").classList.add("show"); document.body.classList.add("locked");
+  }
   // A guide made before the newer format (no quick-fact tiles) is rewritten once in the background.
   if (CITY.gen && session && session.anon === false && (!(CITY.good && CITY.good.quick && CITY.good.quick.length) || !CITY.places.some(function(p){ return p.g; })) && !sessionStorage.getItem("collectrip:fix:" + CITY.id)) {
     sessionStorage.setItem("collectrip:fix:" + CITY.id, "1");
