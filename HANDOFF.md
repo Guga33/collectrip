@@ -122,3 +122,7 @@ The home-screen icon on a phone only changes if the app is added again. Deleting
 - Ask before anything that costs money.
 - He tests on his iPhone and sends screenshots with red circles; check exactly what he circled.
 - Preferences he has stated: confirm before unchecking, tabs open at the top, search boxes need a clear X, no unnecessary buttons.
+
+## Version numbers
+
+The number shown at the bottom of Profile goes up by 0.1 per published update (2.3, 2.4, ... 2.9, 3.0, 3.1). It lives in `index.html` ("Collectrip version"). The cache name in `sw.js` (`collectrip-vNN`) is separate and is bumped on every publish too.
