@@ -1,5 +1,5 @@
 // Offline support. Bump VERSION whenever the app or the places change.
-var VERSION = "collectrip-v20";
+var VERSION = "collectrip-v21";
 var FILES = ["./", "index.html", "data/cities.js", "data/prague.js", "data/prague-photos.js", "data/rome.js", "data/rome-photos.js", "data/world.js", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/logo-small.png"];
 
 self.addEventListener("install", function (e) {
@@ -18,7 +18,7 @@ self.addEventListener("activate", function (e) {
 self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(e.request).then(function (res) {
+    fetch(e.request, { cache: "no-cache" }).then(function (res) {   // always ask the server, so the phone never shows a copy up to 10 minutes old
       var copy = res.clone();
       caches.open(VERSION).then(function (c) { c.put(e.request, copy); });
       return res;
