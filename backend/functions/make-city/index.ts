@@ -117,15 +117,46 @@ const parse = (t: string) => {
   try { const v = JSON.parse(t.slice(i, j + 1)); return v && typeof v === "object" ? v : null; } catch { return null; }
 };
 // Try the models in order until one answers with usable JSON, inside a time budget (the server stops us at about 150 s).
-async function ask(key: string, picks: string[], prompt: string, t0: number, tag: string) {
+// Models do not always use the exact category ids: map the common variants.
+const CMAP: Record<string, string> = {
+  sight: "sights", sights: "sights", landmark: "sights", landmarks: "sights", attraction: "sights", attractions: "sights",
+  museum: "museums", museums: "museums", gallery: "museums", galleries: "museums",
+  view: "views", views: "views", viewpoint: "views", viewpoints: "views", park: "views", parks: "views",
+  do: "do", experience: "do", experiences: "do", activity: "do", activities: "do",
+  eat: "eat", restaurant: "eat", restaurants: "eat", food: "eat",
+  street: "street", "street food": "street", streetfood: "street",
+  sweet: "sweet", sweets: "sweet", cafe: "sweet", cafes: "sweet", coffee: "sweet", dessert: "sweet", desserts: "sweet", bakery: "sweet",
+  drink: "drink", drinks: "drink", bar: "drink", bars: "drink", pub: "drink", pubs: "drink",
+};
+const cat = (v: unknown) => CMAP[String(v ?? "").toLowerCase().trim()] ?? "";
+const SEE = ["sights", "museums", "views", "do"], FOOD = ["eat", "street", "sweet", "drink"];
+const countIn = (places: unknown, set: string[]) => (Array.isArray(places) ? places : []).filter((p: any) => set.includes(cat(p?.c) || p?.c)).length;
+// A saved guide counts as complete when it has both things to see and places to eat.
+const complete = (d: any) => countIn(d?.city?.places, SEE) >= 5 && countIn(d?.city?.places, FOOD) >= 5;
+
+// Find a Wikipedia article for a place the model gave no title for. Only accepted when the title really matches the name.
+const words = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 4);
+async function wikiFind(name: string, city: string) {
+  try {
+    const u = "https://en.wikipedia.org/w/api.php?action=query&format=json&list=search&srlimit=1&srsearch=" + encodeURIComponent(name + " " + city);
+    const r = await fetch(u, { signal: AbortSignal.timeout(6000), headers: { "User-Agent": "Collectrip/1.0 (https://guga33.github.io/collectrip/)" } });
+    if (!r.ok) return "";
+    const title = String((await r.json())?.query?.search?.[0]?.title ?? "");
+    const want = words(name), got = new Set(words(title));
+    if (!title || !want.length || title.toLowerCase() === city.toLowerCase()) return "";
+    return want.filter((w) => got.has(w)).length / want.length >= 0.6 ? title : "";
+  } catch { return ""; }
+}
+
+async function ask(key: string, picks: string[], prompt: string, t0: number, tag: string, good: (g: any) => boolean) {
   let last: any = null;
   for (const model of picks) {
     const left = 125000 - (Date.now() - t0);
     if (left < 20000) break;
     last = await gen(key, model, prompt, 30000, Math.min(55000, left));
     const g = last.ok ? parse(last.text) : null;
-    if (g) return { g, last };
-    console.error("make-city:", tag, "failed on", model, last.status, last.ok ? "bad json " + last.detail + " len " + last.text.length + " start " + last.text.slice(0, 80) + " end " + last.text.slice(-80) : last.detail);
+    if (g && good(g)) return { g, last };
+    console.error("make-city:", tag, "failed on", model, last.status, last.ok ? (g ? "too few usable places " : "bad json ") + last.detail + " len " + last.text.length + " start " + last.text.slice(0, 80) + " end " + last.text.slice(-80) : last.detail);
   }
   return { g: null, last };
 }
@@ -161,25 +192,28 @@ Deno.serve(async (req) => {
     if (!key) return json({ error: "nokey" }, 500);
     const t0 = Date.now();
     const { picks, info } = await pickModels(key);
-    const [A, B] = await Promise.all([ask(key, picks, PROMPT_A(q), t0, "sights"), ask(key, picks, PROMPT_B(q), t0, "food")]);
+    const [A, B] = await Promise.all([ask(key, picks, PROMPT_A(q), t0, "sights", (x) => x.valid === false || countIn(x.places, SEE) >= 6),
+      ask(key, picks, PROMPT_B(q), t0, "food", (x) => countIn(x.places, FOOD) >= 6)]);
     const g: any = A.g;
     if (!g) { console.error("make-city: no model worked", JSON.stringify(info.picks)); return json({ error: "busy", status: A.last?.status, detail: A.last?.detail }, 502); }
     if (!g?.valid) return json({ error: "notfound" }, 404);
+    if (!B.g) { console.error("make-city: food half failed"); return json({ error: "busy", status: B.last?.status, detail: B.last?.detail }, 502); }
 
     const name = clean(g.name, 40), country = clean(g.country, 40), cc = clean(g.cc, 2).toUpperCase();
     if (!name || !country || !/^[A-Z]{2}$/.test(cc)) return json({ error: "ai", detail: "bad city" }, 502);
     const id = slug(name) + "-" + cc.toLowerCase();
 
     const existing = await admin.from("cities").select("id,data").eq("id", id).maybeSingle();
-    if (existing.data) return json({ id, data: existing.data.data });
+    if (existing.data && complete(existing.data.data)) return json({ id, data: existing.data.data });   // an incomplete older guide is written again
 
     const okCat = new Set(CATS.map((c) => c.id)), seen = new Set<string>(), places: any[] = [], wiki: Record<string, string> = {};
     const all = [...(Array.isArray(g.places) ? g.places : []), ...(Array.isArray(B.g?.places) ? B.g.places : [])].slice(0, 80);
     for (const p of all) {
       const n = clean(p?.n, 70), pid = slug(n);
-      if (!n || !pid || seen.has(pid) || !okCat.has(p?.c)) continue;
+      const c = cat(p?.c);
+      if (!n || !pid || seen.has(pid) || !okCat.has(c)) continue;
       seen.add(pid);
-      const row: any = { id: pid, c: p.c, s: p.s ? 1 : 0, e: clean(p.e, 8) || "📍", n, a: clean(p.a, 50), t: clean(p.t, 220) };
+      const row: any = { id: pid, c, s: p.s ? 1 : 0, e: clean(p.e, 8) || "📍", n, a: clean(p.a, 50), t: clean(p.t, 220) };
       if (p.z === "out") row.z = "out";
       places.push(row);
       const w = clean(p.w, 120).replace(/\|/g, "");
@@ -198,6 +232,11 @@ Deno.serve(async (req) => {
 
     const photos: Record<string, unknown[]> = {};
     try {
+      const missing = places.filter((p) => !wiki[p.id]);
+      for (let i = 0; i < missing.length; i += 6) {   // six lookups at a time
+        if (Date.now() - t0 > 135000) break;
+        await Promise.all(missing.slice(i, i + 6).map(async (p) => { const t = await wikiFind(p.n, name); if (t) wiki[p.id] = t; }));
+      }
       const titles = [...new Set(Object.values(wiki))];
       const [small, large] = await Promise.all([wikiPhotos(titles, 330), wikiPhotos(titles, 960)]);
       for (const [pid, w] of Object.entries(wiki)) {
@@ -206,7 +245,8 @@ Deno.serve(async (req) => {
     } catch (_) { /* photos are optional */ }
 
     const data = { city, photos };
-    const ins = await admin.from("cities").insert({ id, name, country, cc, n: places.length, data, created_by: u.user.id });
+    const ins = await admin.from("cities").upsert({ id, name, country, cc, n: places.length, data, created_by: u.user.id });
+    console.log("make-city: saved", id, places.length, "places,", Object.keys(photos).length, "photos");
     if (ins.error && ins.error.code !== "23505") console.error("make-city: save failed", ins.error.code, ins.error.message);
     if (ins.error && ins.error.code !== "23505") return json({ error: "save", detail: ins.error.message }, 500);
     return json({ id, data });
