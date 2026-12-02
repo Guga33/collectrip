@@ -563,6 +563,18 @@ header{padding-top:24px}
 .colc .fl{font-size:22px}
 .colc b{flex:1;font-weight:800;letter-spacing:-.02em}
 .colc em{font-style:normal;font-size:13px;font-weight:700;color:var(--muted)}
+.colgrp>summary{list-style:none;cursor:pointer}
+.colgrp>summary::-webkit-details-marker{display:none}
+.colgrp>summary .chev{font-size:20px;color:var(--muted);transition:transform .2s}
+.colgrp[open]>summary .chev{transform:rotate(90deg)}
+.colitem[data-pl]{cursor:pointer}
+.colitem[data-pl]:active{opacity:.6}
+#pmenu{z-index:41}
+#pmenu .pme{font-size:38px;line-height:1}
+#pmenu h4{margin-top:10px}
+#pmenu a,#pmenu button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;margin-top:10px;border-radius:16px;background:var(--soft);font-size:15.5px;font-weight:700}
+#pmenu a:first-of-type{margin-top:18px;background:var(--ink);color:var(--bg)}
+#pmenu button{background:none;color:var(--muted);height:42px;margin-top:6px}
 .colcity{margin-top:8px;background:var(--soft);border-radius:16px;padding:0 14px}
 .colcity summary{display:flex;align-items:center;gap:10px;height:52px;list-style:none;cursor:pointer}
 .colcity summary::-webkit-details-marker{display:none}
@@ -880,6 +892,10 @@ html[data-theme=dark]{background:#0F0F12;color-scheme:dark;
   <button class="tab" data-tab="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-4 4.2-5.5 7.5-5.5s6.3 1.5 7.5 5.5"/></svg><span>Profile</span></button>
 </nav></div>
 
+<div class="ask" id="pmenu"><div class="askbox" role="dialog" aria-modal="true">
+  <div class="pme" id="pmE"></div><h4 id="pmT"></h4><p id="pmP"></p>
+  <a id="pmMap" target="_blank" rel="noopener">📍 Open in Maps</a><a id="pmMore" target="_blank" rel="noopener">🔎 Find out more</a><button id="pmX">Close</button>
+</div></div>
 <div class="ask" id="ask"><div class="askbox" role="alertdialog" aria-modal="true">
   <h4 id="askT"></h4><p id="askP"></p>
   <div class="askbtns"><button id="askNo">Keep it</button><button id="askYes" class="danger">Remove</button></div>
@@ -1014,20 +1030,33 @@ function main(CITY, PHOTOS, CATALOG){
       (by[c.cc] = by[c.cc] || { country: c.country, cc: c.cc, cities: [], n: 0 }).cities.push({ id: id, name: c.name, items: items, films: films }); by[c.cc].n += items.length;
     });
     var list = Object.keys(by).map(function(k){ return by[k]; }).sort(function(x, y){ return y.n - x.n; });
+    var fold = !q && list.reduce(function(n, c){ return n + c.cities.length; }, 0) > 8;      // many cities: show countries first
+    var item = function(c, ct, it, sub){ return '<div class="colitem" data-pl="' + esc(it.n) + '" data-pc="' + esc(ct.name) + '" data-pk="' + esc(c.country) + '" data-pe="' + esc(it.e || "") + '"' + (it.film ? ' data-pf="' + esc(it.film) + '"' : '') + '><span>' + esc(it.e || "") + '</span><div><b>' + esc(it.n) + '</b><small>' + sub + '</small></div>' + too(ct, it) + '</div>'; };
     var too = function(ct, it){ return o.mine && o.mine[ct.id + "|" + it.n] ? '<em>you too</em>' : ''; };
-    if (!list.length) return '<p class="tip">' + (o.empty ? esc(o.empty) : q ? 'Nothing in your collection matches that.' : 'Nothing here yet. Places tagged \u25C6 Collectible in a city guide land here once you collect them.') + '</p>';
+    if (!list.length) return '<p class="tip">' + (q ? 'Nothing in ' + (src === col ? 'your' : 'this') + ' collection matches that.' : o.empty ? esc(o.empty) : 'Nothing here yet. Places tagged \u25C6 Collectible in a city guide land here once you collect them.') + '</p>';
     return list.map(function(c){
-      return '<div class="colc"><span class="fl">' + (/^[A-Z]{2}$/.test(c.cc || "") ? flag(c.cc) : "") + '</span><b>' + esc(c.country) + '</b><em>' + c.n + '</em></div>' +
-        c.cities.map(function(ct){
+      var head = '<span class="fl">' + (/^[A-Z]{2}$/.test(c.cc || "") ? flag(c.cc) : "") + '</span><b>' + esc(c.country) + '</b><em>' + (fold ? c.cities.length + (c.cities.length === 1 ? ' city \u00B7 ' : ' cities \u00B7 ') : '') + c.n + '</em>';
+      var cities = c.cities.map(function(ct){
           return '<details class="colcity"' + (q ? " open" : "") + '><summary><b>' + esc(ct.name) + '</b><small>' + (q ? (ct.items.length + ct.films.length) + ' found' : ct.items.length + ' collected' + (ct.films.length ? ' \u00B7 ' + ct.films.length + ' film' : '')) + '</small><span class="chev">\u203A</span></summary>' +
-            ct.items.map(function(it){ return '<div class="colitem"><span>' + esc(it.e || "") + '</span><div><b>' + esc(it.n) + '</b><small>' + fmtDate(it.at) + '</small></div>' + too(ct, it) + '</div>'; }).join("") +
-            (ct.films.length ? '<div class="colsub">\uD83C\uDFAC Film locations</div>' + ct.films.map(function(it){
-              return '<div class="colitem"><span>' + esc(it.e || "") + '</span><div><b>' + esc(it.n) + '</b><small>' + esc(it.film) + ' \u00B7 ' + fmtDate(it.at) + '</small></div>' + too(ct, it) + '</div>'; }).join("") : '') + '</details>'; }).join("");
+            ct.items.map(function(it){ return item(c, ct, it, fmtDate(it.at)); }).join("") +
+            (ct.films.length ? '<div class="colsub">\uD83C\uDFAC Film locations</div>' + ct.films.map(function(it){ return item(c, ct, it, esc(it.film) + ' \u00B7 ' + fmtDate(it.at)); }).join("") : '') + '</details>'; }).join("");
+      return fold ? '<details class="colgrp"><summary class="colc">' + head + '<span class="chev">\u203A</span></summary>' + cities + '</details>' : '<div class="colc">' + head + '</div>' + cities;
     }).join("");
   }
+  var colSrc = null, colOpt = null;          // whose collection the open list shows (null: yours)
+  var COLSEARCH = '<div class="searchwrap colsearch"><input class="search" id="colQ" type="text" inputmode="search" enterkeyhint="search" placeholder="Search a place, city or country" autocomplete="off" autocorrect="off" spellcheck="false"><button class="qx" id="colQx" aria-label="Clear search" hidden>&#10005;</button></div>';
+  function placeMenu(el){
+    var n = el.getAttribute("data-pl"), city = el.getAttribute("data-pc"), film = el.getAttribute("data-pf");
+    $("pmE").textContent = el.getAttribute("data-pe") || "\uD83D\uDCCD"; $("pmT").textContent = n; $("pmP").textContent = city + ", " + el.getAttribute("data-pk");
+    $("pmMap").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(n.replace(/^Day trip: /, "") + ", " + city);
+    $("pmMore").href = "https://www.google.com/search?q=" + encodeURIComponent(film ? film + " filming location " + n + " " + city : n.replace(/^Day trip: /, "") + " " + city + " history");
+    $("pmenu").classList.add("show");
+  }
+  $("pmenu").addEventListener("click", function(e){ if (e.target === $("pmenu") || e.target.closest("#pmX") || e.target.closest("a")) $("pmenu").classList.remove("show"); });
   function openCollection(){
+    colSrc = colOpt = null;
     openPanel('<div class="sheet-body panel"><h3>Your collection</h3>' +
-      (totalK() ? '<div class="searchwrap colsearch"><input class="search" id="colQ" type="text" inputmode="search" enterkeyhint="search" placeholder="Search a place, city or country" autocomplete="off" autocorrect="off" spellcheck="false"><button class="qx" id="colQx" aria-label="Clear search" hidden>&#10005;</button></div>' : '') +
+      (totalK() ? COLSEARCH : '') +
       '<div id="colList">' + colHtml("") + '</div></div>');
   }
 
@@ -1347,14 +1376,15 @@ function main(CITY, PHOTOS, CATALOG){
     else if (t.closest("#fAdd")) addFriend();
     else if (t.closest("[data-rm]")) removeFriend(t.closest("[data-rm]").getAttribute("data-rm"));
     else if (t.closest("[data-sug]")) pickSug(+t.closest("[data-sug]").getAttribute("data-sug"));
-    else if (t.closest("#colQx")) { $("colQ").value = ""; $("colQx").hidden = true; $("colList").innerHTML = colHtml(""); $("colQ").focus(); }
+    else if (t.closest("#colQx")) { $("colQ").value = ""; $("colQx").hidden = true; $("colList").innerHTML = colHtml("", colSrc, colOpt); $("colQ").focus(); }
+    else if (t.closest(".colitem[data-pl]")) placeMenu(t.closest(".colitem[data-pl]"));
     else if (t.closest("#cityGo")) makeCity();
     else if (t.closest("[data-dbcity]")) { var did = t.closest("[data-dbcity]").getAttribute("data-dbcity"); fetchCity(did).then(function(){ setTrip(did); }, function(){ toast("Couldn't load that city. Check your connection."); }); }
     else if (t.closest("[data-trip]")) { var tid = t.closest("[data-trip]").getAttribute("data-trip"); if (tid === CITY.id) closeSheet(); else setTrip(tid); }
   });
   $("sheetScroll").addEventListener("input", function(e){
     if (e.target.id === "cityQ") { suggest(e.target.value); return; }
-    if (e.target.id === "colQ") { $("colList").innerHTML = colHtml(e.target.value); $("colQx").hidden = !e.target.value; return; }
+    if (e.target.id === "colQ") { $("colList").innerHTML = colHtml(e.target.value, colSrc, colOpt); $("colQx").hidden = !e.target.value; return; }
     if (e.target.id !== "eName") return;
     profile.name = e.target.value.trim(); saveProfile(); renderProfile(); paintEdit();
   });
@@ -1367,7 +1397,7 @@ function main(CITY, PHOTOS, CATALOG){
   });
   $("scrim").addEventListener("click", closeSheet);
   $("close").addEventListener("click", closeSheet);
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && $("sheet").classList.contains("show")) closeSheet(); });
+  document.addEventListener("keydown", function(e){ if (e.key !== "Escape") return; if ($("pmenu").classList.contains("show")) $("pmenu").classList.remove("show"); else if ($("sheet").classList.contains("show")) closeSheet(); });
   $("reset").addEventListener("click", function(){
     if (!count(COLLECT)) { toast("Nothing to reset"); return; }
     ask("Reset all check marks?", "Every place in " + CITY.name + " goes back to not visited. This can't be undone.", "Reset", function(){
@@ -2082,9 +2112,10 @@ function main(CITY, PHOTOS, CATALOG){
     var fc = f.col, total = fc ? Object.keys(fc).reduce(function(n, k){ return n + ((fc[k] && fc[k].items) || []).length; }, 0) : ps.length;
     var nCity = fc ? Object.keys(fc).filter(function(k){ return fc[k] && ((fc[k].items || []).length || (fc[k].films || []).length); }).length : 0;
     var mine = {}; Object.keys(col).forEach(function(k){ col[k].items.concat(col[k].films || []).forEach(function(it){ mine[k + "|" + it.n] = 1; }); });
+    colSrc = fc; colOpt = { mine: mine, empty: (f.name || "Your friend") + " hasn't collected anything yet." };
     openPanel('<div class="sheet-body panel"><div class="fhead"><img alt="" src="' + mAvatar(f) + '"><div><h3>' + name + '</h3><small>' + (fc ? '<span class="frank">' + badgeSvg(rankOf(total)) + GRANKS[rankOf(total)][0] + '</span>' : '') + tripLabel(f) + '</small></div></div>' +
       '<div class="stats"><div><b>' + total + '</b><span>' + (fc ? "collected" : NOTRIP ? "places here" : esc(CITY.name) + " places") + '</span></div><div><b>' + cs.length + '</b><span>countries</span></div><div><b>' + (pct > 0 && pct < 10 ? pct.toFixed(1) : Math.round(pct)) + '%</b><span>of the world</span></div></div>' +
-      (fc ? '<h4 class="fh">Collection <span>' + (nCity ? nCity + (nCity === 1 ? ' city' : ' cities') : '') + '</span></h4><div class="fcol">' + colHtml("", fc, { mine: mine, empty: (f.name || "Your friend") + " hasn't collected anything yet." }) + '</div>' :
+      (fc ? '<h4 class="fh">Collection <span>' + (nCity ? nCity + (nCity === 1 ? ' city' : ' cities') : '') + '</span></h4>' + (total ? COLSEARCH : '') + '<div class="fcol" id="colList">' + colHtml("", fc, colOpt) + '</div>' :
         (NOTRIP ? '' : '<h4 class="fh">' + esc(CITY.name) + ' <span>' + ps.length + ' / ' + COLLECT.length + '</span></h4>') +
         (NOTRIP ? '' : ps.length ? ps.map(function(x){ var pl = BYID[x]; return '<div class="fplace"><span>' + pl.e + '</span><div><b>' + pl.n + '</b><small>' + CATS[pl.c].name + '</small></div>' + (done[x] ? '<em>you too</em>' : '') + '</div>'; }).join("") : '<p class="fempty">Nothing collected here yet.</p>') +
         '<p class="tip" style="margin-top:12px">The full collection shows up once ' + name + ' opens the updated app.</p>') +
