@@ -312,6 +312,10 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 .fhead img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex-shrink:0}
 .fhead small{display:block;font-size:13.5px;color:var(--muted);margin-top:3px}
 .panel .stats div{box-shadow:none;background:var(--soft)}
+.frank{display:inline-flex;align-items:center;gap:5px;margin-right:10px;font-weight:700;color:var(--ink)}
+.frank .rbadge{width:20px;height:20px}
+.colitem em{margin-left:auto;flex-shrink:0;font-style:normal;font-size:11px;font-weight:700;color:var(--green-deep);background:var(--green-soft);padding:3px 8px;border-radius:99px;white-space:nowrap}
+.fcol .colcity{background:var(--soft)}
 .fh{margin:22px 2px 10px;font-size:17px;font-weight:800;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:baseline}
 .fh span{font-size:13px;font-weight:700;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -865,7 +869,7 @@ html[data-theme=dark]{background:#0F0F12;color-scheme:dark;
   <div id="tripBody"></div>
   <div class="group" id="acctH"><h2>Account</h2></div>
   <div id="accountBody"></div>
-  <footer><button id="reset"></button><div id="ver">Collectrip version 3.9</div></footer>
+  <footer><button id="reset"></button><div id="ver">Collectrip version 4.0</div></footer>
 </section>
 </div>
 
@@ -996,26 +1000,29 @@ function main(CITY, PHOTOS, CATALOG){
         return '<div class="rrow' + (i === r ? " cur" : "") + (i > r ? " locked" : "") + '">' + badgeSvg(i) + '<div class="mi"><b>' + g[0] + '</b><small>' +
           (i === 0 ? 'Where everyone starts' : g[1] + ' collectibles') + '</small></div>' + (i === r ? '<em class="curtag">You</em>' : i < r ? '<span class="rdone">\u2713</span>' : '') + '</div>'; }).join("") + '</div>');
   }
-  function colHtml(q){
+  function colHtml(q, src, o){            // src: whose collection (yours by default). o.mine marks the ones you have too.
+    src = src || col; o = o || {};
     q = (q || "").trim().toLowerCase();
     var hit = function(t){ return String(t || "").toLowerCase().indexOf(q) >= 0; };
     var by = {};
-    Object.keys(col).forEach(function(id){
-      var c = col[id], whole = !q || hit(c.name) || hit(c.country);          // a city or country match shows everything in it
+    Object.keys(src).forEach(function(id){
+      var c = src[id]; if (!c || !Array.isArray(c.items)) return;
+      var whole = !q || hit(c.name) || hit(c.country);          // a city or country match shows everything in it
       var items = whole ? c.items : c.items.filter(function(it){ return hit(it.n); });
       var films = (c.films || []).filter(function(it){ return whole || hit(it.n) || hit(it.film); });
       if (!items.length && !films.length) return;
-      (by[c.cc] = by[c.cc] || { country: c.country, cc: c.cc, cities: [], n: 0 }).cities.push({ name: c.name, items: items, films: films }); by[c.cc].n += items.length;
+      (by[c.cc] = by[c.cc] || { country: c.country, cc: c.cc, cities: [], n: 0 }).cities.push({ id: id, name: c.name, items: items, films: films }); by[c.cc].n += items.length;
     });
     var list = Object.keys(by).map(function(k){ return by[k]; }).sort(function(x, y){ return y.n - x.n; });
-    if (!list.length) return '<p class="tip">' + (q ? 'Nothing in your collection matches that.' : 'Nothing here yet. Places tagged \u25C6 Collectible in a city guide land here once you collect them.') + '</p>';
+    var too = function(ct, it){ return o.mine && o.mine[ct.id + "|" + it.n] ? '<em>you too</em>' : ''; };
+    if (!list.length) return '<p class="tip">' + (o.empty ? esc(o.empty) : q ? 'Nothing in your collection matches that.' : 'Nothing here yet. Places tagged \u25C6 Collectible in a city guide land here once you collect them.') + '</p>';
     return list.map(function(c){
       return '<div class="colc"><span class="fl">' + (/^[A-Z]{2}$/.test(c.cc || "") ? flag(c.cc) : "") + '</span><b>' + esc(c.country) + '</b><em>' + c.n + '</em></div>' +
         c.cities.map(function(ct){
           return '<details class="colcity"' + (q ? " open" : "") + '><summary><b>' + esc(ct.name) + '</b><small>' + (q ? (ct.items.length + ct.films.length) + ' found' : ct.items.length + ' collected' + (ct.films.length ? ' \u00B7 ' + ct.films.length + ' film' : '')) + '</small><span class="chev">\u203A</span></summary>' +
-            ct.items.map(function(it){ return '<div class="colitem"><span>' + esc(it.e || "") + '</span><div><b>' + esc(it.n) + '</b><small>' + fmtDate(it.at) + '</small></div></div>'; }).join("") +
+            ct.items.map(function(it){ return '<div class="colitem"><span>' + esc(it.e || "") + '</span><div><b>' + esc(it.n) + '</b><small>' + fmtDate(it.at) + '</small></div>' + too(ct, it) + '</div>'; }).join("") +
             (ct.films.length ? '<div class="colsub">\uD83C\uDFAC Film locations</div>' + ct.films.map(function(it){
-              return '<div class="colitem"><span>' + esc(it.e || "") + '</span><div><b>' + esc(it.n) + '</b><small>' + esc(it.film) + ' \u00B7 ' + fmtDate(it.at) + '</small></div></div>'; }).join("") : '') + '</details>'; }).join("");
+              return '<div class="colitem"><span>' + esc(it.e || "") + '</span><div><b>' + esc(it.n) + '</b><small>' + esc(it.film) + ' \u00B7 ' + fmtDate(it.at) + '</small></div>' + too(ct, it) + '</div>'; }).join("") : '') + '</details>'; }).join("");
     }).join("");
   }
   function openCollection(){
@@ -1787,7 +1794,7 @@ function main(CITY, PHOTOS, CATALOG){
   }
   function pushAll(){
     return ensureSession().then(function(se){
-      return api("POST", "profiles?on_conflict=id", { id: se.uid, name: (profile.name || "").slice(0, 30), photo: profile.photo || "", trip: NOTRIP ? "" : CITY.id, updated_at: new Date().toISOString() }, "resolution=merge-duplicates,return=minimal");
+      return api("POST", "profiles?on_conflict=id", { id: se.uid, name: (profile.name || "").slice(0, 30), photo: profile.photo || "", trip: NOTRIP ? "" : CITY.id, col: col, updated_at: new Date().toISOString() }, "resolution=merge-duplicates,return=minimal");
     }).then(function(){ return NOTRIP ? null : reconcile("checks", "place", { q: "city=eq." + CITY.id, k: "city", v: CITY.id }, done); })
       .then(function(){ return reconcile("visited", "country", null, been); });
   }
@@ -2001,7 +2008,7 @@ function main(CITY, PHOTOS, CATALOG){
       if (!ids.length) { friends = []; saveFriends(); return friends; }
       var f = inList(ids);
       return Promise.all([
-        api("GET", "profiles?select=id,name,photo,trip&id=" + f),
+        api("GET", "profiles?select=id,name,photo,trip,col&id=" + f),
         api("GET", "checks?select=user_id,place&city=eq." + CITY.id + "&user_id=" + f),
         api("GET", "visited?select=user_id,country&user_id=" + f)
       ]).then(function(res){
@@ -2009,7 +2016,7 @@ function main(CITY, PHOTOS, CATALOG){
         res[0].forEach(function(x){ pb[x.id] = x; });
         res[1].forEach(function(x){ (cb[x.user_id] = cb[x.user_id] || []).push(x.place); });
         res[2].forEach(function(x){ (vb[x.user_id] = vb[x.user_id] || []).push(x.country); });
-        friends = ids.map(function(id){ var x = pb[id] || {}; return { id: id, name: x.name || "", photo: okPhoto(x.photo), trip: x.trip || "", places: cb[id] || [], countries: vb[id] || [] }; });
+        friends = ids.map(function(id){ var x = pb[id] || {}; return { id: id, name: x.name || "", photo: okPhoto(x.photo), trip: x.trip || "", col: x.col && typeof x.col === "object" && !Array.isArray(x.col) ? x.col : null, places: cb[id] || [], countries: vb[id] || [] }; });
         saveFriends(); return friends;
       });
     });
@@ -2072,12 +2079,17 @@ function main(CITY, PHOTOS, CATALOG){
     var ps = fPlaces(f), cs = fCountries(f).map(function(c){ return CBY[c]; }).sort(function(a, b){ return a.n.localeCompare(b.n); });
     var pct = COUNTRIES.length ? cs.length / COUNTRIES.length * 100 : 0;
     var name = esc(f.name || "Friend");
-    openPanel('<div class="sheet-body panel"><div class="fhead"><img alt="" src="' + mAvatar(f) + '"><div><h3>' + name + '</h3><small>' + tripLabel(f) + '</small></div></div>' +
-      '<div class="stats"><div><b>' + ps.length + '</b><span>' + (NOTRIP ? "places here" : esc(CITY.name) + " places") + '</span></div><div><b>' + cs.length + '</b><span>countries</span></div><div><b>' + (pct > 0 && pct < 10 ? pct.toFixed(1) : Math.round(pct)) + '%</b><span>of the world</span></div></div>' +
+    var fc = f.col, total = fc ? Object.keys(fc).reduce(function(n, k){ return n + ((fc[k] && fc[k].items) || []).length; }, 0) : ps.length;
+    var nCity = fc ? Object.keys(fc).filter(function(k){ return fc[k] && ((fc[k].items || []).length || (fc[k].films || []).length); }).length : 0;
+    var mine = {}; Object.keys(col).forEach(function(k){ col[k].items.concat(col[k].films || []).forEach(function(it){ mine[k + "|" + it.n] = 1; }); });
+    openPanel('<div class="sheet-body panel"><div class="fhead"><img alt="" src="' + mAvatar(f) + '"><div><h3>' + name + '</h3><small>' + (fc ? '<span class="frank">' + badgeSvg(rankOf(total)) + GRANKS[rankOf(total)][0] + '</span>' : '') + tripLabel(f) + '</small></div></div>' +
+      '<div class="stats"><div><b>' + total + '</b><span>' + (fc ? "collected" : NOTRIP ? "places here" : esc(CITY.name) + " places") + '</span></div><div><b>' + cs.length + '</b><span>countries</span></div><div><b>' + (pct > 0 && pct < 10 ? pct.toFixed(1) : Math.round(pct)) + '%</b><span>of the world</span></div></div>' +
+      (fc ? '<h4 class="fh">Collection <span>' + (nCity ? nCity + (nCity === 1 ? ' city' : ' cities') : '') + '</span></h4><div class="fcol">' + colHtml("", fc, { mine: mine, empty: (f.name || "Your friend") + " hasn't collected anything yet." }) + '</div>' :
+        (NOTRIP ? '' : '<h4 class="fh">' + esc(CITY.name) + ' <span>' + ps.length + ' / ' + COLLECT.length + '</span></h4>') +
+        (NOTRIP ? '' : ps.length ? ps.map(function(x){ var pl = BYID[x]; return '<div class="fplace"><span>' + pl.e + '</span><div><b>' + pl.n + '</b><small>' + CATS[pl.c].name + '</small></div>' + (done[x] ? '<em>you too</em>' : '') + '</div>'; }).join("") : '<p class="fempty">Nothing collected here yet.</p>') +
+        '<p class="tip" style="margin-top:12px">The full collection shows up once ' + name + ' opens the updated app.</p>') +
       '<h4 class="fh">Countries <span>' + cs.length + '</span></h4>' +
       (cs.length ? '<div class="chips">' + cs.map(function(c){ return '<span class="pill">' + flag(c.id) + ' ' + c.n + '</span>'; }).join("") + '</div>' : '<p class="fempty">No countries marked yet.</p>') +
-      (NOTRIP ? '' : '<h4 class="fh">' + esc(CITY.name) + ' <span>' + ps.length + ' / ' + COLLECT.length + '</span></h4>') +
-      (NOTRIP ? '' : ps.length ? ps.map(function(x){ var pl = BYID[x]; return '<div class="fplace"><span>' + pl.e + '</span><div><b>' + pl.n + '</b><small>' + CATS[pl.c].name + '</small></div>' + (done[x] ? '<em>you too</em>' : '') + '</div>'; }).join("") : '<p class="fempty">Nothing collected here yet.</p>') +
       '<button class="gleave" data-rm="' + esc(f.id) + '">Remove friend</button></div>');
   }
   function removeFriend(id){
