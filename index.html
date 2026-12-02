@@ -20,6 +20,8 @@
     [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function(m){ m.setAttribute("content", /\bwel\b/.test(document.documentElement.className) ? (dark ? "#2A1E1E" : "#FFEBDD") : dark ? "#0F0F12" : "#F4F4F7"); });
   };
   document.documentElement.className += " wel";
+  // From the home screen the page starts below the clock bar, so its middle is lower than the screen's: lift the launch logo by half that bar.
+  try { if (navigator.standalone) document.documentElement.style.setProperty("--up", Math.max(0, Math.min(40, (screen.height - window.innerHeight) / 2)) + "px"); } catch(e){}
   window.applyTheme(t);
   window.endWelcome = function(){
     document.documentElement.className = document.documentElement.className.replace(/\s*\bwel\b/g, "");
@@ -622,7 +624,7 @@ header{padding-top:24px}
 #splash,#gate{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
   background:linear-gradient(#FFEBDD,rgba(255,235,221,0) 130px),radial-gradient(120% 140% at 100% 0%,#FFD9C2 0%,rgba(255,217,194,0) 55%),radial-gradient(120% 140% at 0% 100%,#D6DCFF 0%,rgba(214,220,255,0) 60%),linear-gradient(135deg,#FFF1E6,#F3EEFF)}
 #splash{z-index:100;transition:opacity .3s}
-#splash img{width:25vw;max-width:130px;height:auto;display:block}
+#splash img{width:25vw;max-width:130px;height:auto;display:block;transform:translateY(calc(-1 * var(--up,0px)))}
 #splash.gone{opacity:0;pointer-events:none}
 [data-theme=dark] #splash,[data-theme=dark] #gate{background:linear-gradient(#2A1E1E,rgba(42,30,30,0) 130px),radial-gradient(120% 140% at 100% 0%,rgba(255,150,105,.26) 0%,rgba(255,150,105,0) 55%),radial-gradient(120% 140% at 0% 100%,rgba(120,130,255,.28) 0%,rgba(120,130,255,0) 60%),linear-gradient(135deg,#1B1719,#171629)}
 [data-theme=dark] #splash img,[data-theme=dark] #gate .glogo{filter:brightness(0) invert(1)}
@@ -881,7 +883,7 @@ html[data-theme=dark]{background:#0F0F12;color-scheme:dark;
   <div id="tripBody"></div>
   <div class="group" id="acctH"><h2>Account</h2></div>
   <div id="accountBody"></div>
-  <footer><button id="reset"></button><div id="ver">Collectrip version 4.0</div></footer>
+  <footer><button id="reset"></button><div id="ver">Collectrip version 4.1</div></footer>
 </section>
 </div>
 
