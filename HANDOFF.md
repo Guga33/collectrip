@@ -16,12 +16,14 @@ It is a home-screen web app, not an App Store app. On an iPhone: open the link i
 
 ## Where things stand
 
-**Live: version 3.9** (the number at the bottom of Profile), published 2 December 2026. Nothing is waiting to be published; `main` and the local branch `round` are the same. Guga is in Prague for about a week from 3 December and will not be in touch.
+**Live: version 4.0** (the number at the bottom of Profile), published 2 December 2026. Nothing is waiting to be published; `main` and the local branch `round` are the same. Guga is in Prague for about a week from 3 December and will not be in touch.
 
 - 3.7: rounded rank badges, five redesigned intro cards (small scenes built from real pieces of the app), drawn green diamond on "Collectible" tags.
 - 3.8: the strip behind the iPhone clock takes the welcome colour while the launch, intro or welcome screen is up (`html.wel`, theme-color and html background set together; removed when the app starts). NOT confirmed on a real iPhone. An upgraded guide now reloads the app by itself instead of asking to reopen.
 
 - 3.9: the Profile header was broken for anyone without a name (the "empty" class clashed with the centred empty-list style; now "noname"). Google sign-in passes `prompt=select_account`, so it asks which account instead of silently reusing the last one; NOT confirmed on a phone. The Google first name is offered in Edit profile. Guga's own Google account was being asked for a passkey: that is Google's security check, not the app ("Try another way" on Google's screen).
+
+- 4.0: a friend's page shows their whole collection (all cities, grouped by country, with their rank and total), not only the city you have open. Each person's collection summary is saved in a new `profiles.col` field (`backend/collection.sql`, already run) on every sync, so a friend's full collection only appears after that friend has opened 4.0 once; until then the old one-city view shows with a note. Collection lists (yours and a friend's): tapping a place opens a small window with Open in Maps and Find out more; a friend's list has search; countries fold once there are more than 8 cities. Friends see collection dates (Guga was asked twice and did not object). NOT tested between two real phones.
 
 **Generator (deployment 13):**
 - Film search includes TV series; a location no longer needs its own Wikipedia page (position from Wikipedia, then OpenStreetMap by name, then the AI's coordinates with a 500 m circle; over 80 km from the city is dropped).
@@ -105,7 +107,7 @@ Get Guga's report on Covington after he reopens it (it should say "guide updated
 ## How to ship an update
 
 1. Edit files in `C:\Claude code\collectrip`. Do visual work on a local branch.
-2. Bump the version text in `index.html` ("Collectrip version X.Y") and `VERSION` in `sw.js` (currently `collectrip-v40`).
+2. Bump the version text in `index.html` ("Collectrip version X.Y") and `VERSION` in `sw.js` (currently `collectrip-v41`).
 3. Show Guga a screenshot, wait for yes, then merge to `main` and `git push`. Live in about a minute.
 4. The app always checks the server for a new copy, so reopening picks it up.
 
@@ -143,7 +145,7 @@ How it works: three Gemini calls in parallel (sights, food plus Good to know, fi
 | `icons/` | App icons |
 | `tools/fetch_photos.py`, `tools/fetch_coords.py`, `tools/add_film.py` | Data builders |
 | `tools/brand/` | Icon and launch image scripts |
-| `backend/schema.sql`, `friends.sql`, `notify.sql`, `cities.sql` | Database set-up, in that order |
+| `backend/schema.sql`, `friends.sql`, `notify.sql`, `cities.sql`, `collection.sql` | Database set-up, in that order |
 | `backend/functions/make-city/index.ts` | The city generator |
 | `privacy.html` | Privacy page |
 
