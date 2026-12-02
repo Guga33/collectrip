@@ -8,6 +8,32 @@
   country: "Czechia",
   cc: "CZ",
   flag: "🇨🇿",
+  good: {
+    "facts": [
+      "Prague Castle is the largest ancient castle complex in the world. It is closer to a small town than a single building.",
+      "The Astronomical Clock has been running since 1410. It is the oldest one in the world that still works.",
+      "Czechs drink more beer per person than any other country. A beer often costs less than a bottle of water.",
+      "Tradition says the first stone of Charles Bridge was laid in 1357, on 9 July at 5:31 in the morning. Written out, 1-3-5-7-9-7-5-3-1 reads the same both ways.",
+      "Prague is called the City of a Hundred Spires. People who counted found more than 500.",
+      "The narrowest street in Prague is about 50 cm wide and has its own traffic light, so two people do not get stuck in the middle.",
+      "The Dancing House is nicknamed Fred and Ginger, after the dancers Fred Astaire and Ginger Rogers."
+    ],
+    "tips": [
+      "The money is the Czech koruna (CZK), not the euro. Cards work almost everywhere.",
+      "Never change money on the street, and skip the exchange offices around Old Town Square. If a card machine asks, choose to pay in CZK.",
+      "Trams and metro use one ticket, sold by time: 30 minutes, 90 minutes, 24 hours or 72 hours. You can pay by card on the tram.",
+      "Use Bolt or Uber instead of taxis waiting on the street.",
+      "Tap water is safe to drink.",
+      "Tip about 10% in restaurants if the service was good. In pubs, rounding up is enough.",
+      "Restaurants right on Old Town Square charge a lot for the view. Two streets away the prices drop.",
+      "Trdelník, the chimney cake sold everywhere, is tasty but not an old Czech tradition. Try it once and move on to the real pastries."
+    ],
+    "basics": [
+      "Hello: Dobrý den. Thank you: Děkuji. Cheers: Na zdraví. A beer, please: Pivo, prosím.",
+      "Emergency number: 112.",
+      "Plugs: type E, 230 V. The usual two round pins used in most of Europe."
+    ]
+  },
   categories: [
     { id: "sights", name: "Sights", icon: "🏰" },
     { id: "museums", name: "Museums", icon: "🖼️" },

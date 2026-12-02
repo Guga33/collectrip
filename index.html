@@ -320,6 +320,26 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 .prow b{display:block;font-size:16.5px}
 .prow small{display:block;font-size:13px;color:var(--muted);margin-top:2px;line-height:1.35}
 
+.pmail{font-size:13px;color:rgba(14,14,18,.55);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acct{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 6px 0;font-size:13.5px;color:var(--muted)}
+.acct button{font-size:13.5px;font-weight:700;color:var(--ink);padding:8px 0 8px 12px}
+.dots{width:44px;height:44px;border-radius:50%;background:var(--card);box-shadow:var(--shadow);display:none;align-items:center;justify-content:center;flex-shrink:0;margin-bottom:4px}
+.dots.show{display:flex}
+.dots svg{width:22px;height:22px;fill:var(--ink)}
+.menu button{display:flex;align-items:center;width:100%;height:56px;padding:0 18px;margin-top:10px;border-radius:17px;background:var(--soft);font-size:16px;font-weight:700;text-align:left}
+.menu button:first-of-type{margin-top:18px}
+.menu button.danger{color:#C4291C}
+.gtk{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:12px 16px;text-align:left}
+.gtk .ic{font-size:22px}
+.gtk .mi{flex:1;min-width:0}
+.gtk b{display:block;font-size:15.5px}
+.gtk small{display:block;font-size:13px;color:var(--muted);margin-top:1px}
+.notrip .gtk{display:none}
+.good h4{margin:22px 0 0;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.good ul{list-style:none;margin:8px 0 0;padding:0}
+.good li{background:var(--soft);border-radius:16px;padding:12px 14px;margin-top:8px;font-size:15px;line-height:1.45}
+.ghero{margin-bottom:2px}
+
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -340,6 +360,8 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
     <div class="bar"><i id="mainBar"></i></div>
     <div class="hero-foot"><span id="left"></span><span>★ Must-dos <b id="mustNum"></b></span></div>
   </section>
+
+  <button class="gtk" id="gtk"><span class="ic">💡</span><span class="mi"><b>Good to know</b><small id="gtkSub"></small></span><span class="chev">›</span></button>
 
   <div class="seg zone" id="zone">
     <button data-z="center">🚶 Center</button>
@@ -383,7 +405,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 </section>
 
 <section class="view" id="v-group">
-  <header><div><div class="brand"><i></i>Collectrip</div><h1>Group</h1></div></header>
+  <header><div><div class="brand"><i></i>Collectrip</div><h1>Group</h1></div><button class="dots" id="gMenu" aria-label="Group options"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></header>
   <div id="groupBody"></div>
 </section>
 
@@ -391,7 +413,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
   <header><div><div class="brand"><i></i>Collectrip</div><h1>Profile</h1></div></header>
   <div class="pcard">
     <div class="pavatar"><img id="pImg" alt=""></div>
-    <div class="pinfo"><div class="pname" id="pNameText"></div><div class="prank" id="pRank"></div></div>
+    <div class="pinfo"><div class="pname" id="pNameText"></div><div class="pmail" id="pMail"></div><div class="prank" id="pRank"></div></div>
     <button class="pedit" id="pEdit">Edit</button>
   </div>
   <div class="stats">
@@ -404,7 +426,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
   <div id="friendsBody"></div>
   <div class="group"><h2>Your trip</h2></div>
   <div id="tripBody"></div>
-  <div class="group"><h2>Account</h2></div>
+  <div class="group" id="acctH"><h2>Account</h2></div>
   <div id="accountBody"></div>
   <footer><button id="reset"></button></footer>
 </section>
@@ -447,6 +469,12 @@ function main(CITY, PHOTOS, CATALOG){
   var CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
   $("city").textContent = NOTRIP ? "Explore" : CITY.name;
+  if (CITY.good) $("gtkSub").textContent = "Fun facts and tips for " + CITY.name; else $("gtk").style.display = "none";
+  $("gtk").addEventListener("click", function(){
+    var g = CITY.good, li = function(a){ return '<ul>' + a.map(function(x){ return '<li>' + x + '</li>'; }).join("") + '</ul>'; };
+    openPanel('<div class="sheet-body panel good"><h3>Good to know</h3><p class="tip">' + CITY.name + ' in two minutes.</p>' +
+      '<h4>Fun facts</h4>' + li(g.facts) + '<h4>Tips</h4>' + li(g.tips) + '<h4>Basics</h4>' + li(g.basics) + '</div>');
+  });
   if (NOTRIP) $("v-explore").classList.add("notrip");
   [].forEach.call(document.querySelectorAll(".brand"), function(b){ b.classList.toggle("on", !NOTRIP); });   // green = on a trip, gray = not travelling
 
@@ -668,6 +696,9 @@ function main(CITY, PHOTOS, CATALOG){
     else if (t.closest("#eChange")) $("file").click();
     else if (t.closest("#eRemove")) ask("Remove your photo?", "Your profile will show your initial instead.", "Remove", function(){ profile.photo = ""; saveProfile(); renderProfile(); paintEdit(); });
     else if (t.closest("#eDone")) closeSheet();
+    else if (t.closest("#gShare")) shareGroup();
+    else if (t.closest("#gmInvite")) openInvite();
+    else if (t.closest("#gmLeave")) { closeSheet(); leaveGroup(); }
     else if (t.closest("#fShare")) shareMyCode();
     else if (t.closest("#fAdd")) addFriend();
     else if (t.closest("[data-rm]")) removeFriend(t.closest("[data-rm]").getAttribute("data-rm"));
@@ -923,9 +954,11 @@ function main(CITY, PHOTOS, CATALOG){
   function renderAccount(){
     var el = $("accountBody");
     if (session && session.anon === false && session.uid) {
-      el.innerHTML = '<div class="member trip"><span class="tflag">\u2705</span><div class="mi"><b>Signed in</b><small>' + esc(session.email || "Google account") + '</small></div></div>' +
-        '<button class="gbtn soft" id="signOut" style="margin-top:10px">Sign out</button>';
+      $("acctH").style.display = "none";
+      $("pMail").textContent = session.email || "";
+      el.innerHTML = '<div class="acct"><span>Signed in with Google</span><button id="signOut">Sign out</button></div>';
     } else {
+      $("acctH").style.display = ""; $("pMail").textContent = "";
       el.innerHTML = '<div class="gcard"><h3>Keep your collection safe</h3><p>Right now everything is saved only on this phone. Sign in and it comes back if you reinstall the app or change phones.</p>' +
         (googleOn ? '<button class="gbtn" id="signGoogle">Continue with Google</button>' : '<p class="gnote" style="text-align:left;margin:12px 0 0">Sign-in is being set up and will appear here.</p>') + '</div>';
     }
@@ -1052,6 +1085,7 @@ function main(CITY, PHOTOS, CATALOG){
   }
   function renderGroup(){
     var el = $("groupBody");
+    $("gMenu").classList.toggle("show", !!group && !NOTRIP);
     if (NOTRIP) {
       el.innerHTML = '<div class="gcard"><h3>Choose a trip first</h3><p>Groups are made for a city. Pick where you are travelling, then invite people to it.</p><button class="gbtn" id="gPick">Choose a city</button></div>';
       return;
@@ -1065,11 +1099,15 @@ function main(CITY, PHOTOS, CATALOG){
       return;
     }
     var total = COLLECT.length, valid = {}; COLLECT.forEach(function(p){ valid[p.id] = 1; });
-    var me = session && session.uid;
+    var me = session && session.uid, any = {};
+    COLLECT.forEach(function(p){ if (done[p.id]) any[p.id] = 1; });
+    group.members.forEach(function(m){ if (m.id !== me) m.places.forEach(function(x){ if (valid[x]) any[x] = 1; }); });
+    var together = Object.keys(any).length;
     el.innerHTML =
-      '<div class="codecard"><small>Invite code for ' + esc(CITY.name) + '</small><div class="code">' + esc(group.code) + '</div>' +
-      '<small>' + group.members.length + ' of 4 people</small>' +
-      (group.members.length < 4 ? '<button class="gbtn" id="gShare">Invite someone</button>' : '') + '</div>' +
+      '<section class="hero ghero"><div class="hero-top"><span class="rank">\uD83D\uDC65 ' + group.members.length + ' of 4 people</span><span class="who">' + esc(CITY.name) + ' group</span></div>' +
+      '<div class="big"><b>' + together + '</b><span>/ ' + total + ' together</span></div>' +
+      '<div class="bar"><i style="width:' + (total ? together / total * 100 : 0) + '%"></i></div>' +
+      '<div class="hero-foot"><span>Places at least one of you has collected</span></div></section>' +
       group.members.map(function(m){
         var mine = m.id === me;
         var n = mine ? count(COLLECT) : m.places.filter(function(x){ return valid[x]; }).length;
@@ -1078,9 +1116,32 @@ function main(CITY, PHOTOS, CATALOG){
           '<div class="mbar"><i style="width:' + (total ? n / total * 100 : 0) + '%"></i></div></div>' +
           '<div class="mnum">' + n + '<small> / ' + total + '</small></div></div>';
       }).join("") +
-      '<p class="gnote">Everyone sees the same places. Check marks are personal: marking a place only counts for you.</p>' +
-      '<button class="gleave" id="gLeave">Leave group</button>';
+      (group.members.length < 4 ? '<button class="gbtn soft" id="gInvite">Invite someone</button>' : '');
   }
+  function openInvite(){
+    openPanel('<div class="sheet-body panel"><h3>Invite someone</h3><p class="tip">Send this code. They open Collectrip, go to the Group tab and type it in.</p>' +
+      '<div class="codecard"><small>Invite code for ' + esc(CITY.name) + '</small><div class="code">' + esc(group.code) + '</div><small>' + group.members.length + ' of 4 people</small></div>' +
+      '<button class="collect" id="gShare">Share invite</button></div>');
+  }
+  function openGroupMenu(){
+    openPanel('<div class="sheet-body panel menu"><h3>Group options</h3>' +
+      (group.members.length < 4 ? '<button id="gmInvite">Invite someone</button>' : '') +
+      '<button class="danger" id="gmLeave">Leave group</button></div>');
+  }
+  function shareGroup(){
+    var text = "Join my Collectrip group for " + CITY.name + ". Open https://guga33.github.io/collectrip/ , go to the Group tab and enter the code " + group.code;
+    if (navigator.share) navigator.share({ text: text }).catch(function(){});
+    else if (navigator.clipboard) navigator.clipboard.writeText(text).then(function(){ toast("Invite copied"); }, function(){ toast("Code: " + group.code); });
+    else toast("Code: " + group.code);
+  }
+  function leaveGroup(){
+    ask("Leave this group?", "The others will no longer see your check marks. Your own check marks stay on your phone.", "Leave", function(){
+      var gid = group.id;
+      api("POST", "rpc/leave_group", { p_group: gid }).then(function(){ group = null; saveGroup(); groupChanged(); toast("You left the group"); },
+        function(){ toast("That didn't work. Check your connection and try again."); });
+    });
+  }
+  $("gMenu").addEventListener("click", function(){ if (group) openGroupMenu(); });
   function groupChanged(){ renderGroup(); paintWho(); renderList(); }
   function refreshGroup(quiet){
     return runSync().then(loadGroup).then(groupChanged, function(){ if (!quiet) toast("Can't reach the server. Check your connection."); });
@@ -1105,18 +1166,7 @@ function main(CITY, PHOTOS, CATALOG){
           return loadGroup().then(function(){ toast("You're in"); });
         });
       });
-    } else if (e.target.closest("#gShare")) {
-      var text = "Join my Collectrip group for " + CITY.name + ". Open https://guga33.github.io/collectrip/ , go to the Group tab and enter the code " + group.code;
-      if (navigator.share) navigator.share({ text: text }).catch(function(){});
-      else if (navigator.clipboard) navigator.clipboard.writeText(text).then(function(){ toast("Invite copied"); }, function(){ toast("Code: " + group.code); });
-      else toast("Code: " + group.code);
-    } else if (e.target.closest("#gLeave")) {
-      ask("Leave this group?", "The others will no longer see your check marks. Your own check marks stay on your phone.", "Leave", function(){
-        var gid = group.id;
-        api("POST", "rpc/leave_group", { p_group: gid }).then(function(){ group = null; saveGroup(); groupChanged(); toast("You left the group"); },
-          function(){ toast("That didn't work. Check your connection and try again."); });
-      });
-    }
+    } else if (e.target.closest("#gInvite")) openInvite();
   });
   $("groupBody").addEventListener("keydown", function(e){ if (e.key === "Enter" && e.target.id === "gCode") { e.target.blur(); $("gJoin").click(); } });
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) refreshGroup(true); });
