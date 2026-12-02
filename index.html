@@ -540,6 +540,9 @@ header{padding-top:24px}
 .rrow.cur{box-shadow:0 0 0 2px var(--ink)}
 .rrow.locked b{color:var(--muted)}
 .rdone{color:var(--green-deep);font-weight:800;font-size:17px;padding-right:4px}
+.colsearch{margin-top:14px}
+.colsearch .search{background:var(--soft);box-shadow:none}
+.colsearch .qx{background:var(--card)}
 .colc{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:17px}
 .colc .fl{font-size:22px}
 .colc b{flex:1;font-weight:800;letter-spacing:-.02em}
@@ -845,16 +848,31 @@ function main(CITY, PHOTOS, CATALOG){
         return '<div class="rrow' + (i === r ? " cur" : "") + (i > r ? " locked" : "") + '">' + badgeSvg(i, i > r) + '<div class="mi"><b>' + g[0] + '</b><small>' +
           (i === 0 ? 'Where everyone starts' : g[1] + ' collectibles') + '</small></div>' + (i === r ? '<em class="curtag">You</em>' : i < r ? '<span class="rdone">\u2713</span>' : '') + '</div>'; }).join("") + '</div>');
   }
-  function openCollection(){
-    var by = {}; Object.keys(col).forEach(function(id){ var c = col[id]; (by[c.cc] = by[c.cc] || { country: c.country, cc: c.cc, cities: [], n: 0 }).cities.push(c); by[c.cc].n += c.items.length; });
-    var list = Object.keys(by).map(function(k){ return by[k]; }).sort(function(a, b){ return b.n - a.n; });
-    openPanel('<div class="sheet-body panel"><h3>Your collection</h3>' + (list.length ? list.map(function(c){
+  function colHtml(q){
+    q = (q || "").trim().toLowerCase();
+    var hit = function(t){ return String(t || "").toLowerCase().indexOf(q) >= 0; };
+    var by = {};
+    Object.keys(col).forEach(function(id){
+      var c = col[id], whole = !q || hit(c.name) || hit(c.country);          // a city or country match shows everything in it
+      var items = whole ? c.items : c.items.filter(function(it){ return hit(it.n); });
+      if (!items.length) return;
+      (by[c.cc] = by[c.cc] || { country: c.country, cc: c.cc, cities: [], n: 0 }).cities.push({ name: c.name, items: items }); by[c.cc].n += items.length;
+    });
+    var list = Object.keys(by).map(function(k){ return by[k]; }).sort(function(x, y){ return y.n - x.n; });
+    if (!list.length) return '<p class="tip">' + (q ? 'Nothing in your collection matches that.' : 'Nothing here yet. Places tagged \u25C6 Collectible in a city guide land here once you collect them.') + '</p>';
+    return list.map(function(c){
       return '<div class="colc"><span class="fl">' + (/^[A-Z]{2}$/.test(c.cc || "") ? flag(c.cc) : "") + '</span><b>' + esc(c.country) + '</b><em>' + c.n + '</em></div>' +
         c.cities.map(function(ct){
-          return '<details class="colcity"><summary><b>' + esc(ct.name) + '</b><small>' + ct.items.length + ' collected</small><span class="chev">\u203A</span></summary>' +
+          return '<details class="colcity"' + (q ? " open" : "") + '><summary><b>' + esc(ct.name) + '</b><small>' + ct.items.length + (q ? ' found' : ' collected') + '</small><span class="chev">\u203A</span></summary>' +
             ct.items.map(function(it){ return '<div class="colitem"><span>' + esc(it.e || "") + '</span><div><b>' + esc(it.n) + '</b><small>' + fmtDate(it.at) + '</small></div></div>'; }).join("") + '</details>'; }).join("");
-    }).join("") : '<p class="tip">Nothing here yet. Places tagged \u25C6 Collectible in a city guide land here once you collect them.</p>') + '</div>');
+    }).join("");
   }
+  function openCollection(){
+    openPanel('<div class="sheet-body panel"><h3>Your collection</h3>' +
+      (totalK() ? '<div class="searchwrap colsearch"><input class="search" id="colQ" type="text" inputmode="search" enterkeyhint="search" placeholder="Search a place, city or country" autocomplete="off" autocorrect="off" spellcheck="false"><button class="qx" id="colQx" aria-label="Clear search" hidden>&#10005;</button></div>' : '') +
+      '<div id="colList">' + colHtml("") + '</div></div>');
+  }
+
   function count(list){ return list.filter(function(p){ return done[p.id]; }).length; }
   function inZone(p){ return ui.zone === "all" || CATS[p.c].finder || (ui.zone === "out") === (p.z === "out"); }
   function inCat(id){ return CITY.places.filter(function(p){ return p.c === id && inZone(p); }); }
@@ -1124,12 +1142,14 @@ function main(CITY, PHOTOS, CATALOG){
     else if (t.closest("#fAdd")) addFriend();
     else if (t.closest("[data-rm]")) removeFriend(t.closest("[data-rm]").getAttribute("data-rm"));
     else if (t.closest("[data-sug]")) pickSug(+t.closest("[data-sug]").getAttribute("data-sug"));
+    else if (t.closest("#colQx")) { $("colQ").value = ""; $("colQx").hidden = true; $("colList").innerHTML = colHtml(""); $("colQ").focus(); }
     else if (t.closest("#cityGo")) makeCity();
     else if (t.closest("[data-dbcity]")) { var did = t.closest("[data-dbcity]").getAttribute("data-dbcity"); fetchCity(did).then(function(){ setTrip(did); }, function(){ toast("Couldn't load that city. Check your connection."); }); }
     else if (t.closest("[data-trip]")) { var tid = t.closest("[data-trip]").getAttribute("data-trip"); if (tid === CITY.id) closeSheet(); else setTrip(tid); }
   });
   $("sheetScroll").addEventListener("input", function(e){
     if (e.target.id === "cityQ") { suggest(e.target.value); return; }
+    if (e.target.id === "colQ") { $("colList").innerHTML = colHtml(e.target.value); $("colQx").hidden = !e.target.value; return; }
     if (e.target.id !== "eName") return;
     profile.name = e.target.value.trim(); saveProfile(); renderProfile(); paintEdit();
   });
@@ -1137,6 +1157,7 @@ function main(CITY, PHOTOS, CATALOG){
     if (e.key !== "Enter") return;
     if (e.target.id === "eName") e.target.blur();
     if (e.target.id === "cityQ") { e.target.blur(); makeCity(); }
+    if (e.target.id === "colQ") e.target.blur();
     if (e.target.id === "fCode") { e.target.blur(); addFriend(); }
   });
   $("scrim").addEventListener("click", closeSheet);
