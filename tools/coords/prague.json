@@ -1,0 +1,41 @@
+{
+ "nerudova": "q:Nerudova, Malá Strana, Praha",
+ "illusion": [
+  50.08714,
+  14.42085
+ ],
+ "savoy": "q:Café Savoy, Vítězná, Praha",
+ "imperial": "q:Café Imperial, Na Poříčí, Praha",
+ "mysak": "q:Cukrárna Myšák, Vodičkova, Praha",
+ "strahov-brewery": "Strahov Monastery",
+ "lucerna": "q:Palác Lucerna, Praha",
+ "havelske": "q:Havelské tržiště, Praha",
+ "film-mi-bridge": "Charles Bridge",
+ "film-mi-liechtenstein": "q:Lichtenštejnský palác, U Sovových mlýnů, Praha",
+ "film-mi-museum": "National Museum (Prague)",
+ "film-mi-square": "Old Town Square",
+ "film-am-estates": "Estates Theatre",
+ "film-am-archbishop": "q:Arcibiskupský palác, Hradčanské náměstí, Praha",
+ "film-am-maltese": "q:Maltézské náměstí, Praha",
+ "film-cr-danube": "q:Danube House, Karolinská, Praha",
+ "film-cr-museum": "National Museum (Prague)",
+ "film-cr-pupp": "Grandhotel Pupp",
+ "film-cr-kaiserbad": "q:Císařské lázně, Karlovy Vary",
+ "film-sm-bridge": "Charles Bridge",
+ "film-sm-carlo": "q:Senovážné náměstí 13, Praha",
+ "film-sm-vinohrady": "Vinohrady Theatre",
+ "prague-castle:r": 500,
+ "film-cr-pupp:r": 300,
+ "film-cr-kaiserbad:r": 300,
+ "lobkowicz": "q:Lobkowiczký palác, Jiřská, Praha",
+ "kampa-museum": "q:Museum Kampa, Praha",
+ "dox": [
+  50.1069,
+  14.44685
+ ],
+ "louvre": "q:Café Louvre, Národní, Praha",
+ "tygr": "q:U Zlatého tygra, Husova, Praha",
+ "mucha": "q:Mucha Museum, Panská, Praha",
+ "pruhonice": "q:Zámek Průhonice",
+ "bohemian-switzerland:r": 8000
+}

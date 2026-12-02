@@ -522,6 +522,20 @@ header{padding-top:24px}
 .place.been .check{background:#9A9AA6}
 .place.been .check svg{stroke:#fff}
 .collect.been{background:#8A8A96}
+.askbtns.one{grid-template-columns:1fr}
+.badge.flm,.pill.flm{background:#ECEAFF;color:#4A3FD0}
+.place.seen{background:#F1EFFF;box-shadow:0 0 0 2px #6457F0,var(--shadow)}
+.place.seen .check,.collect.seen{background:#6457F0}
+.place.seen .check svg{stroke:#fff}
+.nest{display:flex;align-items:baseline;justify-content:space-between;margin:8px 4px -2px;font-size:15.5px}
+.nest b{font-weight:800;letter-spacing:-.01em}
+.nest small{font-size:13px;font-weight:700;color:var(--muted)}
+.colsub{margin:10px 0 2px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.colsub+.colitem{border-top:0}
+[data-theme=dark] .badge.flm,[data-theme=dark] .pill.flm{background:#25224A;color:#B4AEFF}
+[data-theme=dark] .place.seen{background:#1F1D3D}
+[data-theme=dark] .collect.seen{color:#fff}
+[data-theme=dark] .collect.seen svg{stroke:#fff}
 .rbadge{width:56px;height:56px;flex-shrink:0;display:block}
 .rankcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-top:10px;padding:12px 14px 12px 12px;background:var(--card);border-radius:18px;box-shadow:var(--shadow)}
 .rankcard .mi{flex:1;min-width:0;display:block}
@@ -732,7 +746,7 @@ html[data-theme=dark]{background:#0F0F12;color-scheme:dark;
   <div id="tripBody"></div>
   <div class="group" id="acctH"><h2>Account</h2></div>
   <div id="accountBody"></div>
-  <footer><button id="reset"></button><div id="ver">Collectrip version 3.2</div></footer>
+  <footer><button id="reset"></button><div id="ver">Collectrip version 3.3</div></footer>
 </section>
 </div>
 
@@ -773,6 +787,9 @@ function main(CITY, PHOTOS, CATALOG){
   var HASK = CITY.places.some(function(p){ return p.k; });
   function isK(p){ return !CATS[p.c].finder && (HASK ? !!p.k : /^(sights|museums)$/.test(p.c)); }
   var COLLECT = CITY.places.filter(isK);
+  function isF(p){ return !!CATS[p.c].film; }                       // film locations: collected too, but counted on their own
+  var FILMS = CITY.places.filter(isF);
+  function kind(p){ return isK(p) ? "done" : isF(p) ? "seen" : "been"; }
   var RANKS = [[100,"👑 " + CITY.name + " legend"],[85,"🏅 " + CITY.name + " pro"],[60,"🧭 Almost a local"],[30,"🥾 Explorer"],[10,"📸 Tourist"],[1,"✨ First stamps"],[0,"🛬 Just landed"]];
   var CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
@@ -807,7 +824,9 @@ function main(CITY, PHOTOS, CATALOG){
     if (NOTRIP) return;
     var items = COLLECT.filter(function(p){ return done[p.id]; }).map(function(p){ return { n: p.n, e: p.e, at: done[p.id] }; })
       .sort(function(a, b){ return b.at - a.at; });
-    if (items.length) col[CITY.id] = { name: CITY.name, country: CITY.country, cc: CITY.cc, items: items }; else delete col[CITY.id];
+    var films = FILMS.filter(function(p){ return done[p.id]; }).map(function(p){ return { n: p.n, e: p.e, at: done[p.id], film: p.film }; })
+      .sort(function(a, b){ return b.at - a.at; });
+    if (items.length || films.length) col[CITY.id] = { name: CITY.name, country: CITY.country, cc: CITY.cc, items: items, films: films }; else delete col[CITY.id];
     try { localStorage.setItem(COLKEY, JSON.stringify(col)); } catch(e){}
   }
   function totalK(){ return Object.keys(col).reduce(function(n, id){ return n + col[id].items.length; }, 0); }
@@ -837,9 +856,9 @@ function main(CITY, PHOTOS, CATALOG){
     $("rankCard").innerHTML = badgeSvg(r) + '<span class="mi"><small>Your rank</small><b>' + GRANKS[r][0] + '</b>' +
       '<span class="mbar"><i style="width:' + pct + '%"></i></span>' +
       '<small>' + (next ? (next[1] - n) + ' more to ' + next[0] : 'The highest rank there is') + '</small></span><span class="chev">\u203A</span>';
-    var cities = Object.keys(col), countries = {}; cities.forEach(function(id){ countries[col[id].cc] = 1; });
+    var cities = Object.keys(col), countries = {}, nf = 0; cities.forEach(function(id){ countries[col[id].cc] = 1; nf += (col[id].films || []).length; });
     $("colCard").innerHTML = '<span class="tflag">\uD83D\uDDC2\uFE0F</span><span class="mi"><b>' + (n ? n + (n === 1 ? ' collectible' : ' collectibles') : 'Nothing collected yet') + '</b>' +
-      '<small>' + (n ? cities.length + (cities.length === 1 ? ' city' : ' cities') + ' \u00B7 ' + Object.keys(countries).length + (Object.keys(countries).length === 1 ? ' country' : ' countries') : 'Collectibles you find show up here') + '</small></span><span class="chev">\u203A</span>';
+      '<small>' + (n ? cities.length + (cities.length === 1 ? ' city' : ' cities') + ' \u00B7 ' + Object.keys(countries).length + (Object.keys(countries).length === 1 ? ' country' : ' countries') + (nf ? ' \u00B7 ' + nf + ' film' : '') : nf ? nf + (nf === 1 ? ' film location' : ' film locations') : 'Collectibles you find show up here') + '</small></span><span class="chev">\u203A</span>';
   }
   function openRanks(){
     var n = totalK(), r = rankOf(n);
@@ -855,16 +874,19 @@ function main(CITY, PHOTOS, CATALOG){
     Object.keys(col).forEach(function(id){
       var c = col[id], whole = !q || hit(c.name) || hit(c.country);          // a city or country match shows everything in it
       var items = whole ? c.items : c.items.filter(function(it){ return hit(it.n); });
-      if (!items.length) return;
-      (by[c.cc] = by[c.cc] || { country: c.country, cc: c.cc, cities: [], n: 0 }).cities.push({ name: c.name, items: items }); by[c.cc].n += items.length;
+      var films = (c.films || []).filter(function(it){ return whole || hit(it.n) || hit(it.film); });
+      if (!items.length && !films.length) return;
+      (by[c.cc] = by[c.cc] || { country: c.country, cc: c.cc, cities: [], n: 0 }).cities.push({ name: c.name, items: items, films: films }); by[c.cc].n += items.length;
     });
     var list = Object.keys(by).map(function(k){ return by[k]; }).sort(function(x, y){ return y.n - x.n; });
     if (!list.length) return '<p class="tip">' + (q ? 'Nothing in your collection matches that.' : 'Nothing here yet. Places tagged \u25C6 Collectible in a city guide land here once you collect them.') + '</p>';
     return list.map(function(c){
       return '<div class="colc"><span class="fl">' + (/^[A-Z]{2}$/.test(c.cc || "") ? flag(c.cc) : "") + '</span><b>' + esc(c.country) + '</b><em>' + c.n + '</em></div>' +
         c.cities.map(function(ct){
-          return '<details class="colcity"' + (q ? " open" : "") + '><summary><b>' + esc(ct.name) + '</b><small>' + ct.items.length + (q ? ' found' : ' collected') + '</small><span class="chev">\u203A</span></summary>' +
-            ct.items.map(function(it){ return '<div class="colitem"><span>' + esc(it.e || "") + '</span><div><b>' + esc(it.n) + '</b><small>' + fmtDate(it.at) + '</small></div></div>'; }).join("") + '</details>'; }).join("");
+          return '<details class="colcity"' + (q ? " open" : "") + '><summary><b>' + esc(ct.name) + '</b><small>' + (q ? (ct.items.length + ct.films.length) + ' found' : ct.items.length + ' collected' + (ct.films.length ? ' \u00B7 ' + ct.films.length + ' film' : '')) + '</small><span class="chev">\u203A</span></summary>' +
+            ct.items.map(function(it){ return '<div class="colitem"><span>' + esc(it.e || "") + '</span><div><b>' + esc(it.n) + '</b><small>' + fmtDate(it.at) + '</small></div></div>'; }).join("") +
+            (ct.films.length ? '<div class="colsub">\uD83C\uDFAC Film locations</div>' + ct.films.map(function(it){
+              return '<div class="colitem"><span>' + esc(it.e || "") + '</span><div><b>' + esc(it.n) + '</b><small>' + esc(it.film) + ' \u00B7 ' + fmtDate(it.at) + '</small></div></div>'; }).join("") : '') + '</details>'; }).join("");
     }).join("");
   }
   function openCollection(){
@@ -899,13 +921,14 @@ function main(CITY, PHOTOS, CATALOG){
       var ps = inCat(c.id);
       if (!ps.length) { if (ui.cat === c.id) ui.cat = "all"; return; }
       var ks = ps.filter(isK);
+      if (c.film) ks = ps;
       html += c.finder || !ks.length ? chip(c.id, c.icon, c.name) : chip(c.id, c.icon, c.name, count(ks), ks.length);
     });
     var keepScroll = $("cats").scrollLeft;
     $("cats").innerHTML = html;
     $("cats").scrollLeft = keepScroll;
     [].forEach.call(document.querySelectorAll("[data-gc]"), function(el){
-      var ps = inCat(el.dataset.gc).filter(isK); el.textContent = ps.length ? count(ps) + "/" + ps.length : "";
+      var ps = inCat(el.dataset.gc).filter(function(p){ return isK(p) || isF(p); }); el.textContent = ps.length ? count(ps) + "/" + ps.length : "";
     });
   }
   function chip(id, icon, name, d, t){
@@ -915,15 +938,15 @@ function main(CITY, PHOTOS, CATALOG){
 
   function card(p){
     var ph = PHOTOS[p.id] || [], isDone = !!done[p.id], k = isK(p);
-    return '<article class="place' + (isDone ? (k ? " done" : " been") : "") + '" data-id="' + p.id + '">' +
+    return '<article class="place' + (isDone ? " " + kind(p) : "") + '" data-id="' + p.id + '">' +
       '<div class="ph">' + p.e + (ph.length ? '<img loading="lazy" alt="" src="' + ph[0].t + '" onerror="this.remove()">' : '') + '</div>' +
       '<div class="body">' +
-        '<div class="tags">' + (k ? '<span class="badge kol">◆ Collectible</span>' : '') + (p.s ? '<span class="badge must">★ Must</span>' : '') + (p.season ? '<span class="badge">' + p.season + '</span>' : '') + '</div>' +
+        '<div class="tags">' + (k ? '<span class="badge kol">◆ Collectible</span>' : isF(p) ? '<span class="badge flm">🎬 Film location</span>' : '') + (p.s ? '<span class="badge must">★ Must</span>' : '') + (p.season ? '<span class="badge">' + p.season + '</span>' : '') + '</div>' +
         '<div class="name">' + p.n + '</div>' +
         '<div class="meta">' + p.a + minis(p.id) + '</div>' +
         '<div class="blurb">' + p.t + '</div>' +
       '</div>' +
-      '<button class="check" data-check role="checkbox" aria-checked="' + isDone + '" aria-label="' + (k ? "Collect " : "Mark as been to ") + p.n + '">' + CHECK + '</button>' +
+      '<button class="check" data-check role="checkbox" aria-checked="' + isDone + '" aria-label="' + (k || isF(p) ? "Collect " : "Mark as been to ") + p.n + '">' + CHECK + '</button>' +
       '</article>';
   }
   function chainRow(p){
@@ -956,8 +979,16 @@ function main(CITY, PHOTOS, CATALOG){
       }
       if (!ps.length) return;
       shown += ps.length;
-      html += '<div class="group"><h2>' + c.icon + " " + c.name + '</h2>' + (c.finder ? "" : '<span data-gc="' + c.id + '">' + (all.filter(isK).length ? count(all.filter(isK)) + "/" + all.filter(isK).length : "") + '</span>') + '</div>';
+      html += '<div class="group"><h2>' + c.icon + " " + c.name + '</h2>' + (c.finder ? "" : '<span data-gc="' + c.id + '">' + (c.film ? count(all) + "/" + all.length : all.filter(isK).length ? count(all.filter(isK)) + "/" + all.filter(isK).length : "") + '</span>') + '</div>';
       if (c.note) html += '<p class="note">' + c.note + '</p>';
+      if (c.film) {                                                 // one nest per film
+        var films = [];
+        ps.forEach(function(p){ if (films.indexOf(p.film) < 0) films.push(p.film); });
+        films.forEach(function(f){
+          var mine = ps.filter(function(p){ return p.film === f; }), whole = all.filter(function(p){ return p.film === f; });
+          html += '<div class="nest"><b>' + esc(f) + '</b><small>' + count(whole) + '/' + whole.length + '</small></div>' + mine.map(card).join("");
+        });
+      } else
       html += ps.map(c.finder ? chainRow : card).join("");
     });
     if (!shown) {
@@ -987,7 +1018,7 @@ function main(CITY, PHOTOS, CATALOG){
     $("sheetScroll").innerHTML = gal +
       '<div class="sheet-body"><h3>' + p.n + '</h3>' +
       '<div class="sheet-meta"><span class="pill">' + c.icon + " " + c.name + '</span><span class="pill">📍 ' + p.a + '</span>' +
-        (isK(p) ? '<span class="pill kol">◆ Collectible</span>' : '') + (p.s ? '<span class="pill must">★ Must-do</span>' : '') + (p.season ? '<span class="pill season">' + p.season + '</span>' : '') + '</div>' +
+        (isK(p) ? '<span class="pill kol">◆ Collectible</span>' : isF(p) ? '<span class="pill flm">🎬 ' + esc(p.film) + '</span>' : '') + (p.s ? '<span class="pill must">★ Must-do</span>' : '') + (p.season ? '<span class="pill season">' + p.season + '</span>' : '') + '</div>' +
       whoHere(p.id) + '<p class="tip">' + p.t + '</p>' +
       '<div class="acts"><a class="act" target="_blank" rel="noopener" href="' + mapsUrl(p) + '">📍 Open in Maps</a>' +
         '<a class="act" target="_blank" rel="noopener" href="' + imagesUrl(p) + '">🖼️ More photos</a></div>' +
@@ -1008,10 +1039,12 @@ function main(CITY, PHOTOS, CATALOG){
   function paintCollect(){
     var b = $("collect"); if (!b || !ui.sheet) return;
     var d = done[ui.sheet];
-    var k = isK(BYID[ui.sheet]);
-    b.classList.toggle("done", !!d && k); b.classList.toggle("been", !!d && !k);
+    var pl = BYID[ui.sheet], kd = kind(pl), k = kd !== "been";
+    ["done", "seen", "been"].forEach(function(c){ b.classList.toggle(c, !!d && c === kd); });
     b.innerHTML = d ? CHECK + (k ? " Collected" : " Been here") : (k ? "Collect" : "I've been here");
-    $("when").textContent = d ? (k ? "Collected " : "Marked ") + fmtDate(d) + ". Tap again to undo." : (k ? "" : "Not a collectible, so it doesn't count toward your rank.");
+    $("when").textContent = d ? (k ? "Collected " : "Marked ") + fmtDate(d) + ". Tap again to undo."
+      : !k ? "Not a collectible, so it doesn't count toward your rank."
+      : pl.g && !nogps ? "You can collect it when you're there, within " + fmtDist(pl.r || 300) + "." : "";
   }
   // The dimming layer is part of the page (not pinned to the screen), sized to the whole page when something opens.
   // It must shrink back to nothing when closed, or it would keep short pages scrollable to its old height.
@@ -1057,7 +1090,7 @@ function main(CITY, PHOTOS, CATALOG){
   var askCb = null, askNoCb = null;
   function ask(title, text, yes, cb){
     $("askT").textContent = title; $("askP").textContent = text; $("askYes").textContent = yes;
-    $("askNo").textContent = "Keep it"; $("askYes").className = "danger";
+    $("askNo").textContent = "Keep it"; $("askNo").style.display = ""; $("askYes").className = "danger"; $("askYes").parentNode.classList.remove("one");
     askCb = cb; askNoCb = null; $("ask").classList.add("show"); sizeScrim(); $("scrim").classList.add("dim");
   }
   function choose(title, text, no, yes, noCb, yesCb){
@@ -1071,7 +1104,34 @@ function main(CITY, PHOTOS, CATALOG){
 
   function toggle(id){
     if (done[id]) ask("Remove this check mark?", BYID[id].n + (isK(BYID[id]) ? " will leave your collection." : " will go back to your to-go list."), "Remove", function(){ setDone(id, false); });
-    else setDone(id, true);
+    else if (kind(BYID[id]) === "been") setDone(id, true);
+    else near(BYID[id], function(){ setDone(id, true); });
+  }
+  /* ----- you have to be there: collectibles and film locations only count on the spot ----- */
+  var nogps = false; try { nogps = localStorage.getItem("collectrip:nogps:v1") === "1"; } catch(e){}
+  function fmtDist(m){ return m >= 1000 ? (m / 1000).toFixed(m >= 10000 ? 0 : 1) + " km" : Math.round(m / 10) * 10 + " m"; }
+  function metres(a, b, c, d){
+    var R = 6371000, x = (c - a) * Math.PI / 180, y = (d - b) * Math.PI / 180;
+    var h = Math.sin(x / 2) * Math.sin(x / 2) + Math.cos(a * Math.PI / 180) * Math.cos(c * Math.PI / 180) * Math.sin(y / 2) * Math.sin(y / 2);
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  function tell(title, text){ ask(title, text, "OK", function(){}); $("askNo").style.display = "none"; $("askYes").className = "go"; $("askYes").parentNode.classList.add("one"); }
+  var locating = false;
+  function near(p, ok){
+    if (!p.g || nogps) return ok();                                  // no coordinates on file, or test mode
+    if (!navigator.geolocation) return tell("Location isn't available", "This phone or browser can't share its location, so collecting on the spot isn't possible here.");
+    if (locating) return; locating = true;
+    toast("Checking where you are\u2026");
+    navigator.geolocation.getCurrentPosition(function(pos){
+      locating = false;
+      var d = metres(pos.coords.latitude, pos.coords.longitude, p.g[0], p.g[1]), lim = (p.r || 300) + Math.min(pos.coords.accuracy || 0, 150);
+      if (d <= lim) ok();
+      else tell("You're not there yet", p.n + " is " + fmtDist(d) + " away. You can collect it when you're within " + fmtDist(p.r || 300) + ".");
+    }, function(err){
+      locating = false;
+      if (err.code === 1) tell("Location is switched off", "Collecting checks that you're really there. Allow location for Collectrip in your iPhone's Settings (Privacy & Security, Location Services, Safari Websites), then try again.");
+      else tell("Couldn't find you", "Your phone couldn't get a location fix. Step outside or wait a moment, then try again.");
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
   }
   function setDone(id, nowDone){
     if (nowDone) done[id] = Date.now(); else delete done[id];
@@ -1079,13 +1139,14 @@ function main(CITY, PHOTOS, CATALOG){
     if (nowDone && CITY.cc && !been[CITY.cc]) { been[CITY.cc] = Date.now(); saveWorld(); }   // being there counts as visiting the country
     var el = document.querySelector('.place[data-id="' + id + '"]');
     if (el && nowDone) {   // show the green check for a moment, then the place moves to Collected
-      el.classList.add(isK(BYID[id]) ? "done" : "been");
+      el.classList.add(kind(BYID[id]));
       el.querySelector("[data-check]").setAttribute("aria-checked", true);
       el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
       setTimeout(renderList, 450);
     } else { renderList(); }
     paintCollect();
-    if (nowDone && !isK(BYID[id])) toast("\u2713 Marked as been here");
+    if (nowDone && isF(BYID[id])) toast("\uD83C\uDFAC Film location collected \u00B7 " + count(FILMS) + " of " + FILMS.length);
+    else if (nowDone && !isK(BYID[id])) toast("\u2713 Marked as been here");
     else if (nowDone) {
       var d = count(COLLECT), t = COLLECT.length, r0 = rankOf(totalK() - 1), r1 = rankOf(totalK());
       toast(r1 !== r0 ? "\uD83C\uDF89 New rank: " + GRANKS[r1][0] : d === t ? "\uD83D\uDC51 All " + t + " collected!" : "\u2713 Collected \u00B7 " + d + " of " + t);
@@ -1396,6 +1457,15 @@ function main(CITY, PHOTOS, CATALOG){
     var th = "light"; try { th = localStorage.getItem("collectrip:theme:v1") || "light"; } catch(e){}
     [].forEach.call(document.querySelectorAll("#themeSeg button"), function(b){ b.classList.toggle("on", b.getAttribute("data-theme-set") === th); }); im.src = avatarUrl(); $("eRemove").disabled = !profile.photo; }
   $("pEdit").addEventListener("click", openEdit);
+  var verTaps = 0, verTimer = 0;
+  function paintVer(){ $("ver").textContent = $("ver").textContent.replace(/ \u00B7 test mode$/, "") + (nogps ? " \u00B7 test mode" : ""); }
+  $("ver").addEventListener("click", function(){
+    clearTimeout(verTimer); verTimer = setTimeout(function(){ verTaps = 0; }, 1500);
+    if (++verTaps < 5) return; verTaps = 0;
+    nogps = !nogps; try { localStorage.setItem("collectrip:nogps:v1", nogps ? "1" : "0"); } catch(e){}
+    paintVer(); toast(nogps ? "Test mode on: you can collect from anywhere" : "Test mode off: you have to be there");
+  });
+  paintVer();
   $("rankCard").addEventListener("click", openRanks);
   $("colCard").addEventListener("click", openCollection);
   $("file").addEventListener("change", function(){
