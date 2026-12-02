@@ -24,22 +24,28 @@ const slug = (s: string) =>
   s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
 const clean = (v: unknown, max: number) => String(v ?? "").replace(/[<>]/g, "").trim().slice(0, max);
 
-const PROMPT = (q: string) => `You are writing a travel "collection" guide for the place: "${q}".
-Return ONLY JSON with this shape:
-{"valid":true,"name":"City name in English","country":"Country in English","cc":"ISO 3166-1 alpha-2 code",
- "places":[{"c":"category id","s":1,"e":"one emoji","n":"Place name","a":"Neighbourhood or area","t":"Tip","z":"","w":""}],
- "good":{"facts":["..."],"tips":["..."],"basics":["..."]}}
-If "${q}" is not a real city, town or travel destination, return {"valid":false}.
-
-Rules for places:
-- 45 to 60 places for a big city, 20 to 40 for a small one. Quality over quantity.
+const RULES = `Rules for places:
 - Only real, well-known, long-established places that are open today. Never invent a place. If unsure a restaurant or bar still exists, leave it out.
-- "c" must be one of: sights, museums, views, eat, street, sweet, drink, do. Use every category that makes sense. "street" = street food and cheap local bites, "sweet" = cafes, bakeries, desserts, "do" = experiences (markets, boat trips, baths, shows, day trips).
 - "s": 1 for the must-dos (about a third), otherwise 0.
 - "t": one or two short practical sentences in plain English, at most 160 characters: when to go, what to order, how to skip the queue.
 - "z": "out" if it is not walkable from the centre (needs transport), otherwise "".
 - "w": the exact title of the place's English Wikipedia article, only if you are confident it exists, otherwise "".
-Rules for "good": 6 to 8 surprising, true fun facts; 7 to 10 practical tips (money, transport, scams, customs, tipping, safety); 3 to 4 basics (hello / thank you in the local language, emergency number, plug type). Plain English, one or two sentences each. No markdown.`;
+No markdown. Return ONLY JSON.`;
+const PLACE = `{"c":"category id","s":1,"e":"one emoji","n":"Place name","a":"Neighbourhood or area","t":"Tip","z":"","w":""}`;
+// Part A: what to see and do. Also decides whether the place exists at all.
+const PROMPT_A = (q: string) => `You are writing a travel "collection" guide for the place: "${q}".
+Return JSON: {"valid":true,"name":"City name in English","country":"Country in English","cc":"ISO 3166-1 alpha-2 code","places":[${PLACE}]}
+If "${q}" is not a real city, town or travel destination, return {"valid":false}. If it is misspelled but clearly means a real place, use that place.
+List 22 to 30 places for a big city, 10 to 18 for a small one. "c" must be one of: sights, museums, views, do.
+"views" = viewpoints and parks, "do" = experiences (markets, boat trips, baths, shows, day trips).
+${RULES}`;
+// Part B: food and drink, plus the Good to know page.
+const PROMPT_B = (q: string) => `You are writing the food and drink part of a travel guide for the place: "${q}".
+Return JSON: {"places":[${PLACE}],"good":{"facts":["..."],"tips":["..."],"basics":["..."]}}
+List 20 to 28 places for a big city, 8 to 15 for a small one. "c" must be one of: eat, street, sweet, drink.
+"eat" = restaurants, "street" = street food and cheap local bites, "sweet" = cafes, bakeries, desserts, "drink" = bars and pubs.
+"good": 6 to 8 surprising, true fun facts about the place; 7 to 10 practical tips (money, transport, scams, customs, tipping, safety); 3 to 4 basics (hello / thank you in the local language, emergency number, plug type). Plain English, one or two sentences each.
+${RULES}`;
 
 async function wikiPhotos(titles: string[], size: number) {
   const out: Record<string, { src: string; title: string }> = {};
@@ -79,25 +85,44 @@ async function pickModels(key: string) {
     return m ? parseFloat(m[1]) - (m[2] ? 100 : 0) : -1000;
   };
   const good = names.filter((n) => rank(n) > -1000).sort((a, b) => rank(b) - rank(a));
+  const full = good.filter((n) => !/lite/.test(n)), lite = good.filter((n) => /lite/.test(n));
   const env = Deno.env.get("GEMINI_MODEL");
-  const picks = [...new Set([...(env ? [env] : []), ...good, "gemini-flash-latest"])].slice(0, 4);
+  // newest Flash first, then a Lite model (faster and rarely overloaded), then the previous Flash
+  const picks = [...new Set([...(env ? [env] : []), full[0], lite[0], full[1], "gemini-flash-latest"].filter(Boolean) as string[])].slice(0, 4);
   info.models = names.filter((n) => /flash|pro/.test(n)).slice(0, 40);
   info.picks = picks;
   return { picks, info };
 }
-async function gen(key: string, model: string, prompt: string, maxTokens: number) {
-  const r = await fetch(GEM + "models/" + model + ":generateContent", {
+async function gen(key: string, model: string, prompt: string, maxTokens: number, ms = 55000) {
+  let r: Response;
+  try { r = await fetch(GEM + "models/" + model + ":generateContent", {
+    signal: AbortSignal.timeout(ms),
     method: "POST",
     headers: { "Content-Type": "application/json", "x-goog-api-key": key },
     body: JSON.stringify({
       contents: [{ role: "user", parts: [{ text: prompt }] }],
       generationConfig: { responseMimeType: "application/json", temperature: 0.4, maxOutputTokens: maxTokens },
     }),
-  });
+  }); } catch (e) { return { ok: false, status: 0, text: "", detail: "timeout or network: " + String(e).slice(0, 80) }; }
   if (!r.ok) return { ok: false, status: r.status, text: "", detail: (await r.text()).slice(0, 300) };
   const d = await r.json();
   const text = (d?.candidates?.[0]?.content?.parts ?? []).filter((p: any) => !p.thought).map((p: any) => p.text ?? "").join("");
   return { ok: true, status: 200, text, detail: String(d?.candidates?.[0]?.finishReason ?? "") };
+}
+
+const parse = (t: string) => { try { return JSON.parse(t.replace(/^```(json)?/i, "").replace(/```\s*$/, "")); } catch { return null; } };
+// Try the models in order until one answers with usable JSON, inside a time budget (the server stops us at about 150 s).
+async function ask(key: string, picks: string[], prompt: string, t0: number, tag: string) {
+  let last: any = null;
+  for (const model of picks) {
+    const left = 125000 - (Date.now() - t0);
+    if (left < 20000) break;
+    last = await gen(key, model, prompt, 30000, Math.min(55000, left));
+    const g = last.ok ? parse(last.text) : null;
+    if (g) return { g, last };
+    console.error("make-city:", tag, "failed on", model, last.status, last.ok ? "bad json " + last.detail : last.detail);
+  }
+  return { g: null, last };
 }
 
 Deno.serve(async (req) => {
@@ -126,16 +151,11 @@ Deno.serve(async (req) => {
 
     const key = Deno.env.get("GEMINI_API_KEY");
     if (!key) return json({ error: "nokey" }, 500);
+    const t0 = Date.now();
     const { picks, info } = await pickModels(key);
-    let text = "", last: any = null;
-    for (const model of picks) {
-      last = await gen(key, model, PROMPT(q), 40000);
-      if (last.ok && last.text) { text = last.text; break; }
-      console.error("make-city: model failed", model, last.status, last.detail);
-    }
-    if (!text) { console.error("make-city: no model worked", JSON.stringify(info)); return json({ error: "ai", status: last?.status, detail: last?.detail }, 502); }
-    let g: any;
-    try { g = JSON.parse(text.replace(/^```(json)?/i, "").replace(/```\s*$/, "")); } catch { console.error("make-city: bad json", last?.detail, text.length, text.slice(-120)); return json({ error: "ai", detail: "bad json" }, 502); }
+    const [A, B] = await Promise.all([ask(key, picks, PROMPT_A(q), t0, "sights"), ask(key, picks, PROMPT_B(q), t0, "food")]);
+    const g: any = A.g;
+    if (!g) { console.error("make-city: no model worked", JSON.stringify(info.picks)); return json({ error: "busy", status: A.last?.status, detail: A.last?.detail }, 502); }
     if (!g?.valid) return json({ error: "notfound" }, 404);
 
     const name = clean(g.name, 40), country = clean(g.country, 40), cc = clean(g.cc, 2).toUpperCase();
@@ -146,7 +166,8 @@ Deno.serve(async (req) => {
     if (existing.data) return json({ id, data: existing.data.data });
 
     const okCat = new Set(CATS.map((c) => c.id)), seen = new Set<string>(), places: any[] = [], wiki: Record<string, string> = {};
-    for (const p of Array.isArray(g.places) ? g.places.slice(0, 80) : []) {
+    const all = [...(Array.isArray(g.places) ? g.places : []), ...(Array.isArray(B.g?.places) ? B.g.places : [])].slice(0, 80);
+    for (const p of all) {
       const n = clean(p?.n, 70), pid = slug(n);
       if (!n || !pid || seen.has(pid) || !okCat.has(p?.c)) continue;
       seen.add(pid);
@@ -162,7 +183,7 @@ Deno.serve(async (req) => {
     const list = (a: unknown, max: number) => (Array.isArray(a) ? a : []).map((x) => clean(x, 320)).filter(Boolean).slice(0, max);
     const city = {
       id, name, country, cc, gen: true,
-      good: { facts: list(g.good?.facts, 8), tips: list(g.good?.tips, 10), basics: list(g.good?.basics, 5) },
+      good: !B.g?.good ? undefined : { facts: list(B.g?.good?.facts, 8), tips: list(B.g?.good?.tips, 10), basics: list(B.g?.good?.basics, 5) },
       categories: CATS.filter((c) => used.has(c.id)),
       places,
     };
