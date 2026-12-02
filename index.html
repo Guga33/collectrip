@@ -340,6 +340,99 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 .good li{background:var(--soft);border-radius:16px;padding:12px 14px;margin-top:8px;font-size:15px;line-height:1.45}
 .ghero{margin-bottom:2px}
 
+/* ---------- v2: tighter scale, clearer hierarchy ---------- */
+:root{--r:22px}
+header{padding:14px 2px 12px;align-items:center}
+h1{font-size:32px;margin-top:4px}
+.hright{display:flex;align-items:center;gap:10px}
+.hbtn,.fbtn,.dots{width:40px;height:40px;border-radius:50%;background:var(--card);box-shadow:0 1px 2px rgba(16,16,40,.06),0 6px 16px -8px rgba(16,16,40,.18);align-items:center;justify-content:center;flex-shrink:0;margin:0}
+.hbtn,.fbtn{display:flex}
+.hbtn svg,.fbtn svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.fbtn{width:36px;height:36px}
+.fbtn svg{width:18px;height:18px}
+.fbtn.on{background:var(--ink)}
+.fbtn.on svg{stroke:#fff}
+.fbtn .dotmark{display:none}
+.notrip .hbtn{display:none}
+.me{width:40px;height:40px;border-width:2px}
+
+.hero{padding:20px 20px 18px}
+.hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.big{margin-top:14px;gap:7px}
+.hero-row .big{margin-top:0}
+.big b{font-size:52px;line-height:.95}
+.big span{font-size:16.5px}
+.rank{font-size:12.5px;padding:6px 11px}
+.hero-row .rank{margin-bottom:5px}
+.bar{height:8px;margin-top:14px}
+.hero-foot{font-size:13px;margin-top:10px;gap:10px}
+.who{font-size:13px}
+.hero-row+.bar{margin-top:16px}
+.gtk{margin-top:10px;border-radius:18px;padding:11px 14px}
+.gtk .ic{font-size:20px}
+.gtk b{font-size:15px}
+.gtk small{font-size:12.5px}
+.curtag.live{background:var(--green-soft);color:var(--green-deep)}
+
+.controls{margin-top:6px;padding:9px 18px}
+.catrow{display:flex;align-items:center;gap:8px}
+.cats{flex:1;min-width:0;margin:0 -18px 0 0;padding:0 18px 0 0}
+.cat{height:36px;padding:0 13px;font-size:14px;gap:6px}
+.cat small{font-size:11.5px}
+.fbox{display:none;padding-top:9px}
+.fbox.open{display:block}
+.seg.zone{margin-top:0}
+.seg.zone button{height:32px;font-size:13px}
+.seg{border-radius:12px}
+.seg button{height:32px;border-radius:9px;font-size:13px}
+.filters{margin-top:8px}
+.star{height:38px;border-radius:12px;font-size:13px}
+
+.list{gap:11px;margin-top:2px}
+.group{margin:16px 4px 0}
+.group h2{font-size:19px;letter-spacing:-.02em}
+.group span{font-size:13px}
+.place{border-radius:22px;padding:10px 12px 10px 10px;gap:12px}
+.ph{width:84px;height:84px;border-radius:15px;font-size:34px}
+.tags{margin-bottom:4px}
+.name{font-size:16.5px}
+.meta{font-size:13px;margin-top:2px}
+.blurb{font-size:13px;margin-top:4px;-webkit-line-clamp:2}
+.check{width:40px;height:40px}
+.check svg{width:20px;height:20px}
+.chain{border-radius:20px;padding:10px 14px 10px 10px;gap:12px}
+.chain .emo{width:44px;height:44px;border-radius:13px;font-size:22px}
+.chain .name{font-size:15.5px}
+.chain .sub{font-size:12.5px}
+
+.gcard{padding:18px;border-radius:20px}
+.gcard h3{font-size:18px}
+.gcard p{font-size:14px}
+.gbtn{height:46px;border-radius:14px;font-size:15px;margin-top:12px}
+.tripbtns .gbtn{height:42px;font-size:14px}
+.member{border-radius:18px;padding:10px 14px 10px 10px;gap:12px}
+.member img{width:44px;height:44px}
+.member b{font-size:15.5px}
+.member small{font-size:12.5px}
+.member .mbar{height:6px;margin-top:6px}
+.member .mnum{font-size:14px}
+.tflag{width:44px;height:44px;font-size:23px}
+
+.pcard{padding:14px;gap:14px}
+.pavatar{width:64px;height:64px;border-width:3px}
+.pname{font-size:20px}
+.pmail{font-size:12.5px;margin-top:1px}
+.prank{font-size:12px;padding:4px 10px;margin-top:6px}
+.pedit{height:34px;padding:0 14px;font-size:13px}
+.stats{gap:0;margin-top:10px;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:4px 0}
+.stats div{background:none;box-shadow:none;border-radius:0;padding:10px 6px}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{font-size:20px}
+.stats span{font-size:11.5px;margin-top:1px}
+.panel .stats{background:none;box-shadow:none;padding:0;gap:8px}
+.panel .stats div{border-radius:16px;border-left:0}
+.acct{margin-top:22px;font-size:13px}
+
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -351,7 +444,9 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
       <div class="brand"><i></i>Collectrip</div>
       <h1 id="city"></h1>
     </div>
-    <button class="me" id="meBtn" aria-label="Open profile"><img id="meImg" alt=""></button>
+    <div class="hright">
+      <button class="me" id="meBtn" aria-label="Open profile"><img id="meImg" alt=""></button>
+    </div>
   </header>
 
   <section class="hero">
@@ -363,19 +458,26 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 
   <button class="gtk" id="gtk"><span class="ic">💡</span><span class="mi"><b>Good to know</b><small id="gtkSub"></small></span><span class="chev">›</span></button>
 
-  <div class="seg zone" id="zone">
-    <button data-z="center">🚶 Center</button>
-    <button data-z="out">🚆 Outside</button>
-    <button data-z="all">Both</button>
-  </div>
-  <div class="controls"><div class="cats" id="cats"></div></div>
-  <div class="filters" id="filters">
-    <div class="seg" id="seg">
-      <button data-f="all">All</button>
-      <button data-f="todo">To go</button>
-      <button data-f="done">Collected</button>
+  <div class="controls">
+    <div class="catrow">
+      <button class="fbtn" id="fbtn" aria-label="Filters" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+      <div class="cats" id="cats"></div>
     </div>
-    <button class="star" id="star">★ Must-dos</button>
+    <div class="fbox" id="fbox">
+      <div class="seg zone" id="zone">
+        <button data-z="center">Center</button>
+        <button data-z="out">Outside</button>
+        <button data-z="all">Both</button>
+      </div>
+      <div class="filters" id="filters">
+        <div class="seg" id="seg">
+          <button data-f="all">All</button>
+          <button data-f="todo">To go</button>
+          <button data-f="done">Collected</button>
+        </div>
+        <button class="star" id="star">★ Must-dos</button>
+      </div>
+    </div>
   </div>
 
   <main class="list" id="list"></main>
@@ -400,7 +502,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
     <div class="picked" id="picked"></div>
   </div>
   <div class="searchwrap"><input class="search" id="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Search a country" autocomplete="off" autocorrect="off" spellcheck="false"><button class="qx" id="qx" aria-label="Clear search" hidden>&#10005;</button></div>
-  <div class="seg wseg" id="wseg"><button data-w="all">All countries</button><button data-w="been">Been there</button></div>
+  <div class="seg wseg" id="wseg"><button data-w="all">To visit</button><button data-w="been">Been there</button></div>
   <div class="clist" id="clist"></div>
 </section>
 
@@ -424,7 +526,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
   <input type="file" accept="image/*" id="file" hidden>
   <div class="group"><h2>Friends</h2><span id="fCount"></span></div>
   <div id="friendsBody"></div>
-  <div class="group"><h2>Your trip</h2></div>
+  <div class="group"><h2>Current trip</h2></div>
   <div id="tripBody"></div>
   <div class="group" id="acctH"><h2>Account</h2></div>
   <div id="accountBody"></div>
@@ -470,6 +572,7 @@ function main(CITY, PHOTOS, CATALOG){
 
   $("city").textContent = NOTRIP ? "Explore" : CITY.name;
   if (CITY.good) $("gtkSub").textContent = "Fun facts and tips for " + CITY.name; else $("gtk").style.display = "none";
+  $("fbtn").addEventListener("click", function(){ var o = $("fbox").classList.toggle("open"); this.setAttribute("aria-expanded", o); });
   $("gtk").addEventListener("click", function(){
     var g = CITY.good, li = function(a){ return '<ul>' + a.map(function(x){ return '<li>' + x + '</li>'; }).join("") + '</ul>'; };
     openPanel('<div class="sheet-body panel good"><h3>Good to know</h3><p class="tip">' + CITY.name + ' in two minutes.</p>' +
@@ -575,6 +678,7 @@ function main(CITY, PHOTOS, CATALOG){
     [].forEach.call(document.querySelectorAll("#seg button"), function(b){ b.classList.toggle("on", b.dataset.f === ui.filter); });
     [].forEach.call(document.querySelectorAll("#zone button"), function(b){ b.classList.toggle("on", b.dataset.z === ui.zone); });
     $("star").classList.toggle("on", ui.must);
+    $("fbtn").classList.toggle("on", ui.filter !== "all" || ui.must || ui.zone !== "center");
   }
 
   /* ----- detail sheet ----- */
@@ -758,11 +862,14 @@ function main(CITY, PHOTOS, CATALOG){
     $("wPct").textContent = "\uD83C\uDF0D " + worldPct() + " of the world";
     $("wLeft").textContent = n ? (t - n) + " still to see" : "Mark the countries you have been to";
     var q = wui.q.trim().toLowerCase();
-    var rows = COUNTRIES.filter(function(c){ return (!q || c.n.toLowerCase().indexOf(q) >= 0) && (wui.f === "all" || been[c.id]); });
+    var rows = COUNTRIES.filter(function(c){ return (!q || c.n.toLowerCase().indexOf(q) >= 0) && (q ? true : (wui.f === "been") === !!been[c.id]); });
     $("clist").innerHTML = rows.length ? rows.map(function(c){
       return '<button class="crow' + (been[c.id] ? " done" : "") + '" data-c="' + c.id + '" aria-pressed="' + !!been[c.id] + '"><span class="flag">' + flag(c.id) + '</span><span class="cname">' + c.n + '</span><span class="check">' + CHECK + '</span></button>';
     }).join("") : '<div class="empty">' + (wui.f === "been" && !q ? "<b>\uD83C\uDF0D</b>No countries yet.<br>Mark the ones you have been to." : "<b>\uD83D\uDD0E</b>No country matches that.") + '</div>';
-    [].forEach.call(document.querySelectorAll("#wseg button"), function(b){ b.classList.toggle("on", b.dataset.w === wui.f); });
+    [].forEach.call(document.querySelectorAll("#wseg button"), function(b){
+      b.classList.toggle("on", b.dataset.w === wui.f);
+      b.textContent = b.dataset.w === "been" ? "Been there · " + n : "To visit · " + (t - n);
+    });
   }
   function toggleCountry(id){
     var c = CBY[id]; if (!c) return;
@@ -830,7 +937,7 @@ function main(CITY, PHOTOS, CATALOG){
     $("reset").textContent = NOTRIP ? "" : "Reset my " + CITY.name + " check marks";
     if (NOTRIP) { el.innerHTML = '<button class="gbtn soft" id="tripPick" style="margin-top:12px">Choose a city</button>'; return; }
     el.innerHTML = '<div class="member trip"><span class="tflag">' + flag(CITY.cc) + '</span><div class="mi"><b>' + CITY.name + ', ' + CITY.country + '</b>' +
-      '<small>' + count(COLLECT) + ' of ' + COLLECT.length + ' collected</small></div></div>' +
+      '<small>' + count(COLLECT) + ' of ' + COLLECT.length + ' collected</small></div><em class="curtag live">Active</em></div>' +
       '<div class="tripbtns"><button class="gbtn soft" id="tripPick">Change city</button><button class="gbtn soft" id="tripEnd">End trip</button></div>';
   }
   $("tripBody").addEventListener("click", function(e){
@@ -1104,7 +1211,7 @@ function main(CITY, PHOTOS, CATALOG){
     group.members.forEach(function(m){ if (m.id !== me) m.places.forEach(function(x){ if (valid[x]) any[x] = 1; }); });
     var together = Object.keys(any).length;
     el.innerHTML =
-      '<section class="hero ghero"><div class="hero-top"><span class="rank">\uD83D\uDC65 ' + group.members.length + ' of 4 people</span><span class="who">' + esc(CITY.name) + ' group</span></div>' +
+      '<section class="hero ghero"><div class="hero-top"><span class="rank">' + group.members.length + ' of 4 people</span><span class="who">' + esc(CITY.name) + ' group</span></div>' +
       '<div class="big"><b>' + together + '</b><span>/ ' + total + ' together</span></div>' +
       '<div class="bar"><i style="width:' + (total ? together / total * 100 : 0) + '%"></i></div>' +
       '<div class="hero-foot"><span>Places at least one of you has collected</span></div></section>' +
