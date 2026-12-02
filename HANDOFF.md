@@ -16,9 +16,11 @@ It is a home-screen web app, not an App Store app. On an iPhone: open the link i
 
 ## Where things stand
 
-**Live: version 3.6** (the number at the bottom of Profile).
+**Live: version 3.7** (the number at the bottom of Profile), published 2 December 2026. Nothing is waiting to be published; `main` and the local branch `round` are the same.
 
-**Built but NOT published: version 3.7**, on the local branch `round`. It contains rounded rank badges, a new second intro card (a real collectible card instead of a diamond symbol), and a drawn green diamond on "Collectible" tags (the ◆ character showed as a black shape on iPhone). Guga was shown the screenshot and has not yet said yes. To publish: `git checkout main && git merge --ff-only round && git push`.
+3.7 brought rounded rank badges, five redesigned intro cards (small scenes built from real pieces of the app, no white circles), and a drawn green diamond on "Collectible" tags.
+
+**Generator updated the same day (deployment 12):** film search now includes TV series, a location no longer needs its own Wikipedia page (position comes from Wikipedia, then OpenStreetMap by name, then the AI's own coordinates with a 500 m circle; anything over 80 km from the city is dropped), and "Say it" is left empty where English is the everyday language (it used to invent slang). Existing generated guides get the film search once, on first open by a signed-in user (`city.v` becomes 2); other places and check marks are untouched. Guga reported Covington, Georgia had no film locations; whether the fix gives it some is NOT yet confirmed.
 
 What the live app does:
 
@@ -78,7 +80,7 @@ Cities: Prague (hand-written, 56 collectibles) and Rome (hand-written, 49 collec
 
 ## Open questions
 
-1. Publish version 3.7 (rounded badges, new second intro card)? Waiting for his yes.
+1. Did Covington, Georgia get film locations (The Vampire Diaries) after the generator fix? Waiting for his report.
 2. Does a newly generated city come out right? He wanted to add Crema.
 3. Should the stars, crowns and diamond inside the badges be softened too?
 4. Nicer placeholder tiles for food places without photos (suggested, not decided).
@@ -90,12 +92,12 @@ Cities: Prague (hand-written, 56 collectibles) and Rome (hand-written, 49 collec
 
 ## Next step
 
-Get Guga's answer on version 3.7 and publish it. Then ask him to create one new city (for example Crema) and report whether it has collectibles, the location rule, film locations and the new Good to know page. If it fails, read the Edge Function log (Supabase dashboard, Edge Functions, make-city, Logs); every failure is logged with its reason.
+Get Guga's report on Covington after he reopens it (it should say "guide updated", then show Film locations after one more reopen). Then ask him to create one new city (for example Crema) and report whether it has collectibles, the location rule, film locations and the new Good to know page. If it fails, read the Edge Function log (Supabase dashboard, Edge Functions, make-city, Logs); every failure is logged with its reason.
 
 ## How to ship an update
 
 1. Edit files in `C:\Claude code\collectrip`. Do visual work on a local branch.
-2. Bump the version text in `index.html` ("Collectrip version X.Y") and `VERSION` in `sw.js` (currently `collectrip-v38` on `round`, `v37` on `main`).
+2. Bump the version text in `index.html` ("Collectrip version X.Y") and `VERSION` in `sw.js` (currently `collectrip-v38`).
 3. Show Guga a screenshot, wait for yes, then merge to `main` and `git push`. Live in about a minute.
 4. The app always checks the server for a new copy, so reopening picks it up.
 
