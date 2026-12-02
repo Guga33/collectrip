@@ -472,12 +472,12 @@ h1{font-size:32px;margin-top:4px}
 .sug small{display:block;font-size:12.5px;color:var(--muted)}
 .sub{margin:18px 2px 0;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 
-/* The dimming behind sheets and dialogs is drawn as a huge shadow of the sheet itself, not as a dark layer touching
-   the top of the screen: iOS tints the status bar from any dark full-screen layer, which flashed gray on open. */
-.scrim,.ask{background:transparent}
-.sheet{box-shadow:0 0 0 100vmax rgba(10,10,20,0);transition:transform .34s cubic-bezier(.2,.9,.25,1),box-shadow .25s}
-.sheet.show{box-shadow:0 0 0 100vmax rgba(10,10,20,.42)}
-.askbox{box-shadow:0 20px 60px rgba(10,10,30,.3),0 0 0 100vmax rgba(10,10,20,.45)}
+/* Dimming behind sheets and dialogs. iOS tints the status bar from any dark layer pinned to the top of the screen,
+   so the layer is laid over the page itself (absolute, as tall as the page) instead of being pinned (fixed).
+   An earlier version used a giant shadow on the sheet; that made the background flicker on close. */
+.ask{background:transparent}
+.scrim{position:absolute;inset:auto;top:0;left:0;width:100%;height:100%;background:rgba(10,10,20,.42)}
+.scrim.dim{opacity:1;visibility:visible;transition:opacity .2s,visibility 0s}
 /* smooth tab switching */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;animation-timing-function:ease}
 .tabbar{view-transition-name:tabbar}
@@ -629,7 +629,7 @@ html[data-theme=dark]{background:#0F0F12;color-scheme:dark;
   <div id="tripBody"></div>
   <div class="group" id="acctH"><h2>Account</h2></div>
   <div id="accountBody"></div>
-  <footer><button id="reset"></button><div id="ver">Collectrip version 2.6</div></footer>
+  <footer><button id="reset"></button><div id="ver">Collectrip version 2.7</div></footer>
 </section>
 </div>
 
@@ -808,7 +808,7 @@ function main(CITY, PHOTOS, CATALOG){
       $("credit").href = ph[i].p;
     }, { passive: true });
     $("sheetScroll").scrollTop = 0;
-    $("sheet").classList.add("show"); $("scrim").classList.add("show");
+    $("sheet").classList.add("show"); sizeScrim(); $("scrim").classList.add("show");
     $("sheet").setAttribute("aria-hidden", "false");
     document.body.classList.add("locked");
   }
@@ -819,6 +819,8 @@ function main(CITY, PHOTOS, CATALOG){
     b.innerHTML = d ? CHECK + " Collected" : "Mark as collected";
     $("when").textContent = d ? "Collected " + fmtDate(d) + ". Tap again to undo." : "";
   }
+  // The dimming layer is part of the page (not pinned to the screen), sized to the whole page when something opens.
+  function sizeScrim(){ $("scrim").style.height = Math.max(document.documentElement.scrollHeight, window.innerHeight) + "px"; }
   function closeSheet(){
     ui.sheet = null;
     $("sheet").classList.remove("show"); $("scrim").classList.remove("show");
@@ -860,13 +862,13 @@ function main(CITY, PHOTOS, CATALOG){
   function ask(title, text, yes, cb){
     $("askT").textContent = title; $("askP").textContent = text; $("askYes").textContent = yes;
     $("askNo").textContent = "Keep it"; $("askYes").className = "danger";
-    askCb = cb; askNoCb = null; $("ask").classList.add("show");
+    askCb = cb; askNoCb = null; $("ask").classList.add("show"); sizeScrim(); $("scrim").classList.add("dim");
   }
   function choose(title, text, no, yes, noCb, yesCb){
     ask(title, text, yes, yesCb);
     $("askNo").textContent = no; $("askYes").className = "go"; askNoCb = noCb;
   }
-  function closeAsk(run){ $("ask").classList.remove("show"); var cb = askCb; askCb = askNoCb = null; if (run && cb) cb(); }
+  function closeAsk(run){ $("ask").classList.remove("show"); $("scrim").classList.remove("dim"); var cb = askCb; askCb = askNoCb = null; if (run && cb) cb(); }
   $("askNo").addEventListener("click", function(){ var cb = askNoCb; closeAsk(false); if (cb) cb(); });
   $("askYes").addEventListener("click", function(){ closeAsk(true); });
   $("ask").addEventListener("click", function(e){ if (e.target === $("ask")) closeAsk(false); });
@@ -1185,7 +1187,7 @@ function main(CITY, PHOTOS, CATALOG){
   function openPanel(html){
     ui.sheet = null;
     $("sheetScroll").innerHTML = html; $("sheetScroll").scrollTop = 0;
-    $("sheet").classList.add("show"); $("scrim").classList.add("show");
+    $("sheet").classList.add("show"); sizeScrim(); $("scrim").classList.add("show");
     $("sheet").setAttribute("aria-hidden", "false");
     document.body.classList.add("locked");
   }
