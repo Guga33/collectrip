@@ -230,7 +230,7 @@ Deno.serve(async (req) => {
 
     const since = new Date(Date.now() - 864e5).toISOString();
     const { count } = await admin.from("cities").select("id", { count: "exact", head: true }).eq("created_by", u.user.id).gte("created_at", since);
-    if (!forced && (count ?? 0) >= 3) return json({ error: "limit" }, 429);
+    if (!forced && (count ?? 0) >= 5) return json({ error: "limit" }, 429);
 
     const key = Deno.env.get("GEMINI_API_KEY");
     if (!key) return json({ error: "nokey" }, 500);
