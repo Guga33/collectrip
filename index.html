@@ -451,6 +451,10 @@ h1{font-size:32px;margin-top:4px}
 
 .panel .gcard{box-shadow:none;background:var(--soft);margin-top:16px;padding:16px}
 .panel .gcard .field{background:#fff;margin-top:12px}
+.sug button{display:flex;align-items:center;gap:10px;width:100%;margin-top:6px;padding:10px 12px;border-radius:13px;background:#fff;text-align:left}
+.sug .fl{font-size:20px;width:26px;text-align:center;flex-shrink:0}
+.sug b{display:block;font-size:15px}
+.sug small{display:block;font-size:12.5px;color:var(--muted)}
 .sub{margin:18px 2px 0;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 
 /* The dimming behind sheets and dialogs is drawn as a huge shadow of the sheet itself, not as a dark layer touching
@@ -883,11 +887,13 @@ function main(CITY, PHOTOS, CATALOG){
     else if (t.closest("#fShare")) shareMyCode();
     else if (t.closest("#fAdd")) addFriend();
     else if (t.closest("[data-rm]")) removeFriend(t.closest("[data-rm]").getAttribute("data-rm"));
+    else if (t.closest("[data-sug]")) pickSug(+t.closest("[data-sug]").getAttribute("data-sug"));
     else if (t.closest("#cityGo")) makeCity();
     else if (t.closest("[data-dbcity]")) { var did = t.closest("[data-dbcity]").getAttribute("data-dbcity"); fetchCity(did).then(function(){ setTrip(did); }, function(){ toast("Couldn't load that city. Check your connection."); }); }
     else if (t.closest("[data-trip]")) { var tid = t.closest("[data-trip]").getAttribute("data-trip"); if (tid === CITY.id) closeSheet(); else setTrip(tid); }
   });
   $("sheetScroll").addEventListener("input", function(e){
+    if (e.target.id === "cityQ") { suggest(e.target.value); return; }
     if (e.target.id !== "eName") return;
     profile.name = e.target.value.trim(); saveProfile(); renderProfile(); paintEdit();
   });
@@ -1013,8 +1019,9 @@ function main(CITY, PHOTOS, CATALOG){
       }).join("") + '<div id="dbCities"></div>' +
       '<div class="gcard"><h3>Somewhere else?</h3>' +
       (session && session.anon === false
-        ? '<p>Type any city and Collectrip writes a guide for it. It takes about a minute.</p>' +
+        ? '<p>Type any city and Collectrip writes a guide for it. It can take up to two minutes.</p>' +
           '<input class="field" id="cityQ" maxlength="60" placeholder="City, country" autocomplete="off" autocorrect="off" spellcheck="false">' +
+          '<div class="sug" id="citySug"></div>' +
           '<button class="gbtn" id="cityGo">Create guide</button>' +
           '<p class="gnote" style="text-align:left;margin:10px 0 0">New guides are written by AI. Double-check opening hours before you go.</p>'
         : '<p>Sign in with Google (Profile, bottom of the page) and you can create a guide for any city.</p>') + '</div></div>');
@@ -1041,11 +1048,51 @@ function main(CITY, PHOTOS, CATALOG){
   function fetchCity(id){
     return api("GET", "cities?select=data&id=eq." + encodeURIComponent(id)).then(function(r){ if (!r.length) throw new Error("none"); storeCity(id, r[0].data); });
   }
-  function paintMake(){ var b = $("cityGo"); if (b) { b.disabled = making; b.textContent = making ? "Writing your guide… about a minute" : "Create guide"; } }
+  function paintMake(){ var b = $("cityGo"); if (b) { b.disabled = making; b.textContent = making ? "Writing your guide… up to 2 minutes" : "Create guide"; } }
+  /* suggestions while typing (free Open-Meteo place search): pick a real place instead of spelling it out */
+  var sugTimer = 0, sugSeq = 0, sugList = [], picked = null;
+  function slugId(name, cc){ return name.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) + "-" + cc.toLowerCase(); }
+  function paintSug(){
+    var el = $("citySug"); if (!el) return;
+    el.innerHTML = sugList.map(function(r, i){
+      return '<button data-sug="' + i + '"><span class="fl">' + (/^[A-Z]{2}$/.test(r.country_code || "") ? flag(r.country_code) : "") + '</span><span><b>' + esc(r.name) + '</b>' +
+        '<small>' + esc([r.admin1 !== r.name ? r.admin1 : "", r.country].filter(Boolean).join(", ")) + '</small></span></button>'; }).join("");
+  }
+  function suggest(q){
+    picked = null; clearTimeout(sugTimer);
+    if (q.trim().length < 2) { sugList = []; paintSug(); return; }
+    sugTimer = setTimeout(function(){
+      var seq = ++sugSeq;
+      fetch("https://geocoding-api.open-meteo.com/v1/search?count=10&language=en&format=json&name=" + encodeURIComponent(q.trim()))
+        .then(function(r){ return r.json(); }).then(function(d){
+          if (seq !== sugSeq) return;
+          sugList = (d.results || []).filter(function(r){ return /^PPL/.test(r.feature_code || "") && r.country; })
+            .sort(function(a, b){ return (b.population || 0) - (a.population || 0); }).slice(0, 5);
+          paintSug();
+        }).catch(function(){});
+    }, 250);
+  }
+  function pickSug(i){
+    var r = sugList[i]; if (!r) return;
+    picked = r; sugList = []; paintSug();
+    $("cityQ").value = r.name + ", " + r.country;
+  }
   function makeCity(){
     var q = (($("cityQ") || {}).value || "").trim();
     if (q.length < 2) { toast("Type a city name"); return; }
     if (making) return;
+    if (picked) {   // a known place: open its guide straight away if it already exists
+      q = [picked.name, picked.admin1 !== picked.name ? picked.admin1 : "", picked.country].filter(Boolean).join(", ");
+      var cc = picked.country_code || "", own = CATALOG.filter(function(c){ return !c.gen && c.cc === cc && c.name.toLowerCase() === picked.name.toLowerCase(); })[0];
+      if (own) { setTrip(own.id); return; }
+      var pid = slugId(picked.name, cc);
+      making = true; paintMake();
+      fetchCity(pid).then(function(){ setTrip(pid); }, function(){ making = false; writeCity(q); });
+      return;
+    }
+    writeCity(q);
+  }
+  function writeCity(q){
     making = true; paintMake();
     ensureSession().then(function(se){
       return fetch(SB + "/functions/v1/make-city", { method: "POST", headers: { apikey: SBKEY, Authorization: "Bearer " + se.at, "Content-Type": "application/json" }, body: JSON.stringify({ query: q }) });
