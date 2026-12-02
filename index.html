@@ -632,25 +632,80 @@ header{padding-top:24px}
 #gate.intro{padding-left:0;padding-right:0}
 #gate.intro .gtop{display:none}
 #gate.intro .gbox{max-width:none;flex:1;display:flex;flex-direction:column}
-.iskip{align-self:flex-end;margin:0 22px;padding:8px 6px;font-size:15px;font-weight:600;color:rgba(14,14,18,.55)}
+.ihead{display:flex;align-items:center;justify-content:space-between;margin:0 22px 0 26px}
+.ilogo{height:30px;width:auto}
+[data-theme=dark] .ilogo{filter:brightness(0) invert(1)}
+.iskip{padding:8px 6px;font-size:15px;font-weight:600;color:rgba(14,14,18,.55)}
 .itrack{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .itrack::-webkit-scrollbar{display:none}
-.icard{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 34px 20px}
-.iart{width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.7);box-shadow:0 20px 50px -18px rgba(16,16,40,.25);display:flex;align-items:center;justify-content:center;font-size:88px;line-height:1}
-.iart img{width:96px;height:auto}
-.iart .rbadge{width:64px;height:64px;margin:0 -7px}
-.iart .rbadge.mid{width:88px;height:88px;position:relative;z-index:1}
-.iart.wide{width:auto;height:190px;border-radius:0;background:none;box-shadow:none}
-.imock{display:flex;align-items:center;gap:12px;width:292px;padding:10px 12px 10px 10px;text-align:left;font-size:16px;background:var(--green-soft);border-radius:22px;box-shadow:0 0 0 2px var(--green),0 20px 50px -18px rgba(16,16,40,.3)}
-.imock .ph{width:76px;height:76px;font-size:36px;border-radius:15px}
-.imock .body{flex:1;min-width:0;display:block}
-.imock .badge{display:inline-block;font-size:11px}
-.imock b{display:block;margin-top:5px;font-size:17px;font-weight:700;letter-spacing:-.015em}
-.imock small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
-.imock .check{width:40px;height:40px;background:var(--green)}
-.imock .check svg{stroke:#fff}
-.icard h3{margin:34px 0 0;font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.03em}
-.icard p{margin:12px 0 0;font-size:16.5px;line-height:1.5;color:rgba(14,14,18,.62);max-width:300px}
+.icard{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 30px 20px}
+.icard h3{margin:28px 0 0;font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.03em}
+.icard p{margin:12px 0 0;font-size:16.5px;line-height:1.5;color:rgba(14,14,18,.62);max-width:310px}
+[data-theme=dark] .icard p,[data-theme=dark] .iskip{color:rgba(255,255,255,.65)}
+/* each card's picture is a small scene built from real pieces of the app; always drawn light */
+.iart{position:relative;width:300px;height:264px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:left;font-size:14px;line-height:1.25;color:#16161C;
+  --ink:#16161C;--muted:#7A7A86;--soft:#F1F1F5;--green-soft:#E6F8EF;--green-deep:#0A9454;--sh:0 18px 40px -18px rgba(16,16,40,.32),0 2px 6px rgba(16,16,40,.05)}
+.iph{position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;background:linear-gradient(135deg,#FFE9DC,#E6E4FF)}
+.iph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ichk{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--green)}
+.ichk svg{width:14px;height:14px;stroke:#fff;stroke-width:3.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ichk.off{background:var(--soft)}
+.ichk.off svg{stroke:#BDBDC8}
+.itag{display:inline-block;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--green-soft);color:var(--green-deep)}
+.itag.no{background:var(--soft);color:#77778A}
+/* 1: a fan of collected places */
+.ipol{position:absolute;top:46px;width:138px;padding:7px 7px 11px;background:#fff;border-radius:20px;box-shadow:var(--sh)}
+.ipol .iph{width:124px;height:124px;border-radius:14px;font-size:44px}
+.ipol b{display:block;margin:9px 4px 0;font-size:13.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.ipol small{display:block;margin:2px 4px 0;font-size:11.5px;font-weight:600;color:var(--green-deep)}
+.ipol .ichk{position:absolute;top:-8px;right:-8px;box-shadow:0 0 0 3px #fff}
+.ipol.l{left:0;top:58px;transform:rotate(-9deg)}
+.ipol.r{right:0;top:58px;transform:rotate(9deg)}
+.ipol.l b,.ipol.r b,.ipol.l small,.ipol.r small{visibility:hidden}
+.ipol.l .ichk{right:auto;left:-8px}
+.ipol.m{left:74px;top:16px;width:152px;z-index:1}
+.ipol.m .iph{width:138px;height:138px}
+/* 2: what counts and what doesn't */
+.irow{display:flex;align-items:center;gap:11px;width:100%;padding:8px 12px 8px 8px;background:#fff;border-radius:19px;box-shadow:var(--sh)}
+.irow+.irow{margin-top:10px}
+.irow .iph{width:58px;height:58px;border-radius:13px;font-size:28px}
+.irow .ibody{flex:1;min-width:0}
+.irow b{display:block;margin-top:5px;font-size:15.5px;font-weight:700;letter-spacing:-.015em}
+.irow.no{width:88%;background:rgba(255,255,255,.62);box-shadow:none}
+.irow.no b{color:#6E6E7A}
+.irow.no .iph{filter:grayscale(1);opacity:.75}
+/* 3: standing inside the circle */
+.imap{position:relative;width:100%;height:244px;border-radius:26px;overflow:hidden;background:#EDF0F5;box-shadow:var(--sh)}
+.imap>svg{position:absolute;inset:0;width:100%;height:100%}
+.irad{position:absolute;left:66px;top:22px;width:168px;height:168px;border-radius:50%;background:rgba(18,183,106,.17);border:2px dashed var(--green)}
+.ipin{position:absolute;left:123px;top:70px;width:54px;height:54px;padding:3px;background:#fff;border-radius:16px;box-shadow:0 8px 18px -6px rgba(16,16,40,.4)}
+.ipin .iph{width:48px;height:48px;border-radius:13px;font-size:24px}
+.ipin:after{content:"";position:absolute;left:21px;bottom:-5px;width:12px;height:12px;background:#fff;transform:rotate(45deg);border-radius:2px}
+.iyou{position:absolute;left:92px;top:138px;width:18px;height:18px;border-radius:50%;background:#2F7BF6;border:3px solid #fff;box-shadow:0 0 0 9px rgba(47,123,246,.2),0 3px 8px rgba(16,16,40,.3)}
+.ipill{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;justify-content:space-between;padding:7px 7px 7px 14px;background:#fff;border-radius:99px;box-shadow:0 8px 20px -10px rgba(16,16,40,.4);font-size:13.5px;font-weight:600}
+.ipill span{display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:99px;background:var(--green);color:#fff;font-weight:700}
+.ipill .ichk{width:auto;height:auto;background:none}
+/* 4: your rank and the ladder */
+.irank{display:flex;align-items:center;gap:14px;width:100%;padding:14px 18px 14px 14px;background:#fff;border-radius:24px;box-shadow:var(--sh)}
+.irank .rbadge{width:84px;height:84px;flex-shrink:0}
+.irank .ibody{flex:1;min-width:0}
+.irank small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.irank b{display:block;margin-top:2px;font-size:22px;font-weight:800;letter-spacing:-.025em}
+.ibar{height:8px;margin-top:9px;border-radius:99px;background:var(--soft);overflow:hidden}
+.ibar i{display:block;width:68%;height:100%;border-radius:99px;background:linear-gradient(90deg,#FFD08A,#F0962E)}
+.irank em{display:block;margin-top:7px;font-style:normal;font-size:12px;font-weight:600;color:var(--muted)}
+.iladder{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:12px;padding:12px 14px;background:rgba(255,255,255,.72);border-radius:20px}
+.iladder .rbadge{width:23px;height:23px}
+.iladder .rbadge.now{width:31px;height:31px;margin:-4px -2px}
+/* 5: the map turning green, and a friend */
+.iworld{position:relative;width:100%;padding:38px 10px 30px;background:#fff;border-radius:24px;box-shadow:var(--sh)}
+.iworld svg{display:block;width:100%;height:auto}
+.iworld path{fill:#E2E4EC;stroke:#fff;stroke-width:.8}
+.iworld path.on{fill:var(--green)}
+.iworld .itag{position:absolute;left:12px;top:11px;font-size:11.5px;padding:4px 10px}
+.inote{position:relative;z-index:1;display:flex;align-items:center;gap:10px;width:90%;margin-top:-22px;padding:9px 14px 9px 9px;background:#fff;border-radius:18px;box-shadow:var(--sh);font-size:13.5px;line-height:1.3}
+.inote .iav{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#FFB48C,#A9A4FF);color:#fff;font-weight:800;font-size:16px}
+.inote small{display:block;font-size:11.5px;color:var(--muted)}
 .idots{display:flex;justify-content:center;gap:7px;margin:4px 0 18px}
 .idots i{width:7px;height:7px;border-radius:99px;background:rgba(14,14,18,.18);transition:width .2s,background .2s}
 .idots i.on{width:22px;background:var(--ink)}
@@ -2096,17 +2151,39 @@ function main(CITY, PHOTOS, CATALOG){
   });
   $("gate").addEventListener("keydown", function(e){ if (e.key === "Enter" && /^g(Email|Pass|Name)$/.test(e.target.id)) { e.target.blur(); gateSubmit(); } });
   /* intro cards, once per phone */
-  var IKEY = "collectrip:intro:v1", INTRO = [
-    ['<img alt="" src="' + document.querySelector("#splash img, #gate .glogo").src + '">', "Travel, but make it a collection", "Collectrip is the companion for people who love to travel and love to collect."],
-    ['<div class="imock"><span class="ph">\uD83C\uDFF0</span><span class="body"><span class="badge kol"><i class="dia"></i>Collectible</span><b>Prague Castle</b><small>Hradčany</small></span><span class="check">' + CHECK + '</span></div>', "Find what's worth collecting", "In every city we show you the places with real history and impact. Those are your collectibles."],
-    ["\uD83D\uDCCD", "Be there to collect it", "You can only collect a place when you are standing right there. No shortcuts, so every one is earned."],
-    [badgeSvg(4) + badgeSvg(9).replace('class="rbadge"', 'class="rbadge mid"') + badgeSvg(7), "Climb the ranks", "From Newcomer to Grand Collector. Every collectible moves you up."],
-    ["\uD83C\uDF0D", "Fill the map, bring your friends", "Watch the world turn green as you go, and see what your friends have collected."]
+  var IKEY = "collectrip:intro:v1", IW = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
+  function iph(emoji, path){ return '<span class="iph">' + emoji + '<img alt="" src="' + IW + path + '" onerror="this.remove()"></span>'; }
+  var IP = {
+    col: iph("\uD83C\uDFDB\uFE0F", "d/de/Colosseo_2020.jpg/330px-Colosseo_2020.jpg"),
+    bri: iph("\uD83C\uDF09", "2/22/Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg/330px-Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg"),
+    tre: iph("\u26F2", "c/c7/Trevi_Fountain_-_Roma.jpg/330px-Trevi_Fountain_-_Roma.jpg"),
+    clo: iph("\uD83D\uDD70\uFE0F", "3/37/Astronomical_Clock_%288341899828%29.jpg/330px-Astronomical_Clock_%288341899828%29.jpg")
+  };
+  var ICHK = '<span class="ichk">' + CHECK + '</span>', ITAG = '<span class="itag"><i class="dia"></i>Collectible</span>', IBEEN = { IT: 1, CZ: 1, FR: 1, ES: 1, GE: 1, US: 1, JP: 1, GB: 1, GR: 1, TR: 1, PT: 1, BR: 1 };
+  function ipol(cls, ph, name){ return '<div class="ipol ' + cls + '">' + ph + ICHK + '<b>' + name + '</b><small>Collected</small></div>'; }
+  var INTRO = [
+    [ipol("l", IP.bri, "Charles Bridge") + ipol("r", IP.tre, "Trevi Fountain") + ipol("m", IP.col, "Colosseum"),
+      "Travel, but make it a collection", "Collectrip is the companion for people who love to travel and love to collect."],
+    ['<div class="irow">' + IP.bri + '<span class="ibody">' + ITAG + '<b>Charles Bridge</b></span><span class="ichk off">' + CHECK + '</span></div>' +
+     '<div class="irow no"><span class="iph">\uD83C\uDF2D</span><span class="ibody"><span class="itag no">Not a collectible</span><b>Street food stand</b></span></div>' +
+     '<div class="irow">' + IP.clo + '<span class="ibody">' + ITAG + '<b>Astronomical Clock</b></span><span class="ichk off">' + CHECK + '</span></div>',
+      "Find what's worth collecting", "In every city we show you the places with real history and impact. Those are your collectibles."],
+    ['<div class="imap"><svg viewBox="0 0 300 244" preserveAspectRatio="none"><path d="M-10 196C60 170 96 214 150 204S250 150 310 172V260H-10Z" fill="#CFE3F7"/><rect x="196" y="18" width="78" height="56" rx="12" fill="#DDEEDD"/>' +
+     '<g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"><path d="M-10 62H310M-10 132H310M52-10V190M150-10V200M246-10V160"/><path stroke-width="6" d="M-10 20L120 132M180 62L310 120"/></g></svg>' +
+     '<i class="irad"></i><span class="ipin">' + IP.col + '</span><i class="iyou"></i>' +
+     '<div class="ipill">You are 120 m away<span>' + ICHK + 'Collect</span></div></div>',
+      "Be there to collect it", "You can only collect a place when you are standing right there. No shortcuts, so every one is earned."],
+    ['<div class="irank">' + badgeSvg(3) + '<span class="ibody"><small>YOUR RANK</small><b>' + GRANKS[3][0] + '</b><div class="ibar"><i></i></div><em>6 more to ' + GRANKS[4][0] + '</em></span></div>' +
+     '<div class="iladder">' + GRANKS.map(function(r, i){ return i === 3 ? badgeSvg(i).replace('class="rbadge"', 'class="rbadge now"') : badgeSvg(i); }).join("") + '</div>',
+      "Climb the ranks", "From " + GRANKS[0][0] + " to " + GRANKS[GRANKS.length - 1][0] + ". Every collectible moves you up."],
+    ['<div class="iworld"><span class="itag">12 countries collected</span><svg viewBox="25 48 950 352">' + ((window.WORLD || {}).c || []).map(function(c){ return '<path' + (IBEEN[c.id] ? ' class="on"' : '') + ' d="' + c.d + '"/>'; }).join("") + '</svg></div>' +
+     '<div class="inote"><span class="iav">V</span><span><b>Vicky</b> collected the Colosseum<small>Just now</small></span></div>',
+      "Fill the map, bring your friends", "Watch the world turn green as you go, and see what your friends have collected."]
   ];
   function paintIntro(){
     $("gate").classList.add("intro");
-    $("gateBox").innerHTML = '<button class="iskip" id="iSkip">Skip</button><div class="itrack" id="iTrack">' +
-      INTRO.map(function(c, i){ return '<div class="icard"><div class="iart' + (i === 1 ? ' wide' : '') + '">' + c[0] + '</div><h3>' + c[1] + '</h3><p>' + c[2] + '</p></div>'; }).join("") +
+    $("gateBox").innerHTML = '<div class="ihead"><img class="ilogo" alt="" src="' + document.querySelector("#gate .glogo").src + '"><button class="iskip" id="iSkip">Skip</button></div><div class="itrack" id="iTrack">' +
+      INTRO.map(function(c){ return '<div class="icard"><div class="iart">' + c[0] + '</div><h3>' + c[1] + '</h3><p>' + c[2] + '</p></div>'; }).join("") +
       '</div><div class="idots" id="iDots">' + INTRO.map(function(c, i){ return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join("") + '</div>' +
       '<button class="gbtn inext" id="iNext">Next</button>';
     $("iTrack").addEventListener("scroll", function(){
@@ -2129,12 +2206,12 @@ function main(CITY, PHOTOS, CATALOG){
     $("gate").classList.add("show"); document.body.classList.add("locked");
   }
   // A guide made before the newer format (no quick-fact tiles) is rewritten once in the background.
-  if (CITY.gen && session && session.anon === false && (!(CITY.good && CITY.good.quick && CITY.good.quick.length) || !CITY.places.some(function(p){ return p.g; })) && !sessionStorage.getItem("collectrip:fix:" + CITY.id)) {
+  if (CITY.gen && session && session.anon === false && (!(CITY.good && CITY.good.quick && CITY.good.quick.length) || !CITY.places.some(function(p){ return p.g; }) || !(CITY.v >= 2)) && !sessionStorage.getItem("collectrip:fix:" + CITY.id)) {
     sessionStorage.setItem("collectrip:fix:" + CITY.id, "1");
     ensureSession().then(function(se){
       return fetch(SB + "/functions/v1/make-city", { method: "POST", headers: { apikey: SBKEY, Authorization: "Bearer " + se.at, "Content-Type": "application/json" }, body: JSON.stringify({ fix: CITY.id }) });
     }).then(function(r){ return r.json(); }).then(function(d){
-      if (d && d.id && d.data && d.data.city && d.data.city.places && d.data.city.places.some(function(p){ return p.g; })) { storeCity(d.id, d.data); toast(CITY.name + " guide updated. Reopen the app to see it."); }
+      if (d && d.id && d.data && d.data.city && d.data.city.places && d.data.city.places.some(function(p){ return p.g; })) { storeCity(d.id, d.data); if (d.changed !== false) toast(CITY.name + " guide updated. Reopen the app to see it."); }
     }).catch(function(){});
   }
   if (CITY.missing && !sessionStorage.getItem("collectrip:fetched")) {   // a city made on another phone: fetch its guide once, then start again

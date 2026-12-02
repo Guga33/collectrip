@@ -48,15 +48,85 @@ List 20 to 28 places for a big city, 8 to 15 for a small one. "c" must be one of
 "eat" = restaurants, "street" = street food and cheap local bites, "sweet" = cafes, bakeries, desserts, "drink" = bars and pubs.
 "good.quick": exactly these 6 labels in this order, each value at most 30 characters: Money (currency and code), Language, Tap water (safe or not), Tipping (the usual amount), Plugs (type and voltage), Emergency (the number).
 "good.facts": 6 to 8 surprising, true fun facts about the place, one or two sentences each, each with a fitting emoji.
-"good.say": 4 useful phrases in the main local language (hello, thank you, cheers, and one more that fits the place), with a simple English pronunciation like "DOH-bree den". If the local language is English, give 4 local slang words or sayings instead.
+"good.say": 4 useful phrases in the main local language (hello, thank you, cheers, and one more that fits the place), with a simple English pronunciation like "DOH-bree den". If English is the main everyday language of the place, return "say": [] and nothing else for it. Never invent slang or dialect words.
 "good.tips": 6 to 9 practical tips (money, transport, scams, customs, safety, food habits), one or two sentences each, each with a fitting emoji.
 Plain English.
 ${RULES}`;
 
-// Part C: film locations. Optional: a city with no famous films simply gets none.
-const PROMPT_C = (q: string) => `List locations in or near "${q}" where widely known feature films were actually shot.
-Return ONLY JSON: {"films":[{"film":"Title (Year)","places":[{"e":"one emoji","n":"Location name","a":"Neighbourhood or area","t":"What was filmed here","w":"Exact English Wikipedia article title of the location"}]}]}
-Rules: at most 5 films, the most famous first, with 2 to 5 locations each. Only films most people have heard of. Only real, visitable locations you are confident were used in the film; never guess. Every location needs "w", the Wikipedia article of the place itself (not of the film); leave a location out if it has none. "t": one or two plain sentences, at most 150 characters, saying which scene was shot there. If there are no well-known films, return {"films":[]}. No markdown.`;
+// Part C: film and TV locations. Optional: a city with none simply gets none.
+const PROMPT_C = (q: string) => `List locations in or near "${q}" where widely known films or TV series were actually shot.
+Return ONLY JSON: {"english":true,"films":[{"film":"Title (Year)","places":[{"e":"one emoji","n":"Location name","a":"Neighbourhood or area","t":"What was filmed here","w":"","g":[0.0,0.0]}]}]}
+"english": true if English is the main everyday language of the place, otherwise false.
+Rules: at most 6 titles, the most famous first, with 2 to 5 locations each. Films and TV series both count; for a series give the years it ran, like "Series Title (2009-2017)". Only titles most people have heard of. Only real locations a visitor can walk up to today and that you are confident were used; never guess.
+"n": the real name of the place as shown on a map, not the name it had on screen. "g": its latitude and longitude, as precisely as you know them. "w": the exact title of the location's own English Wikipedia article if it has one (not the film's article), otherwise "". "t": one or two plain sentences, at most 150 characters, saying what was shot there and what it was called on screen.
+If there are no well-known films or series, return {"english":true,"films":[]} with the right value for "english". No markdown.`;
+
+const UA = { "User-Agent": "Collectrip/1.0 (https://guga33.github.io/collectrip/)" };
+const km = (a: number[], b: number[]) => {
+  const R = Math.PI / 180, x = (b[1] - a[1]) * R * Math.cos((a[0] + b[0]) / 2 * R), y = (b[0] - a[0]) * R;
+  return Math.sqrt(x * x + y * y) * 6371;
+};
+const mid = (v: number[]) => v.sort((a, b) => a - b)[Math.floor(v.length / 2)];
+// The middle of the city, taken from the places we already know the position of.
+const centre = (ps: any[]) => { const g = ps.filter((p) => Array.isArray(p?.g)).map((p) => p.g); return g.length ? [mid(g.map((x) => x[0])), mid(g.map((x) => x[1]))] : null; };
+// Look a place up on OpenStreetMap by name. One request a second at most.
+async function geocode(q: string) {
+  try {
+    const r = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" + encodeURIComponent(q), { signal: AbortSignal.timeout(6000), headers: UA });
+    if (!r.ok) return null;
+    const d = (await r.json())?.[0];
+    const g = [Math.round(Number(d?.lat) * 1e5) / 1e5, Math.round(Number(d?.lon) * 1e5) / 1e5];
+    return Number.isFinite(g[0]) && Number.isFinite(g[1]) ? g : null;
+  } catch { return null; }
+}
+// Turn the model's answer into place rows, one nest per film.
+function filmRows(films: unknown, seen: Set<string>, wiki: Record<string, string>) {
+  const rows: any[] = [];
+  for (const f of (Array.isArray(films) ? films : []).slice(0, 6)) {
+    const film = clean(f?.film, 60);
+    for (const p of (Array.isArray(f?.places) ? f.places : []).slice(0, 5)) {
+      const n = clean(p?.n, 70), w = clean(p?.w, 120).replace(/\|/g, ""), pid = "film-" + slug(film).slice(0, 18) + "-" + slug(n).slice(0, 24);
+      if (!film || !n || seen.has(pid)) continue;
+      seen.add(pid);
+      const g = Array.isArray(p?.g) && p.g.length === 2 ? [Math.round(Number(p.g[0]) * 1e5) / 1e5, Math.round(Number(p.g[1]) * 1e5) / 1e5] : null;
+      rows.push({ id: pid, c: "film", film, e: clean(p.e, 8) || "🎬", n, a: clean(p.a, 50), t: clean(p.t, 220), _g: g && Number.isFinite(g[0]) && Number.isFinite(g[1]) && (g[0] || g[1]) ? g : null });
+      if (w) wiki[pid] = w;
+    }
+  }
+  return rows;
+}
+// Find where each film location is: its Wikipedia article first, then OpenStreetMap by name, then the model's own coordinates.
+// Anything further than 80 km from the city is thrown away as a mistake. Returns the photos found on the way.
+async function locateFilms(rows: any[], wiki: Record<string, string>, city: string, country: string, ctr: number[] | null, t0: number) {
+  const photos: Record<string, unknown[]> = {};
+  if (!rows.length) return photos;
+  const near = (g: number[] | null | undefined) => !!g && (!ctr || km(ctr, g) < 80);
+  try {
+    const titles = [...new Set(rows.map((p) => wiki[p.id]).filter(Boolean))];
+    if (titles.length) {
+      const [small, large, coords] = await Promise.all([wikiPhotos(titles, 330), wikiPhotos(titles, 960), wikiCoords(titles)]);
+      for (const p of rows) {
+        const w = wiki[p.id];
+        if (!w) continue;
+        if (small[w]) photos[p.id] = [{ t: small[w].src, u: (large[w] ?? small[w]).src, p: "https://en.wikipedia.org/wiki/" + encodeURIComponent(small[w].title.replace(/ /g, "_")) }];
+        if (near(coords[w])) { p.g = coords[w]; p.r = 300; }
+      }
+    }
+    for (const p of rows) {
+      if (p.g || Date.now() - t0 > 138000) continue;
+      const g = await geocode(p.n + ", " + city + ", " + country);
+      if (near(g)) { p.g = g; p.r = 300; }
+      await new Promise((ok) => setTimeout(ok, 1050));
+    }
+  } catch (e) { console.error("make-city: film lookup failed", String(e)); }
+  for (const p of rows) {
+    if (!p.g && near(p._g)) { p.g = p._g; p.r = 500; }      // the model's own position is rougher, so the circle is wider
+    delete p._g;
+  }
+  return photos;
+}
+const FILMCAT = { id: "film", name: "Film locations", icon: "🎬", film: true,
+  note: "Places from well-known films and series shot here, grouped by title. They are counted on their own, not in your main collection." };
 
 // Coordinates of Wikipedia articles: used to check that someone is really at a place before they can collect it.
 async function wikiCoords(titles: string[]) {
@@ -175,7 +245,7 @@ const words = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerC
 async function wikiFind(name: string, city: string) {
   try {
     const u = "https://en.wikipedia.org/w/api.php?action=query&format=json&list=search&srlimit=1&srsearch=" + encodeURIComponent(name + " " + city);
-    const r = await fetch(u, { signal: AbortSignal.timeout(6000), headers: { "User-Agent": "Collectrip/1.0 (https://guga33.github.io/collectrip/)" } });
+    const r = await fetch(u, { signal: AbortSignal.timeout(6000), headers: UA });
     if (!r.ok) return "";
     const title = String((await r.json())?.query?.search?.[0]?.title ?? "");
     const want = words(name), got = new Set(words(title));
@@ -222,7 +292,28 @@ Deno.serve(async (req) => {
     if (body.fix) {
       const r = await admin.from("cities").select("id,name,country,cc,data").eq("id", clean(body.fix, 60)).maybeSingle();
       if (!r.data) return json({ error: "notfound" }, 404);
-      if (complete(r.data.data)) return json({ id: r.data.id, data: r.data.data });
+      if (complete(r.data.data)) {
+        const d = r.data.data, city = d.city;
+        if (city.v >= 2 || !city.gen) return json({ id: r.data.id, data: d, changed: false });
+        const key = Deno.env.get("GEMINI_API_KEY");
+        if (!key) return json({ error: "nokey" }, 500);
+        const t0 = Date.now(), { picks } = await pickModels(key);
+        const C = await ask(key, picks.slice(0, 2), PROMPT_C(r.data.name + ", " + r.data.country), t0, "films", (x) => Array.isArray(x.films));
+        if (!C.g) return json({ id: r.data.id, data: d, changed: false });       // try again another day
+        const wiki: Record<string, string> = {}, rows = filmRows(C.g.films, new Set<string>(city.places.map((p: any) => p.id)), wiki);
+        const ph = await locateFilms(rows, wiki, r.data.name, r.data.country, centre(city.places), t0);
+        const add = rows.filter((p) => p.g);
+        city.places = [...city.places, ...add];
+        if (add.length && !city.categories.some((c: any) => c.id === "film")) city.categories = [...city.categories, FILMCAT];
+        for (const p of add) if (ph[p.id]) d.photos[p.id] = ph[p.id];
+        const hadSay = !!city.good?.say?.length;
+        if (C.g.english === true && city.good) city.good.say = [];
+        city.v = 2;
+        const up = await admin.from("cities").update({ n: city.places.length, data: d }).eq("id", r.data.id);
+        if (up.error) console.error("make-city: upgrade save failed", up.error.message);
+        console.log("make-city: upgraded", r.data.id, "new film locations", add.length, "of", rows.length);
+        return json({ id: r.data.id, data: d, changed: add.length > 0 || (hadSay && C.g.english === true) });
+      }
       forced = r.data;
     }
     const q = (forced ? forced.name + ", " + forced.country : clean(body.query, 60)).replace(/["\\`]/g, "");
@@ -264,17 +355,6 @@ Deno.serve(async (req) => {
       const w = clean(p.w, 120).replace(/\|/g, "");
       if (w) wiki[pid] = w;
     }
-    // film locations, one nest per film
-    for (const f of (Array.isArray(C.g?.films) ? C.g.films : []).slice(0, 5)) {
-      const film = clean(f?.film, 60);
-      for (const p of (Array.isArray(f?.places) ? f.places : []).slice(0, 5)) {
-        const n = clean(p?.n, 70), w = clean(p?.w, 120).replace(/\|/g, ""), pid = "film-" + slug(film).slice(0, 18) + "-" + slug(n).slice(0, 24);
-        if (!film || !n || !w || seen.has(pid)) continue;
-        seen.add(pid);
-        places.push({ id: pid, c: "film", film, e: clean(p.e, 8) || "🎬", n, a: clean(p.a, 50), t: clean(p.t, 220), _size: "s" });
-        wiki[pid] = w;
-      }
-    }
     if (places.length < 10) console.error("make-city: too few places", places.length);
     if (places.length < 10) return json({ error: "ai", detail: "too few places" }, 502);
     const used = new Set(places.map((p) => p.c));
@@ -282,11 +362,11 @@ Deno.serve(async (req) => {
     const items = (a: unknown, max: number) => arr(a).map((x: any) => (typeof x === "string" ? { e: "", t: clean(x, 320) } : { e: clean(x?.e, 8), t: clean(x?.t, 320) })).filter((x) => x.t).slice(0, max);
     const list = (a: unknown, max: number) => (Array.isArray(a) ? a : []).map((x) => clean(x, 320)).filter(Boolean).slice(0, max);
     const city: any = {
-      id, name, country, cc, gen: true,
+      id, name, country, cc, gen: true, v: 2,
       good: !B.g?.good ? undefined : {
         quick: arr(B.g.good.quick).map((x: any) => ({ e: clean(x?.e, 8), k: clean(x?.k, 20), v: clean(x?.v, 40) })).filter((x: any) => x.k && x.v).slice(0, 6),
         facts: items(B.g.good.facts, 8),
-        say: arr(B.g.good.say).map((x: any) => ({ k: clean(x?.k, 30), v: clean(x?.v, 50), p: clean(x?.p, 60) })).filter((x: any) => x.k && x.v).slice(0, 4),
+        say: C.g?.english === true ? [] : arr(B.g.good.say).map((x: any) => ({ k: clean(x?.k, 30), v: clean(x?.v, 50), p: clean(x?.p, 60) })).filter((x: any) => x.k && x.v).slice(0, 4),
         tips: items(B.g.good.tips, 10),
         basics: list(B.g.good.basics, 5),
       },
@@ -314,9 +394,11 @@ Deno.serve(async (req) => {
       }
     } catch (e) { console.error("make-city: photo or coordinate lookup failed", String(e)); }
     for (const p of places) { delete p._k; delete p._size; }
-    city.places = places.filter((p) => p.c !== "film" || p.g);          // a film location without a known position is dropped
-    if (city.places.some((p: any) => p.c === "film")) city.categories = [...city.categories, { id: "film", name: "Film locations", icon: "🎬", film: true,
-      note: "Places from well-known films shot here, grouped by film. They are counted on their own, not in your main collection." }];
+    const fwiki: Record<string, string> = {}, films = filmRows(C.g?.films, seen, fwiki);
+    Object.assign(photos, await locateFilms(films, fwiki, name, country, centre(places), t0));
+    console.log("make-city: film locations found", films.filter((p) => p.g).length, "of", films.length);
+    city.places = [...places, ...films.filter((p) => p.g)];             // a film location without a known position is dropped
+    if (city.places.some((p: any) => p.c === "film")) city.categories = [...city.categories, FILMCAT];
     console.log("make-city:", id, "collectibles", city.places.filter((p: any) => p.k).length, "with position", city.places.filter((p: any) => p.g).length, "film", city.places.filter((p: any) => p.c === "film").length);
 
     const data = { city, photos };
